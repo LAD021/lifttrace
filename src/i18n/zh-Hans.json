@@ -12,11 +12,15 @@
     "syncing": "正在同步…",
     "refused": "服务器未接受 {what}：{reason}",
     "sign_out_waiting_title": "有未同步的更改",
+    "sign_out_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它。请连接并重试以保留它。} other {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它们。请连接并重试以保留它们。}}",
     "sign_out_anyway": "仍然退出",
     "waiting_title": "有未发送的更改",
+    "disconnect_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器，且目前无法发送。断开连接将丢弃它。请保持连接并稍后重试以保留它。} other {# 项更改尚未同步到你的服务器，且目前无法发送。断开连接将丢弃它们。请保持连接并稍后重试以保留它们。}}",
     "disconnect_anyway": "仍然断开",
+    "download_waiting": "{count, plural, one {# 项更改在本机连接服务器时产生，但尚未同步到服务器。下载会用服务器的数据覆盖它。请选择“上传”或“合并”以保留它。} other {# 项更改在本机连接服务器时产生，但尚未同步到服务器。下载会用服务器的数据覆盖它们。请选择“上传”或“合并”以保留它们。}}",
     "download_anyway": "仍然下载",
     "switch_account_waiting_title": "另一个账号有更改待同步",
+    "switch_account_waiting": "{count, plural, one {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它。若要保留它，请先以该账号登录。} other {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它们。若要保留它们，请先以该账号登录。}}",
     "switch_account_anyway": "仍然登录",
     "account_check_failed_title": "数据打开失败",
     "account_check_failed": "本机无法确认当前数据属于哪个账号，因此暂未显示任何内容。请重试，或退出登录。",
@@ -43,11 +47,7 @@
       "mobile_data": "你目前正在使用移动数据。此服务器可能需要你的家庭 Wi-Fi 或 VPN。",
       "check_connection": "请检查你的 Wi-Fi、VPN 或服务器。",
       "saved_locally": "你的更改已保存在本地，将自动同步。"
-    },
-    "sign_out_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它。请连接并重试以保留它。} other {# 项更改尚未同步到你的服务器。现在退出登录将丢弃它们。请连接并重试以保留它们。}}",
-    "disconnect_waiting": "{count, plural, one {# 项更改尚未同步到你的服务器，且目前无法发送。断开连接将丢弃它。请保持连接并稍后重试以保留它。} other {# 项更改尚未同步到你的服务器，且目前无法发送。断开连接将丢弃它们。请保持连接并稍后重试以保留它们。}}",
-    "download_waiting": "{count, plural, one {# 项更改在本机连接服务器时产生，但尚未同步到服务器。下载会用服务器的数据覆盖它。请选择“上传”或“合并”以保留它。} other {# 项更改在本机连接服务器时产生，但尚未同步到服务器。下载会用服务器的数据覆盖它们。请选择“上传”或“合并”以保留它们。}}",
-    "switch_account_waiting": "{count, plural, one {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它。若要保留它，请先以该账号登录。} other {# 项更改由之前登录的账号在此设备上产生，尚未同步到服务器。现在登录将丢弃它们。若要保留它们，请先以该账号登录。}}"
+    }
   },
   "routes": {
     "diary": {
@@ -206,6 +206,25 @@
     }
   },
   "diary": {
+    "prescription": {
+      "title": "教练 {name} 指定了：",
+      "your_coach": "你的教练",
+      "a_workout": "一次训练",
+      "coach_pick": "教练推荐",
+      "from": "来自 {name}",
+      "accept": "接受",
+      "decline": "拒绝",
+      "decline_title": "拒绝这次训练？",
+      "decline_message": "{name} 会看到你已拒绝。",
+      "accepted": "训练已接受",
+      "declined": "已拒绝训练",
+      "load": "加载",
+      "loaded": "已加载",
+      "waiting_head": "等待你的答复",
+      "suggested_head": "教练推荐",
+      "from_card": "来自 {name}",
+      "prescribed_workout": "指定的训练"
+    },
     "workout_name_placeholder": "训练名称...",
     "tap_to_rename": "点击重命名",
     "nav": {
@@ -258,7 +277,7 @@
       "activity_placeholder": "活动（例如：骑行、跑步、划船）",
       "duration_placeholder": "分钟",
       "distance_placeholder": "距离（{distanceUnit}，可选）",
-      "hr_placeholder": "",
+      "hr_placeholder": "bpm",
       "notes_placeholder": "备注（可选）",
       "log_submit": "记录",
       "edit_title": "编辑训练",
@@ -426,6 +445,7 @@
     "account_deleted": "账户已删除",
     "errors": {
       "save_failed": "无法保存个人资料",
+      "not_kept": "此浏览器无法保存你的个人资料以供稍后发送。请确认浏览器有足够的可用空间并允许此站点存储数据，然后重试。",
       "upload_failed": "上传失败",
       "password_change_failed": "无法修改密码",
       "unlink_failed": "取消关联失败",
@@ -461,7 +481,7 @@
       "section": "电台"
     },
     "federation": {
-      "section": ""
+      "section": "NutriTrace"
     },
     "catalog": {
       "section": "动作目录"
@@ -482,7 +502,7 @@
       "section": "API 令牌"
     },
     "webhooks": {
-      "section": ""
+      "section": "Webhook"
     },
     "profile_hero": {
       "label_fallback": "我的资料",
@@ -508,6 +528,7 @@
       "delete_user_message": "此用户的所有数据将被删除。此操作无法撤销。",
       "delete": "删除",
       "reset_password": "重置密码",
+      "reset_password_prompt": "为 {name} 设置新密码\n\n（必须为 8+ 字符，包含大写、小写、数字和特殊字符。）",
       "invite_user": "邀请用户",
       "invite_user_explainer": "发送注册链接，让用户自行设置密码。推荐。",
       "email_optional": "电子邮件（可选）",
@@ -551,6 +572,16 @@
       "err_could_not_revoke": "无法撤销邀请",
       "invite_revoked": "邀请已撤销",
       "trainer_assigned": "已分配教练",
+      "trainer_requested": "请求已发送。{name} 可以接受或拒绝。",
+      "coaching_pending": "正在等待对 {coach} 请求的答复",
+      "coaching_cancel": "取消请求",
+      "coaching_cancel_title": "取消此请求？",
+      "coaching_cancel_message": "{name} 将不再看到 {coach} 的请求。",
+      "coaching_cancelled": "请求已取消",
+      "new_coach": "教练",
+      "new_coach_none": "无教练",
+      "new_coach_hint": "新账户会收到来自该教练的请求，可以选择接受或拒绝。",
+      "new_coach_meta": "教练：{name}",
       "trainer_removed": "已移除教练",
       "err_invite_email": "输入有效的电子邮箱，或留空以生成可分享的链接",
       "err_failed_create_invite": "创建邀请失败",
@@ -581,8 +612,7 @@
       "generate_invite_link": "生成邀请链接",
       "coach_option": "教练 {name}",
       "delete_user": "删除用户",
-      "strong_passwords_desc": "在标准的 8 字符 + 大小写混合 + 数字 + 符号规则之上，拒绝弱密码（zxcvbn 评分低于 3）。影响新注册、邀请和密码修改。现有密码不会被重新检查。",
-      "reset_password_prompt": "为 {name} 设置新密码\n\n（必须为 8+ 字符，包含大写、小写、数字和特殊字符。）"
+      "strong_passwords_desc": "在标准的 8 字符 + 大小写混合 + 数字 + 符号规则之上，拒绝弱密码（zxcvbn 评分低于 3）。影响新注册、邀请和密码修改。现有密码不会被重新检查。"
     },
     "server": {
       "section": "服务器连接"
@@ -622,6 +652,7 @@
     "app_name": "LiftTrace",
     "open_source": "开源",
     "family_line_prefix": "属于 ",
+    "family_line_suffix": " 家族",
     "description": "记录每一次动作 — 个人举重追踪器。LiftTrace 是一个为隐私而构建的自托管训练追踪器。你的数据存放在你的服务器上，而非云端。功能包括训练日志、计划构建器、多源动作库、AI 教练、统计等。",
     "feature_self_hosted": "自托管 — 你的数据，你的服务器",
     "feature_pwa": "PWA — 可安装到任何设备",
@@ -629,8 +660,7 @@
     "disclaimer_heading": "免责声明。",
     "disclaimer_medical": "LiftTrace 不是医疗、健康或健身专业软件。它不提供医疗建议、诊断、治疗或个性化训练处方。动作库内容、Trace AI 教练、计划模板、休息计时器指导以及任何分析输出（容量、PR、频率、体重趋势）仅供参考和自我追踪之用。",
     "disclaimer_risk": "抗阻训练存在固有受伤风险。动作选择、负荷、技术和进阶可能与健康状况（心脏和心血管疾病、高血压、既往手术、疝气、关节或脊柱问题、骨质疏松、怀孕、结缔组织疾病、近期受伤或康复状态）产生交互作用，而本应用无法评估这些情况。在开始新的训练计划、伤愈复出或对日常训练做出重大改变之前，请咨询合格的医疗保健专业人员、认证力量教练或持证物理治疗师。",
-    "disclaimer_ai": "Trace AI 的回答可能不正确或不完整；请将其视为起点，而非人类判断或专业建议的替代品。动作库数据来源于公共数据库（wger、Free Exercise DB，可选通过 RapidAPI 使用 ExerciseDB），可能包含不准确之处。使用风险自负。",
-    "family_line_suffix": " 家族"
+    "disclaimer_ai": "Trace AI 的回答可能不正确或不完整；请将其视为起点，而非人类判断或专业建议的替代品。动作库数据来源于公共数据库（wger、Free Exercise DB，可选通过 RapidAPI 使用 ExerciseDB），可能包含不准确之处。使用风险自负。"
   },
   "settings_support": {
     "lead": "LiftTrace 是免费的，并且永远如此。支持是可选的，且永远不会解锁任何功能。",
@@ -715,12 +745,18 @@
     "set_not_found": "找不到该组。你保持了 {time}。"
   },
   "trace_ai": {
+    "unreachable": "无法从 {host} 获取回答。请检查“设置 → AI 助手”中的基础 URL。如果地址没错，则该服务器必须允许来自 {origin} 的请求，并且每个回答（包括错误响应）都要允许（使用 nginx 时需写 add_header … always）；或者改为在 LiftTrace 服务器上配置 Trace。",
+    "unreachable_insecure": "此页面使用 HTTPS，因此浏览器不会通过普通 HTTP 调用 {host}。请为你的服务商使用 https:// 地址，或者改为在 LiftTrace 服务器上配置 Trace。",
+    "unreachable_official": "{host} 没有响应。请检查此设备的网络连接。",
     "voice_error": "语音错误：{reason}",
     "voice_unknown": "未知",
     "mic_error": "无法启动麦克风：{reason}",
     "smart_log_failed": "智能记录解析失败：{reason}",
     "smart_log_unknown": "未知错误",
-    "ai_coach": "AI 举重教练"
+    "ai_coach": "AI 举重教练",
+    "tools_unsupported": "此模型不支持工具调用：它可以回答问题，但无法记录训练或查询你的数据。请在设置中选择支持工具调用的模型。",
+    "tools_unsupported_server": "此模型不支持工具调用：它可以回答问题，但无法记录训练或查询你的数据。你的管理员可以设置支持工具调用的模型。",
+    "tools_unsupported_routed": "回答的模型不支持工具调用，因此没有记录或查询任何内容。"
   },
   "exercises_page": {
     "all_equipment": "所有器械",
@@ -801,6 +837,7 @@
   "settings_api_tokens": {
     "intro_before": "个人访问令牌允许外部 MCP 客户端（如 Claude Desktop、",
     "intro_dev": "或其他支持 MCP 的代理",
+    "intro_middle": " 直接与此 LiftTrace 实例通信。令牌限定于特定的一组能力，并连接到",
     "intro_see": "请参阅",
     "intro_guide_link": "MCP 设置指南",
     "just_created": {
@@ -853,8 +890,7 @@
       "revoked": "令牌已撤销",
       "copied": "已复制到剪贴板",
       "copy_failed": "无法复制 — 请手动选择文本"
-    },
-    "intro_middle": " 直接与此 LiftTrace 实例通信。令牌限定于特定的一组能力，并连接到"
+    }
   },
   "settings_webhooks": {
     "intro": "传出 Webhook 会在 LiftTrace 中发生事件时立即通知另一个服务：训练完成、创下个人纪录、计划周推进或记录身体数据。每个 Webhook 会向你提供的 URL 发送一个签名的 HTTP POST。",
@@ -1007,9 +1043,9 @@
     "streaming_stations": "流媒体电台",
     "streaming_stations_hint": "收听网络电台。从目录中添加电台，或粘贴流媒体 URL。",
     "provider": "提供商",
-    "emby": "",
-    "jellyfin": "",
-    "plex": "",
+    "emby": "Emby",
+    "jellyfin": "Jellyfin",
+    "plex": "Plex",
     "server_url": "服务器 URL",
     "crossfade": "淡入淡出",
     "crossfade_hint": "在过渡期间将曲目混合",
@@ -1043,11 +1079,15 @@
       "workout_added": "训练已添加",
       "workout_deleted": "训练已删除",
       "program_deleted": "计划已删除",
-      "duplicated": "计划已复制"
+      "duplicated": "计划已复制",
+      "client_fallback": "你的客户"
     },
     "workouts": "训练",
     "add_workout": "添加训练",
     "assign_hint": "选择要分配 {name} 给的成员：",
+    "assign_to_client": "分配给客户",
+    "no_clients": "你还没有任何客户。",
+    "no_clients_hint": "可在“计划 → 教练指导 → 添加”中邀请某人成为你的客户。",
     "advance_week_by": "推进周数",
     "option_sessions": "完成的训练次数",
     "past_final_week": "超过最后一周",
@@ -1068,6 +1108,7 @@
       "added": "已添加“{name}”"
     },
     "name": "名称",
+    "required": "*",
     "category": "类别",
     "media": "媒体",
     "equipment": "器械",
@@ -1081,8 +1122,7 @@
     "tips_ph": "常见错误、呼吸、进阶备注…",
     "cancel": "取消",
     "tracked_by": "记录方式",
-    "set_type_unset": "未设置",
-    "required": "*"
+    "set_type_unset": "未设置"
   },
   "diary_extra": {
     "toast": {
@@ -1107,13 +1147,13 @@
     "coach_pick": "教练推荐",
     "last_workout": "上次训练",
     "untitled_workout": "未命名训练",
+    "exercise_count": "{count, plural, one {#个动作} other {#个动作}}",
     "notes_ph": "训练备注...",
     "load_workout": "加载训练",
     "auto": "自动",
     "mark_all_seen": "全部标记为已读",
     "add_menu_title": "添加",
-    "add_exercise_action": "添加动作",
-    "exercise_count": "{count, plural, one {#个动作} other {#个动作}}"
+    "add_exercise_action": "添加动作"
   },
   "native_setup": {
     "toast": {
@@ -1178,7 +1218,7 @@
     "move_up": "上移",
     "move_down": "下移",
     "name": "名称",
-    "name_ph": "",
+    "name_ph": "SomaFM Groove Salad",
     "stream_url": "流媒体 URL",
     "genre": "流派",
     "optional": "（可选）",
@@ -1267,6 +1307,7 @@
       "trends": "趋势",
       "range": "范围",
       "vs_prior": "对比前 {range}",
+      "prior_window_one": "上一周期：{n} 次训练",
       "prior_window_other": "之前窗口：{n} 次训练",
       "nav_aria": "统计板块",
       "aside_aria": "范围 + 对比"
@@ -1345,8 +1386,10 @@
     "avg_rpe_legend": "平均 RPE（5–10）",
     "n_sets": "{n} 组",
     "recent_prs": "最近 PR",
+    "est_1rm": " · 预估 1RM {v}",
     "total": "总计",
     "muscle_balance_desc": "按有效组数着色，相对于此范围内训练量最大的肌肉。",
+    "effective_sets_one": "{m} 个部位的合计 {n} 个有效组。",
     "effective_sets_other": "{m} 块肌肉共 {n} 个有效组。",
     "no_volume_range": "此范围内未记录容量。",
     "most_active": "最活跃：{day}",
@@ -1362,14 +1405,13 @@
     "target_min_week": "目标：每周 {n} 分钟",
     "no_target_hint": "在设置 → 训练中设置每周目标以进行对比。",
     "n_min": "{n} 分钟",
-    "n_bpm": "",
+    "n_bpm": "{n} bpm",
     "showing_100_sessions": "显示此范围内最近 100 次训练。",
     "no_exercises_match": "没有动作匹配该搜索。",
     "no_exercises_library": "你的动作库中暂无动作。",
     "load_failed": "加载统计失败",
     "load_failed_detail": "部分统计无法加载，因此下方数字可能不完整。",
-    "retry": "重试",
-    "est_1rm": " · 预估 1RM {v}"
+    "retry": "重试"
   },
   "gym_tools": {
     "plates": "杠铃片",
@@ -1440,6 +1482,7 @@
   },
   "coaching": {
     "toast": {
+      "ended": "与 {name} 的教练指导已结束",
       "program_active": "{program} 现在是 {name} 的激活计划",
       "feedback_saved": "反馈已保存",
       "feedback_removed": "反馈已移除",
@@ -1452,7 +1495,31 @@
       "prescription_updated": "处方已更新",
       "prescription_removed": "处方已移除"
     },
+    "add": "添加",
+    "add_client": "添加客户",
+    "badge_aria": "教练指导有待查看的内容",
+    "end_coaching": "结束教练指导",
     "mark_all_seen": "全部标记为已读",
+    "recent_activity": "最近动态",
+    "no_clients": "还没有客户",
+    "no_clients_hint": "点击“添加”邀请某人成为你的客户。对方可以接受或拒绝；在对方接受之前，你无法查看其任何数据。",
+    "no_clients_hint_old": "点击“添加”将某人添加为你的客户。",
+    "client_fallback": "客户",
+    "client_number": "客户 #{id}",
+    "client_not_loaded": "无法加载该客户。",
+    "loading": "加载中…",
+    "loading_clients": "正在加载客户…",
+    "loading_overview": "正在加载概览…",
+    "needs_connection": "此操作需要网络连接。恢复联网后请重试。",
+    "something_failed": "操作失败。请重试。",
+    "last_workout": "最近：{when}",
+    "this_week": "· 本周 {n} 次",
+    "no_specific_day": "不限具体日期",
+    "note_left": "你留下了一条备注",
+    "note_replied": "你的客户回复了你的备注",
+    "note_other_coach": "另一位教练留有备注",
+    "prescribe_hint": "选择一个训练模板，日期可选。如果未设置日期，客户可以随时开始。",
+    "edit_prescription_hint": "可修改日期或添加备注。日期留空则表示不限时间的处方，客户可自行安排时间完成。",
     "stat_streak": "连续天数",
     "stat_recent": "最近训练",
     "stat_active": "激活的计划",
@@ -1461,6 +1528,9 @@
     "prescribed": "指定的训练",
     "completed": "已完成",
     "missed": "未完成",
+    "px_waiting": "等待答复",
+    "px_accepted": "已接受",
+    "px_declined": "已拒绝",
     "recent_workouts": "最近训练",
     "assign_hint": "选择一个你的计划分配给 {name}。",
     "program_label": "计划",
@@ -1471,7 +1541,118 @@
     "feedback_ph": "动作姿势、强度、下一步推进什么…",
     "notes": "备注",
     "template": "训练模板",
+    "tabs": {
+      "aria": "计划与教练指导",
+      "coach": "教练",
+      "coaching": "教练"
+    },
+    "sheets": {
+      "assign_program": "分配计划",
+      "workout": "训练",
+      "edit_prescription": "编辑处方",
+      "prescribe": "指定训练",
+      "coach_feedback": "教练反馈"
+    },
+    "activity": {
+      "a_workout": "一次训练",
+      "completed": "已完成{workout}",
+      "missed": "{date} 未完成{workout}",
+      "replied": "回复：“{text}”",
+      "replied_note": "回复了你的备注"
+    },
+    "time": {
+      "just_now": "刚刚",
+      "minutes": "{n} 分钟前",
+      "hours": "{n} 小时前",
+      "days": "{n} 天前",
+      "weeks": "{n} 周前",
+      "never": "从不",
+      "today": "今天",
+      "yesterday": "昨天"
+    },
+    "requests": {
+      "title": "请求",
+      "waiting": "正在等待答复",
+      "declined": "拒绝了你的请求",
+      "left": "教练指导已结束",
+      "cancel": "取消请求",
+      "cancel_title": "取消发送给 {name} 的请求？",
+      "cancel_message": "{name} 将不再看到该请求。你以后可以再次发起。",
+      "cancelled": "请求已取消"
+    },
+    "request": {
+      "title": "添加客户",
+      "intro": "选择要指导的人。对方会收到请求，可以接受或拒绝；在对方接受之前，你无法查看其任何数据。",
+      "intro_old": "选择要指导的人。",
+      "search": "搜索人员",
+      "people": "人员",
+      "nobody": "没有可添加的人。",
+      "note_label": "备注（可选）",
+      "note_placeholder": "打个招呼，或说明你的来意",
+      "send": "发送请求",
+      "send_to": "向 {name} 发送请求",
+      "sent": "已向 {name} 发送请求",
+      "add": "添加客户",
+      "added": "{name} 现在是你的客户"
+    },
+    "client": {
+      "request_title": "{name} 想成为你的教练。",
+      "request_body": "{name} 可以查看你的训练、你正在执行的计划和你的组视频，并能为你分配计划、指定训练和留下备注。",
+      "accept": "接受",
+      "decline": "拒绝",
+      "decline_title": "拒绝 {name}？",
+      "decline_message": "{name} 将看不到任何内容。对方以后可以再次发起请求。",
+      "accepted": "{name} 现在是你的教练",
+      "declined": "已拒绝请求",
+      "your_coach": "你的教练",
+      "since": "自 {date} 起",
+      "coach_sees": "{name} 可以查看你的训练、你正在执行的计划和你的组视频。",
+      "leave": "离开教练",
+      "leave_title": "离开 {name}？",
+      "leave_message": "{name} 将无法再查看你的训练、计划或组视频。{name} 给你的处方和计划将被移除。",
+      "left": "你已离开 {name}",
+      "none": "你还没有教练。",
+      "leave_first": "你同一时间只能有一位教练。请先离开 {coach}，再接受 {name}。",
+      "past_title": "以往的教练指导",
+      "past_body": "你与 {name} 的教练指导已于 {date} 结束。对话内容仍保留在此。"
+    },
+    "unread": "{n} 条未读",
+    "chat": {
+      "title": "对话",
+      "aria": "与 {name} 的对话",
+      "empty": "还没有消息。向 {name} 打个招呼吧。",
+      "empty_closed": "没有消息。",
+      "closed": "本次教练指导已结束。对话内容可查看，但无法继续添加消息。",
+      "placeholder": "给 {name} 发消息",
+      "send": "发送",
+      "add_photo": "添加照片",
+      "remove_photo": "移除照片",
+      "photo": "照片",
+      "photo_offline": "恢复联网后显示",
+      "photo_unreadable": "无法读取该照片。",
+      "too_long": "一条消息最多 {max} 个字符。",
+      "count": "{n}/{max}",
+      "sending": "发送中",
+      "waiting": "正在等待连接",
+      "not_sent": "未发送",
+      "try_again": "重试",
+      "photo_gone": "此照片已不可用",
+      "read": "已读",
+      "deleted": "消息已删除",
+      "delete": "删除消息",
+      "delete_title": "删除这条消息？",
+      "delete_message": "{name} 将在该位置看到“消息已删除”。",
+      "offline": "你当前处于离线状态。现在编写的消息将在恢复联网后发送。"
+    },
+    "needs_server": {
+      "title": "教练功能需要服务器",
+      "body": "教练和客户是同一台 LiftTrace 服务器上的两个账户。请将本应用连接到服务器以使用教练功能。",
+      "connect": "连接到服务器"
+    },
     "confirm": {
+      "end_title": "结束与 {name} 的教练指导？",
+      "end_msg": "{name} 将不再是你的客户。你将无法再查看其训练，你给对方的处方和计划将被移除。",
+      "end_confirm": "结束教练指导",
       "delete_note_title": "删除此备注？",
       "delete_workout_note_msg": "你对此训练的反馈将被移除。",
       "delete_exercise_note_msg": "你对此动作的备注将被移除。",
@@ -1603,29 +1784,36 @@
       "connected": "Trace AI 已连接，助手已就绪",
       "empty_response": "AI 返回空响应",
       "test_failed": "测试失败",
-      "fill_required": "请先填写提供商、API 密钥和模型"
+      "fill_required": "请先填写提供商、API 密钥和模型",
+      "fill_required_custom": "请先填写基础 URL 和模型"
     },
     "provider_env_locked": "由环境变量锁定",
     "env_lock_banner": "已通过环境变量配置，更改已禁用。",
-    "provider_claude": "",
+    "provider_claude": "Anthropic Claude",
     "provider_openai": "OpenAI",
-    "provider_gemini": "",
+    "provider_gemini": "Google Gemini",
     "provider_oai_compat": "兼容 OpenAI",
     "labels": {
       "enable": "启用 AI 助手",
       "enable_desc": "在所有页面添加浮动聊天按钮",
       "provider": "提供商",
       "base_url": "基础 URL",
+      "base_url_desc": "任何兼容 OpenAI 的 /v1/chat/completions 端点，例如 Ollama、LM Studio、LocalAI、vLLM、llama.cpp 的服务端、DeepSeek、Groq、Together AI、Mistral La Plateforme 等。带不带 /v1 都可以。",
+      "test_connection": "测试连接",
+      "test_connection_desc": "检查 Trace 能否连接到你的服务商。",
+      "test_connection_desc_locked": "检查 Trace 能否连接到服务器的 AI 服务商。",
+      "test": "测试",
       "base_url_ph": "http://localhost:11434  或  https://api.deepseek.com",
       "testing": "测试中…",
       "save": "保存",
       "model": "模型",
-      "model_ph": "",
+      "model_ph": "llama3.1:8b",
       "reliability_title": "工具调用 / 视觉能力因模型而异。",
       "reliability_body": "Llama 3.1+、Mistral、Qwen 2.5+ 的推理能力较好。较小或较旧的模型可能在智能记录解析方面表现不佳。如果不确定，请先使用已知可用的模型，并在依赖它之前验证聊天功能是否正常。",
       "custom_model_id": "自定义模型 ID",
       "custom_hint": "输入供应商提供的精确模型 ID。如果预设下拉菜单中没有你想要的模型，请使用此项。",
       "api_key": "API 密钥",
+      "api_key_optional": " （可选）",
       "key_hint_claude": "获取地址：",
       "key_hint_openai": "获取地址：",
       "key_hint_gemini": "获取地址：",
@@ -1635,14 +1823,13 @@
       "hide": "隐藏",
       "show": "显示",
       "assistant_name": "助手名称",
-      "assistant_name_ph": "",
+      "assistant_name_ph": "Trace",
       "key_stored_device": "你的密钥存储在此设备上。",
       "key_stored_server": "你的密钥安全地存储在服务器上。",
       "smart_log": "智能记录",
       "smart_log_desc": "按住助手按钮并说出你的训练。Trace 会解析动作、组数、次数和重量，匹配你的动作库，然后在保存前确认。",
       "voice_lang": "语音输入语言",
-      "voice_lang_desc": "麦克风识别的语言。默认为你的设备语言，如果你的口语与设备设置的语言不同，请在此覆盖。",
-      "api_key_optional": " （可选）"
+      "voice_lang_desc": "麦克风识别的语言。默认为你的设备语言，如果你的口语与设备设置的语言不同，请在此覆盖。"
     },
     "voice_langs": {
       "auto": "自动（使用设备语言）",
@@ -1695,26 +1882,26 @@
       "section_desc": "Authentik、Keycloak、Pocket ID、Authelia、Auth0、Google 等。用户使用其现有的身份提供商登录。",
       "add_provider": "+ 添加提供商",
       "env_lock_title": "已通过环境变量配置，请编辑 .env / docker-compose 以更改",
-      "env_lock_pill": "",
+      "env_lock_pill": "env",
       "test_title": "测试发现",
       "readonly_title": "已通过环境变量配置，只读",
       "edit_title": "编辑",
       "delete_title": "删除",
       "link_on": "开",
       "link_off": "关",
+      "disabled_suffix": " · 已禁用",
       "row_summary": "{issuer} · 关联 {link} · 注册 {register}{disabled}",
       "empty": "尚未配置任何提供商。点击 + 添加提供商进行设置，或使用 OIDC_* 变量在 .env 中定义（参见 README）。",
       "discovery_ok": "发现成功",
-      "discovery_failed": "发现失败",
-      "disabled_suffix": " · 已禁用"
+      "discovery_failed": "发现失败"
     },
     "form": {
       "provider_type": "提供商类型",
       "display_name": "显示名称",
-      "display_name_default_ph": "",
-      "issuer_url": "",
-      "client_id": "Client ID *",
-      "client_secret_new": "",
+      "display_name_default_ph": "Authentik / Pocket ID / Google",
+      "issuer_url": "签发者 URL *",
+      "client_id": "客户端 ID *",
+      "client_secret_new": "客户端密钥 *",
       "client_secret_edit": "Client Secret（留空以保留现有值）",
       "redirect_uris": "重定向 URI *",
       "add_redirect": "+ 添加重定向 URI",
@@ -1723,7 +1910,7 @@
       "scope": "作用域",
       "token_auth": "令牌端点认证方式",
       "token_auth_post": "client_secret_post（默认）",
-      "token_auth_basic": "",
+      "token_auth_basic": "client_secret_basic",
       "token_auth_none": "none（仅 PKCE 公共客户端）",
       "auto_link": "自动关联现有用户（已验证邮箱）",
       "auto_link_desc": "当 IdP 返回 email_verified=true 且邮箱与现有 LiftTrace 用户匹配时，在首次 SSO 登录时静默关联。对于任何你信任其验证邮箱的 IdP，建议开启。",
@@ -1732,10 +1919,10 @@
       "provider_active": "提供商已启用",
       "provider_active_desc": "未启用的提供商不会显示在登录页面上。",
       "admin_group_claim": "管理员组声明（可选）",
-      "admin_group_claim_ph": "",
+      "admin_group_claim_ph": "groups",
       "admin_group_claim_desc": "列出用户组的声明的名称。常见：groups。",
       "admin_group_value": "管理员组值（可选）",
-      "admin_group_value_ph": "",
+      "admin_group_value_ph": "LiftTraceAdmins",
       "admin_group_value_desc": "如果用户的 groups 声明包含此值，则每次登录时他们都会被设为管理员。",
       "logo_url": "Logo URL（可选）",
       "logo_url_ph": "https://…/authentik.png",
@@ -1859,6 +2046,7 @@
       "tone": "播放提示音",
       "tone_desc": "计时归零时短暂提示音",
       "tone_style": "提示音样式",
+      "tone_style_desc": "点击一行选择，点击 ▶ 预览",
       "preview": "预览",
       "tones": {
         "classic": "经典",
@@ -1871,8 +2059,7 @@
         "gym_desc": "低沉倒计时，归零时上扬号角",
         "minimal": "极简",
         "minimal_desc": "仅在归零时发出一声轻响"
-      },
-      "tone_style_desc": "点击一行选择，点击 ▶ 预览"
+      }
     },
     "body_stats": {
       "toggle_desc": "切换日志身体数据表中显示哪些数据",
@@ -1924,9 +2111,9 @@
       "push_service": "推送服务",
       "push_service_desc": "外部推送投递（Gotify、ntfy 或 Apprise）",
       "option_none": "无",
-      "option_apprise": "",
-      "option_gotify": "",
-      "option_ntfy": "",
+      "option_apprise": "Apprise",
+      "option_gotify": "Gotify",
+      "option_ntfy": "ntfy",
       "gotify_url": "Gotify 服务器 URL",
       "gotify_url_ph": "https://gotify.example.com",
       "gotify_token": "应用令牌",
@@ -1968,7 +2155,15 @@
       "member_missed": "成员错过指定训练",
       "member_missed_desc": "在指定日期的训练日后第二天早上，若未完成训练则推送",
       "member_reply": "成员回复了反馈",
-      "member_reply_desc": "当学员回复你的某条备注时推送"
+      "member_reply_desc": "当学员回复你的某条备注时推送",
+      "recommendation": "新的教练动态",
+      "recommendation_desc": "当有教练请求指导你，或你的教练指定了训练时。只提示是谁，绝不包含备注内容。",
+      "message": "新消息",
+      "message_desc": "当你的教练或客户给你发消息时。只提示是谁发来的，不包含内容。",
+      "email": "同时给我发邮件",
+      "email_desc": "每个对话每 30 分钟最多发一封邮件，只说明是谁发来的。需要你的账户设有电子邮箱，并且服务器已配置邮件。",
+      "answer": "客户的答复",
+      "answer_desc": "当有人接受或拒绝你的请求或你指定的训练，或者离开时。"
     },
     "summaries": {
       "weekly": "每周摘要",
