@@ -78,6 +78,9 @@
     "signing_out":  "Signing out…",
     "admin":        "admin",
     "hide":         "Hide",
+    "today":        "Today",
+    "yesterday":    "Yesterday",
+    "tomorrow":     "Tomorrow",
     "errors": {
       "cant_reach_server":      "Could not reach server",
       "failed":                 "Failed",

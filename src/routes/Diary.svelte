@@ -3,7 +3,8 @@
   import { onMount, onDestroy } from 'svelte';
   import { withFreshIds } from '../lib/workout-uuid.js';
   import { push } from 'svelte-spa-router';
-  import { _ } from 'svelte-i18n';
+  import { get } from 'svelte/store';
+  import { _, locale } from 'svelte-i18n';
   import { isNative, getServerUrl } from '../lib/platform.js';
   import { currentDate, todayLog, loadWorkout, saveWorkout, completedSetsToday, activeProgram, loadActiveProgram, todayPrescription, todaySessions, currentSessionId, switchSession, startNewSession, deleteSession } from '../stores/workout.js';
   import { weightUnit, screenKeepAwake, pageBanners, bannerStyle, restTimerEnabled, restAutoStart, restDuration, autoFillLastWeights, showCompletionSummary, exerciseReorderMethod, autoCollapseCompleted, autoNameWorkouts, confirmExerciseRemoval, autoGenerateWarmups, exerciseLoadTypes, exerciseSetTypes, caloriesBurnedEnabled, currentWeightKg, heightCm, ntFederationEnabled, cardioEnabled } from '../stores/settings.js';
@@ -1052,10 +1053,10 @@
     const d = new Date(dateStr + 'T12:00:00');
     const today = new Date(); today.setHours(12,0,0,0);
     const diff = Math.round((d - today) / 86400000);
-    if (diff === 0) return 'Today';
-    if (diff === -1) return 'Yesterday';
-    if (diff === 1) return 'Tomorrow';
-    return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    if (diff === 0) return $_('common.today');
+    if (diff === -1) return $_('common.yesterday');
+    if (diff === 1) return $_('common.tomorrow');
+    return d.toLocaleDateString(get(locale) || 'en', { weekday: 'short', month: 'short', day: 'numeric' });
   }
 
   // ── Workout Actions ───────────────────────────────────────────────

@@ -102,6 +102,9 @@
     "signing_out": "退出登录中…",
     "admin": "管理员",
     "hide": "隐藏",
+    "today": "今天",
+    "yesterday": "昨天",
+    "tomorrow": "明天",
     "errors": {
       "cant_reach_server": "无法连接服务器",
       "failed": "失败",
