@@ -1,0 +1,63 @@
+name: Deploy zh-Hans to njserver
+
+# Builds the interface here and ships dist/ to the server, which layers it on
+# the official image it already holds (it cannot pull registries).
+on:
+  push:
+    branches: [i18n/zh-Hans]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-njserver
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # Node 20 to match node:20-alpine in the Dockerfile.
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: i18n check
+        run: npm run i18n:check
+
+      - name: Build
+        run: npm run build
+
+      # The deploy key runs one fixed script on the server:
+      #   deploy <app> <version> <commit>   with the dist tarball on stdin
+      - name: Deploy
+        shell: bash
+        env:
+          NJSERVER_SSH_KEY: ${{ secrets.NJSERVER_SSH_KEY }}
+          NJSERVER_KNOWN_HOSTS: ${{ secrets.NJSERVER_KNOWN_HOSTS }}
+          NJSERVER_HOST: ${{ vars.NJSERVER_HOST }}
+          NJSERVER_PORT: ${{ vars.NJSERVER_PORT }}
+          NJSERVER_USER: ${{ vars.NJSERVER_USER }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$NJSERVER_SSH_KEY" > ~/.ssh/njserver
+          printf '%s\n' "$NJSERVER_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          app=${GITHUB_REPOSITORY##*/}
+          version=$(node -p "require('./package.json').version")
+          # Files copied verbatim from public/ are in the official image on the
+          # server already, and the link to it is slow: ship only the rest.
+          (cd dist && find . -type f | while read -r f; do cmp -s "$f" "../public/$f" && echo "$f"; done) > unchanged
+          tar -C dist -czf - --exclude-from=unchanged . | ssh -i ~/.ssh/njserver -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+            -p "$NJSERVER_PORT" "$NJSERVER_USER@$NJSERVER_HOST" deploy "$app" "$version" "$GITHUB_SHA"
