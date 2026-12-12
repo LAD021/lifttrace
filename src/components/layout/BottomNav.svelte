@@ -42,7 +42,7 @@
   function go(path) { push(path); }
 </script>
 
-<nav class="bottom-nav" role="navigation" aria-label="Main navigation">
+<nav class="bottom-nav" role="navigation" aria-label={$_('bottom_nav_ext.main_navigation')}>
   <div
     class="nav-pill"
     style="left: calc({(activeIdx / TABS.length * 100).toFixed(2)}%); width: calc(100% / {TABS.length})"
@@ -59,7 +59,7 @@
       <span class="material-symbols-rounded nav-icon">
         {tab.icon}
         {#if tab.path === '/settings' && ($updateAvailable.available || $pwaUpdateReady)}
-          <span class="nav-update-dot" aria-label="Update available"></span>
+          <span class="nav-update-dot" aria-label={$_('bottom_nav_ext.update_available')}></span>
         {/if}
         {#if tab.path === '/programs' && $coachingBadge}
           <span class="nav-update-dot" aria-label={$_('coaching.badge_aria')}></span>

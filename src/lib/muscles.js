@@ -8,6 +8,8 @@
 // map port. See NOTICE-style comment in bodyPaths.js for SVG geometry
 // attribution.
 
+import { i18nText } from './i18n-text.js';
+
 // Head-to-toe order so any list built from this reads top-down like a body.
 export const MUSCLES = [
   'trapezius', 'deltoids', 'chest', 'upper-back', 'serratus',
@@ -20,14 +22,13 @@ export const MUSCLES = [
 // Drawn as silhouette, never shaded — they carry no training load.
 export const INERT = ['head', 'hair', 'neck', 'hands', 'feet', 'knees', 'ankles'];
 
-// Display names. English source strings; when i18n arrives in v1.1.0
-// these become keys under stats.muscle.*.
+// Display names, read in the interface language (muscle_name_ext.* in the locale files).
 export const MUSCLE_NAME = {
-  trapezius: 'Traps', deltoids: 'Shoulders', chest: 'Chest', 'upper-back': 'Upper Back',
-  serratus: 'Serratus', biceps: 'Biceps', triceps: 'Triceps', forearm: 'Forearms',
-  abs: 'Abs', obliques: 'Obliques', 'lower-back': 'Lower Back', gluteal: 'Glutes',
-  quadriceps: 'Quads', hamstring: 'Hamstrings', adductors: 'Adductors',
-  'hip-flexors': 'Hip Flexors', calves: 'Calves', tibialis: 'Shins',
+  get trapezius() { return i18nText('muscle_name_ext.traps'); }, get deltoids() { return i18nText('muscle_name_ext.shoulders'); }, get chest() { return i18nText('muscle_name_ext.chest'); }, get ['upper-back']() { return i18nText('muscle_name_ext.upper_back'); },
+  get serratus() { return i18nText('muscle_name_ext.serratus'); }, get biceps() { return i18nText('muscle_name_ext.biceps'); }, get triceps() { return i18nText('muscle_name_ext.triceps'); }, get forearm() { return i18nText('muscle_name_ext.forearms'); },
+  get abs() { return i18nText('muscle_name_ext.abs'); }, get obliques() { return i18nText('muscle_name_ext.obliques'); }, get ['lower-back']() { return i18nText('muscle_name_ext.lower_back'); }, get gluteal() { return i18nText('muscle_name_ext.glutes'); },
+  get quadriceps() { return i18nText('muscle_name_ext.quads'); }, get hamstring() { return i18nText('muscle_name_ext.hamstrings'); }, get adductors() { return i18nText('muscle_name_ext.adductors'); },
+  get ['hip-flexors']() { return i18nText('muscle_name_ext.hip_flexors'); }, get calves() { return i18nText('muscle_name_ext.calves'); }, get tibialis() { return i18nText('muscle_name_ext.shins'); },
 };
 
 /**

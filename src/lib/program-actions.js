@@ -7,6 +7,7 @@
  * so both callers can own their own menus and dialogs.
  */
 import { LtApi } from './api.js';
+import { i18nText } from './i18n-text.js';
 
 /** "Push / Pull / Legs" to "Push / Pull / Legs (Copy 2)", skipping taken names. */
 export function nextCopyName(sourceName, existingNames) {

@@ -259,8 +259,7 @@
           <span class="material-symbols-rounded setup-card-icon">smartphone</span>
           <div class="setup-card-title">{$_('native_setup.use_locally')}</div>
           <p class="setup-card-desc">
-            All data stays on this device. Works fully offline, no server needed.
-            You can connect to a server later in Settings.
+            {$_('native_setup_ext.all_data_stays_device_works')}
           </p>
         </button>
 
@@ -268,8 +267,7 @@
           <span class="material-symbols-rounded setup-card-icon">cloud_sync</span>
           <div class="setup-card-title">{$_('native_setup.connect_server')}</div>
           <p class="setup-card-desc">
-            Sync with your LiftTrace server. Your workouts are available on
-            every device and the web app.
+            {$_('native_setup_ext.sync_lifttrace_server_workouts_available')}
           </p>
         </button>
       </div>
@@ -287,15 +285,14 @@
             autocorrect="off"
           />
           <p class="form-hint">
-            After you enter your server, sign-in options (password or SSO)
-            will be shown based on what your server supports.
+            {$_('native_setup_ext.after_you_enter_server_sign')}
           </p>
         </div>
 
         <div class="setup-form-actions">
           <button class="btn btn-ghost" on:click={backToChoose} disabled={connecting}>{$_('native_setup.back')}</button>
           <button class="btn btn-primary" on:click={validateAndNext} disabled={connecting}>
-            {connecting ? 'Checking…' : 'Next'}
+            {connecting ? $_('native_setup_ext.checking') : $_('radio_ext.next')}
           </button>
         </div>
       </div>
@@ -316,7 +313,7 @@
                 {:else}
                   <span class="material-symbols-rounded" style="font-size:20px">login</span>
                 {/if}
-                Sign in with {p.display_name || p.name || p.id}
+                {$_('native_setup_ext.sign', { values: { v0: p.display_name || p.name || p.id } })}
               </button>
             {/each}
           </div>
@@ -356,8 +353,7 @@
           <div class="no-auth-warning">
             <span class="material-symbols-rounded">warning</span>
             <div>
-              This server has no sign-in methods configured. Ask your admin
-              to enable password login or configure an OIDC provider.
+              {$_('native_setup_ext.server_has_no_sign_methods')}
             </div>
           </div>
         {/if}
@@ -366,7 +362,7 @@
           <button class="btn btn-ghost" on:click={backToServerUrl} disabled={connecting}>{$_('native_setup.back')}</button>
           {#if passwordLoginEnabled}
             <button class="btn btn-primary" on:click={loginWithPassword} disabled={connecting}>
-              {connecting ? 'Signing in…' : 'Sign In'}
+              {connecting ? $_('login.signing_in') : $_('native_setup_ext.sign_2')}
             </button>
           {/if}
         </div>
@@ -378,14 +374,14 @@
            to move. Only reached via password login (see header comment). -->
       <div class="migrate-summary">
         <div class="migrate-title">{$_('native_setup.migrate_title')}</div>
-        <p class="migrate-sub">Choose how to combine it with your server account.</p>
+        <p class="migrate-sub">{$_('native_setup_ext.choose_how_combine_server_account')}</p>
         <ul class="count-list">
-          {#if localCounts.workouts}<li>{localCounts.workouts} workout{localCounts.workouts === 1 ? '' : 's'}</li>{/if}
-          {#if localCounts.bodyStats}<li>{localCounts.bodyStats} body-stats {localCounts.bodyStats === 1 ? 'entry' : 'entries'}</li>{/if}
-          {#if localCounts.programs}<li>{localCounts.programs} program{localCounts.programs === 1 ? '' : 's'}{localCounts.templates ? ` (${localCounts.templates} template${localCounts.templates === 1 ? '' : 's'})` : ''}</li>{/if}
-          {#if localCounts.customExercises}<li>{localCounts.customExercises} custom exercise{localCounts.customExercises === 1 ? '' : 's'}</li>{/if}
+          {#if localCounts.workouts}<li>{$_('native_setup_ext.other', { values: { v0: localCounts.workouts } })}</li>{/if}
+          {#if localCounts.bodyStats}<li>{$_('native_setup_ext.body_stats', { values: { v0: localCounts.bodyStats, v1: (localCounts.bodyStats === 1 ? $_('native_setup_ext.entry_2') : $_('native_setup_ext.entries_2')) } })}</li>{/if}
+          {#if localCounts.programs}<li>{$_('native_setup_ext.other_2', { values: { v0: localCounts.programs, v1: localCounts.templates ? ` (${localCounts.templates} template${localCounts.templates === 1 ? '' : 's'})` : '' } })}</li>{/if}
+          {#if localCounts.customExercises}<li>{$_('native_setup_ext.custom_other', { values: { v0: localCounts.customExercises } })}</li>{/if}
           {#if localCounts.cardio}<li>{$_('sync.count_cardio', { values: { count: localCounts.cardio } })}</li>{/if}
-          {#if localCounts.settings}<li>{localCounts.settings} setting{localCounts.settings === 1 ? '' : 's'}</li>{/if}
+          {#if localCounts.settings}<li>{$_('native_setup_ext.other_3', { values: { v0: localCounts.settings } })}</li>{/if}
         </ul>
       </div>
 
@@ -393,30 +389,30 @@
         <button class="setup-card" on:click={() => migrateUpload(false)} disabled={migrateBusy}>
           <span class="material-symbols-rounded setup-card-icon">cloud_upload</span>
           <div class="setup-card-title">{$_('native_setup.upload_to_server')}</div>
-          <p class="setup-card-desc">Push everything on this device to your server. Each workout goes up as its own session, and uploading again doesn't double it.</p>
+          <p class="setup-card-desc">{$_('native_setup_ext.push_everything_device_server_each')}</p>
         </button>
 
         <button class="setup-card" on:click={migrateDownload} disabled={migrateBusy}>
           <span class="material-symbols-rounded setup-card-icon">cloud_download</span>
           <div class="setup-card-title">{$_('native_setup.replace_with_server')}</div>
-          <p class="setup-card-desc">Discard local data and load everything fresh from the server. <strong>Local entries are deleted.</strong></p>
+          <p class="setup-card-desc">{$_('native_setup_ext.discard_local_data_load_everything')} <strong>{$_('native_setup_ext.local_entries_deleted')}</strong></p>
         </button>
 
         <button class="setup-card" on:click={() => migrateUpload(true)} disabled={migrateBusy}>
           <span class="material-symbols-rounded setup-card-icon">merge</span>
           <div class="setup-card-title">{$_('native_setup.merge_both')}</div>
-          <p class="setup-card-desc">Upload local data, then pull the merged result back. Workouts already on the server stay as they are; programs and exercises may duplicate.</p>
+          <p class="setup-card-desc">{$_('native_setup_ext.upload_local_data_then_pull')}</p>
         </button>
 
         <button class="btn btn-ghost migrate-skip" on:click={migrateSkip} disabled={migrateBusy}>
-          Skip — keep server only
+          {$_('native_setup_ext.skip_keep_server_only')}
         </button>
       </div>
 
     {:else if step === 'migrating'}
       <div class="migrate-progress">
         <span class="material-symbols-rounded migrate-spinner">sync</span>
-        <div class="migrate-title">Uploading…</div>
+        <div class="migrate-title">{$_('native_setup_ext.uploading')}</div>
         <p class="migrate-sub">{STAGE_LABELS[migrateStage] || ''}</p>
         {#if migrateProgress.total > 0}
           <div class="progress-bar">
@@ -431,21 +427,21 @@
         <span class="material-symbols-rounded migrate-done-icon">check_circle</span>
         <div class="migrate-title">{$_('native_setup.migration_complete')}</div>
         <ul class="count-list">
-          {#if migrateSummary.success.workouts}<li>{migrateSummary.success.workouts} workout{migrateSummary.success.workouts === 1 ? '' : 's'} uploaded</li>{/if}
-          {#if migrateSummary.success.bodyStats}<li>{migrateSummary.success.bodyStats} body-stats {migrateSummary.success.bodyStats === 1 ? 'entry' : 'entries'} uploaded</li>{/if}
-          {#if migrateSummary.success.programs}<li>{migrateSummary.success.programs} program{migrateSummary.success.programs === 1 ? '' : 's'} uploaded</li>{/if}
-          {#if migrateSummary.success.templates}<li>{migrateSummary.success.templates} template{migrateSummary.success.templates === 1 ? '' : 's'} uploaded</li>{/if}
-          {#if migrateSummary.success.customExercises}<li>{migrateSummary.success.customExercises} custom exercise{migrateSummary.success.customExercises === 1 ? '' : 's'} uploaded</li>{/if}
-          {#if migrateSummary.success.settings}<li>{migrateSummary.success.settings} setting{migrateSummary.success.settings === 1 ? '' : 's'} uploaded</li>{/if}
+          {#if migrateSummary.success.workouts}<li>{$_('native_setup_ext.other_uploaded', { values: { v0: migrateSummary.success.workouts } })}</li>{/if}
+          {#if migrateSummary.success.bodyStats}<li>{$_('native_setup_ext.body_stats_uploaded', { values: { v0: migrateSummary.success.bodyStats, v1: (migrateSummary.success.bodyStats === 1 ? $_('native_setup_ext.entry') : $_('native_setup_ext.entries')) } })}</li>{/if}
+          {#if migrateSummary.success.programs}<li>{$_('native_setup_ext.other_uploaded_2', { values: { v0: migrateSummary.success.programs } })}</li>{/if}
+          {#if migrateSummary.success.templates}<li>{$_('native_setup_ext.other_uploaded_3', { values: { v0: migrateSummary.success.templates } })}</li>{/if}
+          {#if migrateSummary.success.customExercises}<li>{$_('native_setup_ext.custom_other_uploaded', { values: { v0: migrateSummary.success.customExercises } })}</li>{/if}
+          {#if migrateSummary.success.settings}<li>{$_('native_setup_ext.other_uploaded_4', { values: { v0: migrateSummary.success.settings } })}</li>{/if}
         </ul>
         {#if migrateSummary.errors.length > 0}
           <div class="migrate-errors">
-            <strong>{migrateSummary.errors.length} error{migrateSummary.errors.length === 1 ? '' : 's'}:</strong>
+            <strong>{$_('native_setup_ext.other_4', { values: { v0: migrateSummary.errors.length } })}</strong>
             <ul>
               {#each migrateSummary.errors.slice(0, 5) as err}
                 <li>{err.stage}: {err.name} — {err.message}</li>
               {/each}
-              {#if migrateSummary.errors.length > 5}<li>…and {migrateSummary.errors.length - 5} more</li>{/if}
+              {#if migrateSummary.errors.length > 5}<li>{$_('native_setup_ext.more', { values: { v0: migrateSummary.errors.length - 5 } })}</li>{/if}
             </ul>
           </div>
         {/if}

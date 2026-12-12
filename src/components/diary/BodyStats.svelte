@@ -37,15 +37,15 @@
   // "Body Fat %" label combined with the appended unit produced the
   // doubled "Body Fat % (%)" caption seen in the sheet.
   const ALL_STATS = [
-    { id: 'weight',  label: 'Weight' },
-    { id: 'bodyFat', label: 'Body Fat' },
-    { id: 'neck',    label: 'Neck' },
-    { id: 'chest',   label: 'Chest' },
-    { id: 'waist',   label: 'Waist' },
-    { id: 'hips',    label: 'Hips' },
-    { id: 'biceps',  label: 'Biceps' },
-    { id: 'thighs',  label: 'Thighs' },
-    { id: 'calves',  label: 'Calves' },
+    { id: 'weight',  label: $_('body_stats_ext.weight') },
+    { id: 'bodyFat', label: $_('body_stats_ext.body_fat') },
+    { id: 'neck',    label: $_('body_stats_ext.neck') },
+    { id: 'chest',   label: $_('body_stats_ext.chest') },
+    { id: 'waist',   label: $_('body_stats_ext.waist') },
+    { id: 'hips',    label: $_('body_stats_ext.hips') },
+    { id: 'biceps',  label: $_('body_stats_ext.biceps') },
+    { id: 'thighs',  label: $_('body_stats_ext.thighs') },
+    { id: 'calves',  label: $_('body_stats_ext.calves') },
   ];
 
   $: lengthUnit = $weightUnit === 'kg' ? 'cm' : 'in';
@@ -98,7 +98,7 @@
         body: JSON.stringify({ stats }),
       });
       if (!res.ok) throw new Error('Save failed');
-      showSuccess('Body stats saved');
+      showSuccess($_('body_stats_ext.body_stats_saved'));
       // Notify the desktop rail widget so it can reload its summary
       // view without a page nav.
       if (typeof window !== 'undefined') {
@@ -119,9 +119,9 @@
     <div class="bs-sheet" on:click|stopPropagation on:keydown={() => {}}>
       <div class="sheet-handle"></div>
       <div class="sheet-header-row">
-        <h3 class="sheet-title">Body Stats</h3>
+        <h3 class="sheet-title">{$_('diary.actions.body_stats')}</h3>
         <span class="sheet-date">{_fmtDate($currentDate)}</span>
-        <button class="sheet-close" on:click={() => open = false} aria-label="Close" title="Close">
+        <button class="sheet-close" on:click={() => open = false} aria-label={$_('diary_ext.close')} title={$_('diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
@@ -137,7 +137,7 @@
         </div>
 
         {#if visibleStats.length === 0}
-          <p class="bs-empty">No measurements enabled. Go to Settings → Workout to choose which stats to track.</p>
+          <p class="bs-empty">{$_('body_stats_ext.no_measurements_enabled_go_settings')}</p>
         {/if}
 
         <!-- Progress photo for this same date. The full timeline and the
@@ -156,7 +156,7 @@
       </div>
       <div class="bs-sheet-footer">
         <button class="btn btn-primary w-full" on:click={save} disabled={saving}>
-          {saving ? 'Saving…' : 'Save'}
+          {saving ? $_('diary_ext.saving') : $_('body_stats_ext.save')}
         </button>
       </div>
     </div>

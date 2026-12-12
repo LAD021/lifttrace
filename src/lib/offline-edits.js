@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * offline-edits.js: the pure half of the browser's offline mode.
  *

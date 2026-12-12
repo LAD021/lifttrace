@@ -14,37 +14,37 @@
   // fileKind is what the file-picker + button copy read to describe the
   // artefact the user is looking for (CSV vs FIT etc.).
   const SOURCES = [
-    { id: 'strong',     name: 'Strong',    hint: 'Semicolon CSV · set-level + RPE',            fileKind: 'CSV', accept: '.csv,text/csv' },
-    { id: 'hevy',       name: 'Hevy',      hint: 'Comma CSV · supersets preserved',            fileKind: 'CSV', accept: '.csv,text/csv' },
-    { id: 'fitnotes',   name: 'FitNotes',  hint: 'Android CSV · per-day organization',         fileKind: 'CSV', accept: '.csv,text/csv' },
-    { id: 'jefit',      name: 'Jefit',     hint: 'Web export · flexible header layout',        fileKind: 'CSV', accept: '.csv,text/csv' },
-    { id: 'garmin-fit', name: 'Garmin',    hint: 'FIT file · strength workouts from your watch', fileKind: 'FIT', accept: '.fit,application/octet-stream' },
+    { id: 'strong',     name: 'Strong',    hint: $_('settings_workout_import_ext.semicolon_csv_set_level_rpe'),            fileKind: 'CSV', accept: '.csv,text/csv' },
+    { id: 'hevy',       name: 'Hevy',      hint: $_('settings_workout_import_ext.comma_csv_supersets_preserved'),            fileKind: 'CSV', accept: '.csv,text/csv' },
+    { id: 'fitnotes',   name: 'FitNotes',  hint: $_('settings_workout_import_ext.android_csv_per_day_organization'),         fileKind: 'CSV', accept: '.csv,text/csv' },
+    { id: 'jefit',      name: 'Jefit',     hint: $_('settings_workout_import_ext.web_export_flexible_header_layout'),        fileKind: 'CSV', accept: '.csv,text/csv' },
+    { id: 'garmin-fit', name: 'Garmin',    hint: $_('settings_workout_import_ext.fit_file_strength_workouts_watch'), fileKind: 'FIT', accept: '.fit,application/octet-stream' },
   ];
   const INSTRUCTIONS = {
     strong: [
-      'Open Strong → Profile → Settings → Export Data',
-      'Choose Export as CSV and save the file',
-      'Tap the button below and pick the file',
+      $_('settings_workout_import_ext.open_strong_profile_settings'),
+      $_('settings_workout_import_ext.choose_export_as_csv_save'),
+      $_('settings_workout_import_ext.tap_button_below_pick_file'),
     ],
     hevy: [
-      'Open Hevy (web or mobile) → Profile → Settings → Export Data',
-      'Download the workouts.csv file',
-      'Tap the button below and pick the file',
+      $_('settings_workout_import_ext.open_hevy_web_mobile'),
+      $_('settings_workout_import_ext.download_workouts_csv'),
+      $_('settings_workout_import_ext.tap_button_below_pick_file'),
     ],
     fitnotes: [
-      'Open FitNotes → settings / side menu → Export to CSV',
-      'Share the file to this device (email, cloud, direct)',
-      'Tap the button below and pick the file',
+      $_('settings_workout_import_ext.open_fitnotes_export_csv'),
+      $_('settings_workout_import_ext.share_file_to_this_device'),
+      $_('settings_workout_import_ext.tap_button_below_pick_file'),
     ],
     jefit: [
-      'Log in to Jefit web → Account → Export Data',
-      'Pick Workout Log (CSV) and download',
-      'Tap the button below and pick the file',
+      $_('settings_workout_import_ext.login_jefit_web_export'),
+      $_('settings_workout_import_ext.pick_workout_log_csv'),
+      $_('settings_workout_import_ext.tap_button_below_pick_file'),
     ],
     'garmin-fit': [
-      'Open Garmin Connect on web → Activities → pick a strength-training activity',
-      'Click the gear icon (top-right) → Export Original',
-      'The download is a .fit file — tap the button below and pick it',
+      $_('settings_workout_import_ext.open_garmin_connect_strength'),
+      $_('settings_workout_import_ext.click_gear_export_original'),
+      $_('settings_workout_import_ext.download_is_fit_file'),
     ],
   };
   let importFileInput;
@@ -101,7 +101,7 @@
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Import failed');
       importResult = data;
-      showSuccess(`Imported ${data.imported} workout${data.imported === 1 ? '' : 's'}`);
+      showSuccess($_('settings_workout_import_ext.imported_other', { values: { v0: data.imported } }));
     } catch(e) { showError(e.message); }
     importBusy = false;
   }
@@ -126,7 +126,7 @@
     <div class="section-body" transition:slide={{ duration: 180 }}>
       <div class="card">
         <div class="card-body">
-          <p class="setting-desc">Bring in your workout history from another gym app via CSV, or a Garmin strength-training session via its raw FIT file. Your exercises are auto-matched against your LiftTrace library; anything without a match stays as free-text so nothing is lost.</p>
+          <p class="setting-desc">{$_('settings_workout_import_ext.bring_workout_history_another_gym')}</p>
 
           <div class="source-picker">
             {#each SOURCES as s}
@@ -140,7 +140,7 @@
           {#if !importFile}
             <button class="btn btn-primary import-btn" on:click={() => importFileInput.click()} disabled={importBusy}>
               <span class="material-symbols-rounded">upload_file</span>
-              {importBusy ? 'Reading…' : `Choose ${sourceLabel} ${sourceFileKind} file`}
+              {importBusy ? $_('settings_workout_import_ext.reading') : $_('settings_workout_import_ext.choose_file', { values: { v0: sourceLabel, v1: sourceFileKind } })}
             </button>
             <input bind:this={importFileInput} type="file" accept={sourceAccept} style="display:none" on:change={onPickFile} />
 
@@ -154,10 +154,10 @@
             <div class="result-card ok">
               <span class="material-symbols-rounded" style="font-size:28px;color:var(--success)">check_circle</span>
               <div>
-                <div class="result-title">Imported {importResult.imported} workout{importResult.imported === 1 ? '' : 's'}</div>
+                <div class="result-title">{$_('settings_workout_import_ext.imported_other', { values: { v0: importResult.imported } })}</div>
                 <div class="result-sub">
-                  {#if importResult.skipped > 0}{importResult.skipped} skipped (existing){#if importResult.replaced > 0}, {/if}{/if}
-                  {#if importResult.replaced > 0}{importResult.replaced} replaced{/if}
+                  {#if importResult.skipped > 0}{$_('settings_workout_import_ext.skipped_existing', { values: { v0: importResult.skipped } })}{#if importResult.replaced > 0}, {/if}{/if}
+                  {#if importResult.replaced > 0}{$_('settings_workout_import_ext.replaced', { values: { v0: importResult.replaced } })}{/if}
                 </div>
               </div>
             </div>
@@ -166,37 +166,37 @@
             <div class="preview">
               <div class="preview-head">
                 <div class="preview-title">{$_('settings_workout_import.ready_to_import')}</div>
-                <button class="preview-reset" on:click={resetImport} title="Start over">
+                <button class="preview-reset" on:click={resetImport} title={$_('settings_workout_import_ext.start_over')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               </div>
               <div class="stats">
-                <div class="stat"><span class="stat-num">{importPreview.workouts}</span><span class="stat-lbl">workouts</span></div>
-                <div class="stat"><span class="stat-num">{importPreview.sets}</span><span class="stat-lbl">sets</span></div>
-                <div class="stat"><span class="stat-num">{importPreview.matchedExercises}<span class="stat-sub">/{importPreview.uniqueExercises}</span></span><span class="stat-lbl">matched</span></div>
+                <div class="stat"><span class="stat-num">{importPreview.workouts}</span><span class="stat-lbl">{$_('settings_workout_import_ext.workouts')}</span></div>
+                <div class="stat"><span class="stat-num">{importPreview.sets}</span><span class="stat-lbl">{$_('settings_workout_import_ext.sets')}</span></div>
+                <div class="stat"><span class="stat-num">{importPreview.matchedExercises}<span class="stat-sub">/{importPreview.uniqueExercises}</span></span><span class="stat-lbl">{$_('settings_workout_import_ext.matched')}</span></div>
               </div>
               <div class="preview-range">{importPreview.dateRange.from} → {importPreview.dateRange.to}</div>
               {#if importPreview.duplicateDates > 0}
                 <div class="warn-inline">
                   <span class="material-symbols-rounded">error_outline</span>
-                  <span>{importPreview.duplicateDates} date{importPreview.duplicateDates === 1 ? '' : 's'} already have workouts logged — you'll choose skip or replace on commit.</span>
+                  <span>{$_('settings_workout_import_ext.other_already_have_workouts_logged', { values: { v0: importPreview.duplicateDates } })}</span>
                 </div>
               {/if}
               {#if importPreview.unmatchedExercises?.length > 0}
                 <details class="unmatched">
-                  <summary>{importPreview.unmatchedExercises.length} exercises not matched to your library (click to see)</summary>
+                  <summary>{$_('settings_workout_import_ext.exercises_not_matched_library_click', { values: { v0: importPreview.unmatchedExercises.length } })}</summary>
                   <ul>
                     {#each importPreview.unmatchedExercises as ex}
                       <li>{ex.name} <span class="unmatched-count">×{ex.count}</span></li>
                     {/each}
                   </ul>
-                  <p class="unmatched-hint">These will be stored as free-text — you can link them to library exercises later via the "not-linked → Replace" flow on any affected workout.</p>
+                  <p class="unmatched-hint">{$_('settings_workout_import_ext.these_stored_free_text_you')}</p>
                 </details>
               {/if}
               <div class="preview-actions">
                 <button class="btn btn-secondary" on:click={resetImport} disabled={importBusy}>{$_('settings_workout_import.cancel')}</button>
                 <button class="btn btn-primary" on:click={runCommit} disabled={importBusy}>
-                  {importBusy ? 'Importing…' : `Import ${importPreview.workouts} workouts`}
+                  {importBusy ? $_('settings_catalog_ext.importing') : `Import ${importPreview.workouts} workouts`}
                 </button>
               </div>
             </div>

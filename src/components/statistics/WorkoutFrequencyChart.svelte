@@ -24,12 +24,12 @@
   <div class="chart-card">
     <h3 class="chart-title">{$_('workout_frequency_chart.title')}</h3>
     {#if detailed}
-      <p class="chart-desc">Training days logged each week in this range.</p>
+      <p class="chart-desc">{$_('workout_frequency_chart_ext.training_days_logged_each_week')}</p>
     {/if}
     <div class="bar-chart">
       {#if goalHeightPct > 0}
-        <div class="goal-line" style="bottom: {goalHeightPct}%" title="Weekly goal: {goal}">
-          <span class="goal-label">Goal {goal}</span>
+        <div class="goal-line" style="bottom: {goalHeightPct}%" title={$_('workout_frequency_chart_ext.weekly_goal', { values: { v0: goal } })}>
+          <span class="goal-label">{$_('workout_frequency_chart_ext.goal', { values: { v0: goal } })}</span>
         </div>
       {/if}
       {#each frequency as f}
@@ -41,21 +41,21 @@
       {/each}
     </div>
     {#if detailed}
-      <p class="chart-sub">Average: {avg} workouts/week</p>
+      <p class="chart-sub">{$_('workout_frequency_chart_ext.average_workouts_week', { values: { v0: avg } })}</p>
     {/if}
   </div>
 {:else if frequency.length === 1}
   <div class="chart-card">
     <h3 class="chart-title">{$_('workout_frequency_chart.title')}</h3>
     {#if detailed}
-      <p class="chart-desc">Training days logged each week in this range.</p>
+      <p class="chart-desc">{$_('workout_frequency_chart_ext.training_days_logged_each_week')}</p>
     {/if}
     <div class="solo-stat">
       <span class="solo-value">{frequency[0].count}</span>
       <span class="solo-label">{$_('workout_frequency_chart.this_week')}</span>
     </div>
     {#if detailed}
-      <p class="chart-sub">Log another week to see trends.</p>
+      <p class="chart-sub">{$_('weekly_volume_chart_ext.log_another_week_see_trends')}</p>
     {/if}
   </div>
 {/if}

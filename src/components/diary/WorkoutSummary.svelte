@@ -65,7 +65,7 @@
     if (!workout || sharing) return;
     sharing = true;
     try { await shareWorkoutCard({ ...workout, duration_min: effectiveDurationMin }, $weightUnit); }
-    catch (e) { showError(e.message || 'Share failed'); }
+    catch (e) { showError(e.message || $_('workout_summary_ext.share_failed')); }
     sharing = false;
   }
 
@@ -89,7 +89,7 @@
       } catch {}
       await exportWorkoutCsv({ ...workout, duration_min: effectiveDurationMin }, $weightUnit, libLoadTypes);
     }
-    catch (e) { showError(e.message || 'Export failed'); }
+    catch (e) { showError(e.message || $_('workout_summary_ext.export_failed')); }
     exportingCsv = false;
   }
 
@@ -171,7 +171,7 @@
     <div class="ws-sheet" on:click|stopPropagation on:keydown={() => {}}>
       <div class="sheet-handle"></div>
       <button class="ws-close-btn" on:click={() => open = false}
-              aria-label="Close" title="Close">
+              aria-label={$_('diary_ext.close')} title={$_('diary_ext.close')}>
         <span class="material-symbols-rounded">close</span>
       </button>
 
@@ -182,17 +182,17 @@
           {#each Array(14) as _, i}<span class="conf c{i % 7}" style:--i={i}></span>{/each}
         </div>
         <span class="material-symbols-rounded ws-hero-icon">emoji_events</span>
-        <h3 class="ws-title">Workout Complete!</h3>
+        <h3 class="ws-title">{$_('workout_summary_ext.workout_complete')}</h3>
         {#if workout.name}
           <span class="ws-name">{workout.name}</span>
         {/if}
         {#if prCount > 0 || streak >= 2}
           <div class="ws-celebration-row">
             {#if prCount > 0}
-              <span class="ws-celeb-chip pr">🔥 {prCount} new {prCount === 1 ? 'PR' : 'PRs'}</span>
+              <span class="ws-celeb-chip pr">{$_('workout_summary_ext.new', { values: { v0: prCount, v1: prCount === 1 ? 'PR' : $_('workout_summary_ext.prs') } })}</span>
             {/if}
             {#if streak >= 2}
-              <span class="ws-celeb-chip streak">🔥 {streak}-day streak</span>
+              <span class="ws-celeb-chip streak">{$_('diary_ext.day_streak', { values: { v0: streak } })}</span>
             {/if}
           </div>
         {/if}
@@ -201,7 +201,7 @@
       <div class="ws-stats-grid">
         <div class="ws-stat">
           <span class="ws-stat-val">{fmtVolume(stats.volume)}</span>
-          <span class="ws-stat-label">Volume ({$weightUnit})</span>
+          <span class="ws-stat-label">{$_('workout_summary_ext.volume', { values: { v0: $weightUnit } })}</span>
         </div>
         <div class="ws-stat">
           <span class="ws-stat-val">{stats.sets}</span>
@@ -212,12 +212,12 @@
           <span class="ws-stat-label">{$_('workout_summary.exercises')}</span>
         </div>
         <button class="ws-stat ws-stat-edit" on:click={openDurationEditor}
-                title="Tap to edit duration" type="button">
+                title={$_('workout_summary_ext.tap_edit_duration')} type="button">
           {#if effectiveDurationMin > 0}
             <span class="ws-stat-val">{fmtDuration(effectiveDurationMin)}</span>
             <span class="ws-stat-label">{$_('workout_summary.duration')}</span>
           {:else}
-            <span class="ws-stat-val ws-stat-placeholder">Add</span>
+            <span class="ws-stat-val ws-stat-placeholder">{$_('workout_summary_ext.add')}</span>
             <span class="ws-stat-label">{$_('workout_summary.duration')}</span>
           {/if}
           <span class="material-symbols-rounded ws-stat-edit-icon">edit</span>
@@ -242,22 +242,22 @@
             <span class="ws-duration-unit">min</span>
             <button class="btn btn-primary ws-duration-save" on:click={submitCustomDuration}
                     disabled={!durationCustomMin || Number(durationCustomMin) <= 0} type="button">
-              Set
+              {$_('exercise_card_ext.set')}
             </button>
             <button class="btn btn-ghost ws-duration-cancel" on:click={() => durationEditing = false}
                     type="button">
-              Cancel
+              {$_('body_stats_widget_ext.cancel')}
             </button>
           </div>
         </div>
       {/if}
 
       {#if calorieEstimate != null}
-        <div class="ws-calorie-row" title={effectiveDurationMin > 0 ? 'MET-based estimate from BMR + duration' : 'Rough estimate based on set count — add a duration for a better number'}>
+        <div class="ws-calorie-row" title={effectiveDurationMin > 0 ? $_('workout_summary_ext.met_based_estimate_bmr_duration') : $_('workout_summary_ext.rough_estimate_based_set_count')}>
           <span class="material-symbols-rounded ws-calorie-icon">local_fire_department</span>
-          <span class="ws-calorie-val">~{calorieEstimate} kcal</span>
+          <span class="ws-calorie-val">{$_('workout_summary_ext.kcal', { values: { v0: calorieEstimate } })}</span>
           <span class="ws-calorie-badge" class:rough={effectiveDurationMin <= 0}>
-            {effectiveDurationMin > 0 ? 'est' : 'rough'}
+            {effectiveDurationMin > 0 ? $_('workout_summary_ext.est') : $_('workout_summary_ext.rough')}
           </span>
         </div>
       {/if}
@@ -268,7 +268,7 @@
             <div class="ws-superset">
               <div class="ws-superset-label">
                 <span class="material-symbols-rounded ss-icon">link</span>
-                Superset
+                {$_('diary_ext.superset')}
               </div>
               {#each group.members as ex}
                 {@const completed = (ex.sets || []).filter(s => s.completed)}
@@ -293,12 +293,12 @@
       </div>
 
       <div class="ws-footer">
-        <button class="btn btn-secondary ws-icon-btn" on:click={handleExportCsv} disabled={exportingCsv} title="Export CSV" aria-label="Export workout as CSV">
+        <button class="btn btn-secondary ws-icon-btn" on:click={handleExportCsv} disabled={exportingCsv} title={$_('workout_summary_ext.export_csv')} aria-label={$_('workout_summary_ext.export_workout_csv')}>
           <span class="material-symbols-rounded">{exportingCsv ? 'hourglass_top' : 'download'}</span>
         </button>
         <button class="btn btn-secondary ws-share-btn" on:click={handleShare} disabled={sharing}>
           <span class="material-symbols-rounded" style="font-size:18px">share</span>
-          {sharing ? 'Preparing…' : 'Share'}
+          {sharing ? $_('workout_summary_ext.preparing') : $_('workout_summary_ext.share')}
         </button>
         <button class="btn btn-primary ws-done-btn" on:click={() => open = false}>{$_('workout_summary.done')}</button>
       </div>

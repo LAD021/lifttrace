@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * Equipment normalization — collapses the many raw equipment strings that
  * different sources (wger / free-db / exercisedb / exercisedb-oss / custom
@@ -40,7 +42,7 @@ export function normalizeEquipment(name) {
   for (const { bucket, re } of EQUIPMENT_PATTERNS) {
     if (re.test(raw)) return bucket;
   }
-  return 'Other';
+  return i18nText('equipment_ext.other');
 }
 
 /** Stable sort comparator for bucket names — follows EQUIPMENT_BUCKETS order. */

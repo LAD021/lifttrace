@@ -1,4 +1,5 @@
 import { writable } from 'svelte/store';
+import { i18nText } from '../lib/i18n-text.js';
 
 /** Global confirm-dialog store.
  *
@@ -13,10 +14,10 @@ import { writable } from 'svelte/store';
 export const confirmRequest = writable(null);
 
 export function confirmDialog({
-  title = 'Are you sure?',
+  title = i18nText('confirm_dialog_ext.you_sure'),
   message = '',
   confirmText = 'OK',
-  cancelText = 'Cancel',
+  cancelText = i18nText('dialog_ext.cancel'),
   dangerous = false,
 } = {}) {
   return new Promise(resolve => {

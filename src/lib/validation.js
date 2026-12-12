@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * Password rules — single source of truth. Mirrors the server's validator
  * in server/routes/auth.js. Any change here should be reflected there too.
@@ -10,11 +12,11 @@
  *   - at least one special character
  */
 export function validatePassword(pw) {
-  if (!pw || pw.length < 8) return 'Password must be at least 8 characters';
-  if (!/[a-z]/.test(pw)) return 'Password must include a lowercase letter';
-  if (!/[A-Z]/.test(pw)) return 'Password must include an uppercase letter';
-  if (!/[0-9]/.test(pw)) return 'Password must include a number';
-  if (!/[^a-zA-Z0-9]/.test(pw)) return 'Password must include a special character';
+  if (!pw || pw.length < 8) return i18nText('validation_ext.password_must_least_characters');
+  if (!/[a-z]/.test(pw)) return i18nText('validation_ext.password_must_include_lowercase_letter');
+  if (!/[A-Z]/.test(pw)) return i18nText('validation_ext.password_must_include_uppercase_letter');
+  if (!/[0-9]/.test(pw)) return i18nText('validation_ext.password_must_include_number');
+  if (!/[^a-zA-Z0-9]/.test(pw)) return i18nText('validation_ext.password_must_include_special_character');
   return null;
 }
 

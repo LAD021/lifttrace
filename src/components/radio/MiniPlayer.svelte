@@ -4,6 +4,7 @@
   import { currentTrack, isPlaying, progress, volume, miniPlayerVisible, isBuffering, togglePlay, next, prev, stop, setVolume, streamNowPlaying, streamArtwork } from '../../stores/player.js';
   import { resolveAssetUrl } from '../../lib/platform.js';
   import { createEventDispatcher } from 'svelte';
+  import { _ } from 'svelte-i18n';
 
   const dispatch = createEventDispatcher();
 
@@ -29,7 +30,7 @@
         <span class="material-symbols-rounded" style="font-size:20px;color:var(--text-3)">music_note</span>
       {/if}
       {#if $isBuffering}
-        <div class="mini-art-loading" title="Loading…">
+        <div class="mini-art-loading" title={$_('diary_ext.loading')}>
           <span class="material-symbols-rounded mini-loading-icon">progress_activity</span>
         </div>
       {/if}
@@ -53,7 +54,7 @@
         <input type="range" min="0" max="1" step="0.05" value={$volume}
           on:input={e => setVolume(parseFloat(e.target.value))} class="mini-vol-slider" />
       </div>
-      <button class="mini-btn close" on:click={stop} title="Stop">
+      <button class="mini-btn close" on:click={stop} title={$_('smart_log_modal_ext.stop')}>
         <span class="material-symbols-rounded">close</span>
       </button>
     </div>

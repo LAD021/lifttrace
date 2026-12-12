@@ -2,6 +2,7 @@
   import { fly } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import { restTimer, restRemaining, addRestTime, stopRest } from '../../stores/restTimer.js';
+  import { _ } from 'svelte-i18n';
 
   $: state     = $restTimer;
   $: remaining = $restRemaining;
@@ -26,14 +27,14 @@
     <div class="rest-content">
       <div class="rest-label-col">
         <span class="rest-label">REST</span>
-        {#if state.exerciseName}<span class="rest-exercise">Next: {state.exerciseName}</span>{/if}
+        {#if state.exerciseName}<span class="rest-exercise">{$_('rest_timer_ext.next', { values: { v0: state.exerciseName } })}</span>{/if}
       </div>
       <div class="rest-time-col">
         <span class="rest-time">{displayMin}:{String(displaySec).padStart(2, '0')}</span>
       </div>
       <div class="rest-actions">
-        <button class="rest-btn" on:click={() => addRestTime(30)} title="Add 30 seconds">+30s</button>
-        <button class="rest-btn skip" on:click={() => stopRest(false)} title="Skip rest">
+        <button class="rest-btn" on:click={() => addRestTime(30)} title={$_('rest_timer_ext.add_seconds')}>+30s</button>
+        <button class="rest-btn skip" on:click={() => stopRest(false)} title={$_('rest_timer_ext.skip_rest')}>
           <span class="material-symbols-rounded">skip_next</span>
         </button>
       </div>

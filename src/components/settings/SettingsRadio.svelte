@@ -24,7 +24,7 @@
       const { ping } = await import('../../lib/radio-provider.js');
       await ping();
       radioTestResult = 'ok';
-      showSuccess(`Connected to ${radioProviderLabel || 'your music server'}`);
+      showSuccess($_('settings_radio_ext.connected', { values: { v0: radioProviderLabel || $_('settings_radio_ext.music_server') } }));
     } catch { radioTestResult = 'fail'; }
     radioTesting = false;
   }
@@ -71,10 +71,10 @@
             okLabel={radioBannerLabel}
             connectedAs={radioProviderLabel}
             subtext={radioBannerSubtext}
-            error={radioTestResult === 'fail' ? `${radioProviderLabel || 'Server'} test failed — check URL and credentials below` : ''}
+            error={radioTestResult === 'fail' ? $_('settings_radio_ext.test_failed_check', { values: { v0: radioProviderLabel || $_('updates.server.heading') } }) : ''}
             onRetest={testRadio}
             retestDisabled={radioTesting || !$radioUrl}
-            retestLabel="Test"
+            retestLabel={$_('settings_radio_ext.test')}
           />
         {/if}
         <div class="setting-row">
@@ -103,7 +103,7 @@
               <option value="emby">{$_('settings_radio.emby')}</option>
               <option value="jellyfin">{$_('settings_radio.jellyfin')}</option>
               <option value="plex">{$_('settings_radio.plex')}</option>
-              <option value="subsonic">Subsonic (Navidrome, Airsonic, Gonic)</option>
+              <option value="subsonic">{$_('settings_radio_ext.subsonic_navidrome_airsonic_gonic')}</option>
             </select>
           </div>
           <div class="setting-row">
@@ -112,15 +112,15 @@
               placeholder={$radioProvider === 'plex' ? 'https://plex.example.com:32400' : $radioProvider === 'jellyfin' ? 'https://jellyfin.example.com' : 'https://navidrome.example.com'} />
           </div>
           <div class="setting-row">
-            <span class="setting-label">{$radioProvider === 'plex' ? 'Plex Token' : 'Username'}</span>
+            <span class="setting-label">{$radioProvider === 'plex' ? $_('settings_radio_ext.plex_token') : $_('settings_radio_ext.username')}</span>
             <input class="form-input-sm" type="text" bind:value={$radioUser}
-              placeholder={$radioProvider === 'plex' ? 'Token from plex.tv/claim' : 'username'} />
+              placeholder={$radioProvider === 'plex' ? $_('settings_radio_ext.token_plex_tv_claim') : $_('settings_radio_ext.username_2')} />
           </div>
           {#if $radioProvider !== 'plex'}
             <div class="setting-row">
-              <span class="setting-label">{$radioProvider === 'emby' ? 'API Key' : 'Password'}</span>
+              <span class="setting-label">{$radioProvider === 'emby' ? $_('settings_trace.labels.api_key') : $_('settings_radio_ext.password')}</span>
               <input class="form-input-sm" type="password" bind:value={$radioPassword}
-                placeholder={$radioProvider === 'emby' ? 'API key from Emby dashboard' : 'password'} />
+                placeholder={$radioProvider === 'emby' ? $_('settings_radio_ext.api_key_emby_dashboard') : $_('settings_radio_ext.password_2')} />
             </div>
           {/if}
           <div class="setting-divider"></div>
@@ -139,7 +139,7 @@
           <div class="setting-row">
             <div class="setting-label-group">
               <span class="setting-label">{$_('settings_radio.highest_quality')}</span>
-              <span class="setting-hint">Stream original format when your library is homogeneous; falls back automatically for mixed queues</span>
+              <span class="setting-hint">{$_('settings_radio_ext.stream_original_format_library_homogeneous')}</span>
             </div>
             <Toggle bind:checked={$radioOriginalFormat} />
           </div>

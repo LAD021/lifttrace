@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * MediaSource-based audio streamer.
  *

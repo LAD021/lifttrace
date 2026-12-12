@@ -9,6 +9,7 @@
 
 // workout.js is pure (no stores), so importing it keeps this renderer self-contained.
 import { isTimedSet, fmtSetLabel } from './workout.js';
+import { i18nText } from './i18n-text.js';
 
 const W = 1080;
 const H = 1350;
@@ -130,10 +131,10 @@ export async function renderWorkoutCard(workout, unit = 'lbs') {
   // ── Stats grid (4 tiles) ────────────────────────────────────────────
   const stats = _computeStats(workout);
   const tiles = [
-    { label: 'Volume (' + unit + ')', value: _fmtVolume(stats.volume) },
-    { label: 'Sets',      value: String(stats.sets) },
-    { label: 'Exercises', value: String(stats.exercises) },
-    { label: 'Duration',  value: _fmtDuration(workout.duration_min) },
+    { label: i18nText('workout_card_ext.volume') + unit + ')', value: _fmtVolume(stats.volume) },
+    { label: i18nText('workout_card_ext.sets'),      value: String(stats.sets) },
+    { label: i18nText('workout_card_ext.exercises'), value: String(stats.exercises) },
+    { label: i18nText('workout_card_ext.duration'),  value: _fmtDuration(workout.duration_min) },
   ];
   const tileY = 320;
   const tileH = 140;
@@ -309,7 +310,7 @@ export async function shareWorkoutCard(workout, unit = 'lbs') {
     try {
       await navigator.share({
         files: [file],
-        title: 'Workout Complete',
+        title: i18nText('settings_notifications.alerts.complete'),
         text: workout.name || 'My workout',
       });
       return true;

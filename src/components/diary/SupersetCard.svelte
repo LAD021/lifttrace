@@ -40,11 +40,11 @@
     if (!t) return '';
     const diff = Date.now() - new Date(t).getTime();
     const m = Math.round(diff / 60000);
-    if (m < 60) return m <= 1 ? 'just now' : `${m}m ago`;
+    if (m < 60) return m <= 1 ? $_('coaching.time.just_now') : $_('diary_ext.m_ago', { values: { v0: m } });
     const h = Math.round(m / 60);
-    if (h < 24) return `${h}h ago`;
+    if (h < 24) return $_('diary_ext.h_ago', { values: { v0: h } });
     const d = Math.round(h / 24);
-    return d < 7 ? `${d}d ago` : new Date(t).toLocaleDateString();
+    return d < 7 ? $_('superset_card_ext.d_ago', { values: { v0: d } }) : new Date(t).toLocaleDateString();
   };
 
   $: rowKey = `ss:${supersetId}`;
@@ -112,11 +112,11 @@
       <div class="superset-badge">
         <span class="material-symbols-rounded ss-icon">link</span>
         <span class="ss-label">{$_('superset_card.superset')}</span>
-        <span class="ss-count">{exercises.length} exercises</span>
+        <span class="ss-count">{$_('diary_ext.exercises', { values: { v0: exercises.length } })}</span>
       </div>
       <div class="ss-meta">
-        <span class="ss-progress">{completedSets}/{totalSets} sets</span>
-        <button class="ss-remove-btn" on:click|stopPropagation={() => dispatch('removeSuperset', supersetId)} title="Remove entire superset">
+        <span class="ss-progress">{$_('diary_ext.sets', { values: { v0: completedSets, v1: totalSets } })}</span>
+        <button class="ss-remove-btn" on:click|stopPropagation={() => dispatch('removeSuperset', supersetId)} title={$_('superset_card_ext.remove_entire_superset')}>
           <span class="material-symbols-rounded">close</span>
         </button>
         <span class="material-symbols-rounded ss-chevron" class:rotated={!expanded}>expand_more</span>
@@ -164,7 +164,7 @@
                   </div>
                   <div class="ss-ex-feedback-body">
                     <span class="ss-ex-feedback-text">
-                      <strong>{f.trainer_name || 'Coach'}:</strong> {f.note}
+                      <strong>{f.trainer_name || $_('diary_ext.coach')}:</strong> {f.note}
                     </span>
                     {#if f.updated_at}
                       <span class="ex-feedback-time">{relTime(f.updated_at)}</span>
@@ -174,7 +174,7 @@
                         <textarea class="reply-input" rows="2"
                           use:autofocus
                           bind:value={replyDrafts[f.id]}
-                          placeholder="Reply to your coach…"></textarea>
+                          placeholder={$_('diary_extra.reply_ph')}></textarea>
                         <div class="reply-actions">
                           {#if f.member_reply}
                             <button class="reply-link danger" on:click={() => onDeleteReply(f.id)}>{$_('superset_card.delete')}</button>
@@ -183,14 +183,14 @@
                           <button class="reply-save" class:flashed={replySavedFlash === f.id}
                                   on:click={() => onSaveReply(f.id)}
                                   disabled={replySaving === f.id || !(replyDrafts[f.id] || '').trim()}>
-                            {#if replySavedFlash === f.id}<span class="material-symbols-rounded" style="font-size:14px">check</span>{:else}{replySaving === f.id ? 'Saving…' : 'Reply'}{/if}
+                            {#if replySavedFlash === f.id}<span class="material-symbols-rounded" style="font-size:14px">check</span>{:else}{replySaving === f.id ? $_('diary_ext.saving') : $_('diary_ext.reply')}{/if}
                           </button>
                         </div>
                       </div>
                     {:else if f.member_reply}
                       <button class="my-reply" on:click={() => onOpenReply(f)}>
                         <span class="my-reply-label">
-                          You{#if f.member_replied_at} · {relTime(f.member_replied_at)}{/if}
+                          {$_('diary_ext.you')}{#if f.member_replied_at} · {relTime(f.member_replied_at)}{/if}
                         </span>
                         <span class="my-reply-text">{f.member_reply}</span>
                         <span class="material-symbols-rounded my-reply-edit-icon">edit</span>
@@ -198,7 +198,7 @@
                     {:else}
                       <button class="reply-add" on:click={() => onOpenReply(f)}>
                         <span class="material-symbols-rounded" style="font-size:14px">reply</span>
-                        Reply
+                        {$_('diary_ext.reply')}
                       </button>
                     {/if}
                   </div>
@@ -210,7 +210,7 @@
 
         <button class="ss-add-exercise" on:click={() => dispatch('addToSuperset', supersetId)}>
           <span class="material-symbols-rounded">add</span>
-          Add exercise to superset
+          {$_('superset_card_ext.add_exercise_superset')}
         </button>
       </div>
     {/if}

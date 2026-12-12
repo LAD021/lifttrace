@@ -53,10 +53,10 @@
 
   // Step: library
   const LICENSE_TAGS = {
-    'wger':           { label: 'CC-BY-SA 4.0', note: 'Credit + share-alike' },
-    'free-db':        { label: 'Public Domain', note: 'No restrictions' },
-    'exercisedb':     { label: 'Commercial',    note: 'Needs RapidAPI key' },
-    'exercisedb-oss': { label: 'AGPL-3.0',      note: 'Personal use, community-hosted' },
+    'wger':           { label: 'CC-BY-SA 4.0', note: $_('wizard_ext.credit_share_alike') },
+    'free-db':        { label: $_('wizard_ext.public_domain'), note: $_('wizard_ext.no_restrictions') },
+    'exercisedb':     { label: $_('wizard_ext.commercial'),    note: $_('wizard_ext.needs_rapidapi_key') },
+    'exercisedb-oss': { label: 'AGPL-3.0',      note: $_('wizard_ext.personal_use_community_hosted') },
   };
   let libSources = [];
   let libSelected = new Set();  // source ids the user wants to import
@@ -101,7 +101,7 @@
     libImporting = false;
     libProgress = null;
     if (failed === 0) showSuccess($_('wizard.library.ready', { values: { n: done } }));
-    else showError(`${done} imported, ${failed} failed. You can retry from Settings.`);
+    else showError($_('wizard_ext.imported_failed_you_can_retry', { values: { v0: done, v1: failed } }));
     step = 6;
   }
 
@@ -321,8 +321,8 @@
           {#each Array(14) as _, i}<span class="conf c{i % 7}" style:--i={i}></span>{/each}
         </div>
         <span class="material-symbols-rounded wizard-done-icon">emoji_events</span>
-        <h2 class="wizard-done-title">You're All Set!</h2>
-        <p class="wizard-done-sub">Welcome to LiftTrace. Loading your diary…</p>
+        <h2 class="wizard-done-title">{$_('wizard_ext.you_re_all_set')}</h2>
+        <p class="wizard-done-sub">{$_('wizard_ext.welcome_lifttrace_loading_diary')}</p>
       </div>
     {:else}
     <!-- Top-bar Skip — visible past step 0, suppressed when PWA is forcing
@@ -410,7 +410,7 @@
             <input
               class="wiz-input"
               type="text"
-              placeholder="Your name (optional)"
+              placeholder={$_('wizard.name.placeholder')}
               bind:value={localName}
               autocomplete="given-name"
               style="text-align:center" />
@@ -564,7 +564,7 @@
                     class="wiz-input"
                     style="margin-top:6px"
                     type="password"
-                    placeholder="{src.name} API key"
+                    placeholder={$_('wizard_ext.api_key', { values: { v0: src.name } })}
                     bind:value={libKeys[src.id]}
                     on:click|stopPropagation
                   />

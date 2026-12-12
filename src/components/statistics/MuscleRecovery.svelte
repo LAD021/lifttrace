@@ -11,6 +11,7 @@
   import { _ } from 'svelte-i18n';
   import { computeMuscleRecovery, freshnessFor, MUSCLE_BUCKETS } from '../../lib/muscle-recovery.js';
   import BodyFigure, { SOLID, CUT, FRONT, BACK } from './BodyFigure.svelte';
+  import { i18nText } from '../../lib/i18n-text.js';
 
   export let workouts = [];
   export let exercises = [];
@@ -28,18 +29,17 @@
   function labelFor(key) { return freshnessFor(recovery[key]?.hoursAgo).label; }
   function hoursLabel(key) {
     const h = recovery[key]?.hoursAgo;
-    if (h == null) return 'no recent work';
-    if (h < 1) return 'just now';
-    if (h < 24) return `${h}h ago`;
-    const d = Math.round(h / 24);
-    return `${d} day${d === 1 ? '' : 's'} ago`;
+    if (h == null) return $_('muscle_recovery_ext.no_recent_work');
+    if (h < 1) return $_('coaching.time.just_now');
+    if (h < 24) return $_('muscle_recovery_ext.hours_ago', { values: { v0: h } });
+    return $_('muscle_recovery_ext.days_ago', { values: { v0: Math.round(h / 24) } });
   }
   // Friendly key → display name.
   const NAMES = {
-    chest: 'Chest', back: 'Back', shoulders: 'Shoulders',
-    biceps: 'Biceps', triceps: 'Triceps', forearms: 'Forearms',
-    core: 'Core', quads: 'Quads', hamstrings: 'Hamstrings',
-    glutes: 'Glutes', calves: 'Calves',
+    get chest() { return i18nText('muscle_name_ext.chest'); }, get back() { return i18nText('muscle_name_ext.back'); }, get shoulders() { return i18nText('muscle_name_ext.shoulders'); },
+    get biceps() { return i18nText('muscle_name_ext.biceps'); }, get triceps() { return i18nText('muscle_name_ext.triceps'); }, get forearms() { return i18nText('muscle_name_ext.forearms'); },
+    get core() { return i18nText('muscle_name_ext.core'); }, get quads() { return i18nText('muscle_name_ext.quads'); }, get hamstrings() { return i18nText('muscle_name_ext.hamstrings'); },
+    get glutes() { return i18nText('muscle_name_ext.glutes'); }, get calves() { return i18nText('muscle_name_ext.calves'); },
   };
 </script>
 
@@ -47,7 +47,7 @@
   <div class="recovery-head">
     <div>
       <span class="recovery-title">{$_('muscle_recovery.title')}</span>
-      <span class="recovery-sub">Hours since last completed set, past {windowDays} days</span>
+      <span class="recovery-sub">{$_('muscle_recovery_ext.hours_since_last_completed_set', { values: { v0: windowDays } })}</span>
     </div>
     <div class="recovery-legend">
       <span class="legend-dot" style="background:#ef4444"></span><span class="legend-lbl">{$_('muscle_recovery.fatigued')}</span>
@@ -91,7 +91,7 @@
       {#if focused}
         <span class="cap-name">{NAMES[focused] || focused}</span>
         <span class="cap-state" style="color:{fillFor(focused)}">{labelFor(focused)}</span>
-        <span class="cap-meta">·  {hoursLabel(focused)}  ·  {recovery[focused]?.sets || 0} sets</span>
+        <span class="cap-meta">{$_('muscle_recovery_ext.sets', { values: { v0: hoursLabel(focused), v1: recovery[focused]?.sets || 0 } })}</span>
       {/if}
     </div>
   </div>

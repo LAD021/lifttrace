@@ -10,6 +10,7 @@
     removeFromQueue, playTrack, stop, streamNowPlaying, streamArtwork,
   } from '../../stores/player.js';
   import { resolveAssetUrl } from '../../lib/platform.js';
+  import { _ } from 'svelte-i18n';
 
   export let open = false;
 
@@ -116,14 +117,14 @@
         {#if $isBuffering}
           <div class="fp-loading">
             <span class="material-symbols-rounded fp-loading-icon">progress_activity</span>
-            <span class="fp-loading-text">Loading…</span>
+            <span class="fp-loading-text">{$_('diary_ext.loading')}</span>
           </div>
         {/if}
       </div>
 
       <!-- Track info -->
       <div class="fp-info">
-        <div class="fp-title">{$currentTrack?.title || 'No track'}</div>
+        <div class="fp-title">{$currentTrack?.title || $_('full_player_ext.no_track')}</div>
         <div class="fp-artist">{$streamNowPlaying ? `♪ ${$streamNowPlaying}` : ($currentTrack?.artist || '')}</div>
       </div>
 
@@ -171,7 +172,7 @@
       {#if $queue.length > 1}
         <button class="fp-queue-toggle" on:click={() => $showQueue = !$showQueue}>
           <span class="material-symbols-rounded" style="font-size:18px">queue_music</span>
-          Queue · {$queueIndex + 1} of {$queue.length}
+          {$_('full_player_ext.queue', { values: { v0: $queueIndex + 1, v1: $queue.length } })}
           <span class="material-symbols-rounded" style="font-size:16px">{$showQueue ? 'expand_less' : 'expand_more'}</span>
         </button>
       {/if}
@@ -194,7 +195,7 @@
                 <span class="fp-queue-title">{track.title}</span>
                 <span class="fp-queue-artist">{track.artist}</span>
               </div>
-              <button class="fp-queue-remove" on:click|stopPropagation={() => removeFromQueue(i)} title="Remove">
+              <button class="fp-queue-remove" on:click|stopPropagation={() => removeFromQueue(i)} title={$_('smart_log_modal_ext.remove')}>
                 <span class="material-symbols-rounded" style="font-size:18px">close</span>
               </button>
             </div>

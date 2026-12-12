@@ -142,7 +142,7 @@
       // Only update if the user hasn't tapped another card mid-fetch.
       if (_previewSelected?.id === program.id) _previewSelected = full;
     } catch (e) {
-      showError(e.message || 'Failed to load program');
+      showError(e.message || $_('programs_ext.failed_load_program'));
     }
     _previewLoading = false;
   }
@@ -180,7 +180,7 @@
     <div class="header-actions">
       <button class="btn-primary-sm" on:click={() => showCreate = true}>
         <span class="material-symbols-rounded">add</span>
-        New
+        {$_('programs_ext.new')}
       </button>
     </div>
   </header>
@@ -193,12 +193,12 @@
          preview pane on the right. On mobile this is a plain block. -->
     <div class="programs-body">
     {#if loading}
-      <div class="loading">Loading programs...</div>
+      <div class="loading">{$_('diary_ext.loading_programs')}</div>
     {:else if programs.length === 0}
       <div class="empty">
         <span class="material-symbols-rounded">calendar_month</span>
         <h3>{$_('programs.empty_title')}</h3>
-        <p>Create a training program to organize your workout templates.</p>
+        <p>{$_('programs_ext.create_training_program_organize_workout')}</p>
         <button class="btn btn-primary" on:click={() => showCreate = true}>{$_('programs.create_program')}</button>
       </div>
     {:else}
@@ -217,12 +217,12 @@
               {/if}
             </div>
             <div class="card-meta">
-              <span class="goal-tag">{p.goal}</span>
-              <span class="template-count">{p.template_count} workouts</span>
+              <span class="goal-tag">{GOALS.find(g => g.id === p.goal)?.label || p.goal}</span>
+              <span class="template-count">{$_('program_detail_ext.workouts', { values: { v0: p.template_count } })}</span>
               {#if p.is_assigned && p.assigned_by_name}
-                <span class="coach-badge" title="Assigned by your coach">
+                <span class="coach-badge" title={$_('programs_ext.assigned_coach')}>
                   <span class="material-symbols-rounded" style="font-size:12px">supervisor_account</span>
-                  Coach: {p.assigned_by_name}
+                  {$_('programs_ext.coach', { values: { v0: p.assigned_by_name } })}
                 </span>
               {/if}
             </div>
@@ -236,13 +236,13 @@
             {#if p.is_active && (p.weeks_active > 0 || p.sessions_in_program > 0)}
               <div class="card-progress">
                 {#if p.duration_weeks > 1 && p.current_week}
-                  <span class="progress-stat">Week {p.current_week} of {p.duration_weeks}</span>
+                  <span class="progress-stat">{$_('diary_ext.week_2', { values: { v0: p.current_week, v1: p.duration_weeks } })}</span>
                 {:else if p.weeks_active > 0}
-                  <span class="progress-stat">Week {p.weeks_active}</span>
+                  <span class="progress-stat">{$_('diary_ext.week', { values: { v0: p.weeks_active } })}</span>
                 {/if}
                 {#if p.sessions_in_program > 0}
                   <span class="progress-sep">·</span>
-                  <span class="progress-stat">{p.sessions_in_program} {p.sessions_in_program === 1 ? 'session' : 'sessions'}</span>
+                  <span class="progress-stat">{p.sessions_in_program} {p.sessions_in_program === 1 ? $_('programs_ext.session') : $_('programs_ext.sessions')}</span>
                 {/if}
               </div>
             {/if}
@@ -265,9 +265,9 @@
           <div class="ppp-title-block">
             <h3 class="ppp-title">{p.name}</h3>
             <div class="ppp-meta">
-              <span class="goal-tag">{p.goal}</span>
+              <span class="goal-tag">{GOALS.find(g => g.id === p.goal)?.label || p.goal}</span>
               {#if p.duration_weeks && p.duration_weeks > 1}
-                <span class="ppp-meta-item">{p.duration_weeks} weeks</span>
+                <span class="ppp-meta-item">{$_('programs_ext.weeks', { values: { v0: p.duration_weeks } })}</span>
               {/if}
               {#if p.is_active}
                 <span class="active-badge">{$_('programs.active')}</span>
@@ -280,7 +280,7 @@
               <span class="material-symbols-rounded">more_vert</span>
             </button>
             <button class="ppp-close" on:click={() => { _previewSelected = null; }}
-                    aria-label="Close preview" title="Close preview">
+                    aria-label={$_('exercises_ext.close_preview')} title={$_('exercises_ext.close_preview')}>
               <span class="material-symbols-rounded">close</span>
             </button>
           </div>
@@ -288,11 +288,11 @@
         {#if p.description}
           <p class="ppp-desc">{p.description}</p>
         {/if}
-        <div class="ppp-templates-head">Workouts</div>
+        <div class="ppp-templates-head">{$_('programs_ext.workouts')}</div>
         {#if _previewLoading && !p.templates}
-          <div class="ppp-loading">Loading…</div>
+          <div class="ppp-loading">{$_('diary_ext.loading')}</div>
         {:else if !p.templates || p.templates.length === 0}
-          <div class="ppp-empty-templates">No workouts yet in this program.</div>
+          <div class="ppp-empty-templates">{$_('programs_ext.no_workouts_yet_program')}</div>
         {:else}
           <ol class="ppp-templates">
             {#each p.templates as t, i}
@@ -303,7 +303,7 @@
                   <div class="ppp-template-body">
                     <span class="ppp-template-name">{t.name || `Day ${i + 1}`}</span>
                     {#if t.exercises && t.exercises.length}
-                      <span class="ppp-template-meta">{t.exercises.length} {t.exercises.length === 1 ? 'exercise' : 'exercises'}</span>
+                      <span class="ppp-template-meta">{t.exercises.length} {t.exercises.length === 1 ? $_('coaching_ext.exercise') : $_('coaching_ext.exercises')}</span>
                     {/if}
                   </div>
                   <span class="material-symbols-rounded ppp-template-chev">chevron_right</span>
@@ -320,7 +320,7 @@
           actions={_previewActions} on:select={_onPreviewAction} />
         <Sheet bind:open={_renameOpen} title={$_('programs.rename_title')}>
           <div class="ppp-rename">
-            <input class="input" bind:value={_renameValue} maxlength="120" aria-label="Program name"
+            <input class="input" bind:value={_renameValue} maxlength="120" aria-label={$_('program_detail_ext.program_name')}
               on:keydown={(e) => { if (e.key === 'Enter') _commitRename(); }} />
             <div class="ppp-rename-actions">
               <button class="btn btn-secondary" on:click={() => _renameOpen = false}>{$_('common.cancel')}</button>
@@ -331,8 +331,8 @@
       {:else}
         <div class="ppp-empty">
           <span class="material-symbols-rounded ppp-empty-icon">calendar_month</span>
-          <p class="ppp-empty-title">Preview any program</p>
-          <p class="ppp-empty-desc">Tap any card to see its day-by-day workout structure here without opening it.</p>
+          <p class="ppp-empty-title">{$_('programs_ext.preview_any_program')}</p>
+          <p class="ppp-empty-desc">{$_('programs_ext.tap_any_card_see_day')}</p>
         </div>
       {/if}
     </aside>
@@ -345,7 +345,7 @@
     <h3 class="form-title">{$_('programs.new_program')}</h3>
     <div class="form-group">
       <label class="form-label">{$_('programs.name')}</label>
-      <input class="form-input" type="text" bind:value={newName} placeholder="e.g. Cutting 2026" autofocus
+      <input class="form-input" type="text" bind:value={newName} placeholder={$_('programs_ext.e_g_cutting')} autofocus
         on:keydown={e => e.key === 'Enter' && createProgram()} />
     </div>
     <div class="form-group">
@@ -355,15 +355,15 @@
       </select>
     </div>
     <div class="form-group">
-      <label class="form-label">Duration (weeks)</label>
+      <label class="form-label">{$_('program_detail_ext.duration_weeks')}</label>
       <input class="form-input" type="number" min="1" max="52" bind:value={newDurationWeeks}
         placeholder="1" />
-      <p class="form-hint">Weeks in this training block. More than 1 enables per-week progression (different sets/reps/tempo/rest each week).</p>
+      <p class="form-hint">{$_('programs_ext.weeks_training_block_more_than')}</p>
     </div>
     <div class="form-actions">
       <button class="btn btn-secondary" on:click={() => showCreate = false}>{$_('programs.cancel')}</button>
       <button class="btn btn-primary" on:click={createProgram} disabled={creating || !newName.trim()}>
-        {creating ? 'Creating...' : 'Create'}
+        {creating ? $_('programs_ext.creating') : $_('programs_ext.create')}
       </button>
     </div>
   </div>

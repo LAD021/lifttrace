@@ -8,6 +8,7 @@ import { isNative } from '../lib/platform.js';
 // finish notification never schedules → no sound + no vibration when the
 // app is backgrounded. Do not change this to dynamic.
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { i18nText } from '../lib/i18n-text.js';
 
 /**
  * Persistent rest-timer state that survives page navigation AND backgrounded
@@ -213,8 +214,8 @@ async function _ensureNativeNotifReady() {
     try {
       await LocalNotifications.createChannel({
         id:          REST_TIMER_CHANNEL_FINISH,
-        name:        'Rest timer',
-        description: 'Tells you when your rest period is over.',
+        name:        i18nText('rest_timer_ext.rest_timer'),
+        description: i18nText('rest_timer_ext.tells_you_rest_period_over'),
         importance:  4, visibility: 1,
         vibration:   false,
         sound:       null,
@@ -293,7 +294,7 @@ async function _scheduleNativeFinish(state) {
     if (T > Date.now()) {
       cues.push({
         at: T, sound: '', vibrate: wantVibe, finale: true,
-        title: 'Rest complete', body,
+        title: i18nText('rest_timer_ext.rest_complete'), body,
         // Mirrored to the watch only when the watch does not have the rest
         // itself. When it does, it rings with its own alarm and its own
         // words, and a second unlabelled copy of this is the thing that made
@@ -304,7 +305,7 @@ async function _scheduleNativeFinish(state) {
     const fireAt = new Date(T);
     const notifications = [{
       id:        REST_TIMER_AUDIO_ID,
-      title:     'Rest complete',
+      title:     i18nText('rest_timer_ext.rest_complete'),
       body,
       smallIcon: 'ic_stat_icon_config_sample',
       group:     'rest-timer',

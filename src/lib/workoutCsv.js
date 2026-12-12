@@ -24,6 +24,7 @@
 
 import { isNative } from './platform.js';
 import { isTimedSet } from './workout.js';
+import { i18nText } from './i18n-text.js';
 
 function _escape(v) {
   if (v == null) return '';
@@ -161,7 +162,7 @@ export async function exportWorkoutCsv(workout, weightUnit = 'lbs', libraryLoadT
     });
     try {
       await Share.share({
-        title: 'LiftTrace workout',
+        title: i18nText('workout_csv_ext.lifttrace_workout'),
         text: filename,
         url: writeRes?.uri,
         dialogTitle: 'Save workout CSV',

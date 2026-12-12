@@ -12,6 +12,7 @@
 -->
 <script>
   import { estimate, STRENGTH_LABELS, STRENGTH_COLORS } from '../../lib/password-strength.js';
+  import { _ } from 'svelte-i18n';
 
   export let password = '';
   export let userInputs = [];
@@ -52,7 +53,7 @@
     <div class="strength-row">
       <span class="strength-label" style="color:{_color}">{_label}</span>
       {#if _belowMin}
-        <span class="strength-min">· below required strength</span>
+        <span class="strength-min">{$_('password_strength_meter_ext.below_required_strength')}</span>
       {/if}
     </div>
     {#if _warning || _suggest.length > 0}

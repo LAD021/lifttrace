@@ -42,7 +42,7 @@
         encoding: Encoding.UTF8,
       });
       try {
-        await Share.share({ title: 'LiftTrace catalog template', url: written?.uri, dialogTitle: 'Save template' });
+        await Share.share({ title: $_('settings_catalog_ext.lifttrace_catalog_template'), url: written?.uri, dialogTitle: 'Save template' });
       } catch { /* dismissed; the file is still saved */ }
     } catch (err) { showError(err?.message || String(err)); }
   }
@@ -59,12 +59,12 @@
 
   async function importSource(src) {
     if (src.requiresKey && !sourceKeys[src.id]) {
-      showError(`${src.name} requires an API key`); return;
+      showError($_('settings_catalog_ext.requires_api_key', { values: { v0: src.name } })); return;
     }
     sourceBusy = { ...sourceBusy, [src.id]: 'import' };
     try {
       const r = await LtApi.importExerciseSource(src.id, sourceKeys[src.id]);
-      showSuccess(`${src.name}: imported ${r.count}`);
+      showSuccess($_('settings_catalog_ext.imported_2', { values: { v0: src.name, v1: r.count } }));
       await loadExerciseSources();
     } catch(e) { showError(e.message); }
     sourceBusy = { ...sourceBusy, [src.id]: null };
@@ -95,7 +95,7 @@
         }
       }
       await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
-      showSuccess(`Cached ${urls.length} exercise media files for offline use`);
+      showSuccess($_('settings_catalog_ext.cached_exercise_media_files_offline', { values: { v0: urls.length } }));
     } catch(e) { showError(e.message); }
     precacheBusy = false;
     setTimeout(() => { precacheProgress = null; }, 3000);
@@ -111,7 +111,7 @@
     sourceBusy = { ...sourceBusy, [src.id]: 'clear' };
     try {
       const r = await LtApi.clearExerciseSource(src.id);
-      showSuccess(`${src.name}: cleared ${r.removed} exercises`);
+      showSuccess($_('settings_catalog_ext.cleared_exercises', { values: { v0: src.name, v1: r.removed } }));
       await loadExerciseSources();
     } catch(e) { showError(e.message); }
     sourceBusy = { ...sourceBusy, [src.id]: null };
@@ -197,7 +197,7 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data?.error || `Import failed (${res.status})`);
       customCatalogResult = data;
-      showSuccess(`Imported ${data.count} exercises to "${data.catalogName}"`);
+      showSuccess($_('settings_catalog_ext.imported_exercises', { values: { v0: data.count, v1: data.catalogName } }));
       customCatalogJson = ''; customCatalogName = '';
       await loadExerciseSources();
       await loadImportedCatalogs();
@@ -248,7 +248,7 @@
     })) return;
     try {
       const r = await LtApi.deleteAllCustomExercises();
-      showSuccess(`Deleted ${r.removed} custom exercises`);
+      showSuccess($_('settings_catalog_ext.deleted_custom_exercises', { values: { v0: r.removed } }));
       await loadCustomExercises();
     } catch(e) { showError(e.message); }
   }
@@ -275,7 +275,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: cat.name }),
       });
-      showSuccess(`Deleted "${cat.name}"`);
+      showSuccess($_('settings_catalog_ext.deleted', { values: { v0: cat.name } }));
       await loadExerciseSources();
       await loadImportedCatalogs();
     } catch(e) { showError(e.message); }
@@ -305,10 +305,7 @@
               {#if src.requiresKey && canManageLibrary && !localOnly}
                 <input class="form-input-sm src-key" type="password" placeholder={$_('settings_catalog.rapidapi_key_ph')} bind:value={sourceKeys[src.id]} />
                 <div class="src-byok-note">
-                  Bring your own RapidAPI key. By enabling this source you confirm you have an
-                  active subscription (free tier available) and accept RapidAPI's and the API
-                  provider's terms. LiftTrace is not affiliated with RapidAPI or ExerciseDB and
-                  has no relationship with either; you are the API consumer.
+                  {$_('settings_catalog_ext.bring_own_rapidapi_key_enabling')}
                 </div>
               {/if}
             </div>
@@ -318,14 +315,14 @@
               {/if}
               {#if canManageLibrary && !(localOnly && src.requiresKey)}
               <button class="btn btn-secondary btn-sm" disabled={sourceBusy[src.id] === 'import'} on:click={() => importSource(src)}>
-                {sourceBusy[src.id] === 'import' ? 'Importing\u2026' : (src.count > 0 ? 'Re-import' : 'Import')}
+                {sourceBusy[src.id] === 'import' ? $_('settings_catalog_ext.importing') : (src.count > 0 ? $_('settings_catalog_ext.re_import') : $_('exercises_ext.import'))}
               </button>
               {/if}
               {#if src.count > 0 && canManageLibrary}
                 <button class="btn btn-secondary btn-sm src-clear" disabled={sourceBusy[src.id] === 'clear'} on:click={() => clearSource(src)}
-                  title="Clear {src.count} imported exercises (source stays available to re-import)">
+                  title={$_('settings_catalog_ext.clear_imported_exercises_source_stays', { values: { v0: src.count } })}>
                   <span class="material-symbols-rounded" style="font-size:16px">delete_sweep</span>
-                  {sourceBusy[src.id] === 'clear' ? 'Clearing\u2026' : 'Clear'}
+                  {sourceBusy[src.id] === 'clear' ? 'Clearing\u2026' : $_('set_row_ext.clear')}
                 </button>
               {/if}
             </div>
@@ -339,7 +336,7 @@
         <div style="padding:14px 16px;display:flex;flex-direction:column;gap:10px">
           <div class="setting-label-group">
             <span class="setting-label">{$_('settings_catalog.offline_library')}</span>
-            <span class="setting-hint">Pre-download every exercise GIF / image to your device cache. Useful for gyms without signal or before going mobile. Re-run any time after importing a new source.</span>
+            <span class="setting-hint">{$_('settings_catalog_ext.pre_download_every_exercise_gif')}</span>
           </div>
           {#if precacheProgress}
             <div class="precache-progress">
@@ -351,7 +348,7 @@
           {/if}
           <button class="btn btn-secondary" style="height:36px;font-size:13px;align-self:flex-start" on:click={precacheMedia} disabled={precacheBusy}>
             <span class="material-symbols-rounded" style="font-size:16px">{precacheBusy ? 'downloading' : 'download_for_offline'}</span>
-            {precacheBusy ? 'Caching\u2026' : 'Pre-cache media for offline'}
+            {precacheBusy ? 'Caching\u2026' : $_('settings_catalog_ext.pre_cache_media_offline')}
           </button>
         </div>
       </div>
@@ -361,10 +358,10 @@
       <div class="card">
         <div style="padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px">
           <div style="font-size:12px;color:var(--text-3)">
-            {customExercises.length} exercise{customExercises.length === 1 ? '' : 's'} you've created
+            {$_('settings_catalog_ext.other_you_ve_created', { values: { v0: customExercises.length } })}
           </div>
           <button class="btn btn-primary btn-sm" on:click={openCreate}>
-            <span class="material-symbols-rounded" style="font-size:16px">add</span> Create
+            <span class="material-symbols-rounded" style="font-size:16px">add</span> {$_('programs_ext.create')}
           </button>
         </div>
         {#if customExercises.length > 0}
@@ -384,10 +381,10 @@
                   {ex.category || 'uncategorized'}{#if (ex.primary_muscles || []).length} · {(ex.primary_muscles || []).slice(0, 3).join(', ')}{/if}
                 </span>
               </div>
-              <button class="my-ex-btn" on:click={() => openEdit(ex)} title="Edit">
+              <button class="my-ex-btn" on:click={() => openEdit(ex)} title={$_('coaching_ext.edit')}>
                 <span class="material-symbols-rounded">edit</span>
               </button>
-              <button class="my-ex-btn danger" on:click={() => removeCustom(ex)} title="Delete">
+              <button class="my-ex-btn danger" on:click={() => removeCustom(ex)} title={$_('coaching_ext.delete')}>
                 <span class="material-symbols-rounded">delete</span>
               </button>
             </div>
@@ -396,7 +393,7 @@
           <div style="padding:10px 16px">
             <button class="btn btn-secondary btn-sm" style="color:var(--danger);border-color:color-mix(in srgb, var(--danger) 30%, var(--border))" on:click={removeAllCustom}>
               <span class="material-symbols-rounded" style="font-size:16px">delete_sweep</span>
-              Delete all my exercises
+              {$_('settings_catalog_ext.delete_all_my_exercises')}
             </button>
           </div>
         {/if}
@@ -405,11 +402,7 @@
       <p class="sub-label">{$_('settings_catalog.custom_catalog')}</p>
       <div class="card cc-card">
         <p class="cc-intro">
-          Import your own exercises from JSON. Useful for sharing
-          curated catalogs between users, migrating from another app,
-          or pulling in data from a third-party source. Grab the
-          starter template below, fill it in, and pick or paste it
-          back in.
+          {$_('settings_catalog_ext.import_own_exercises_json_useful')}
         </p>
         <div class="cc-template-row">
           <a class="btn btn-secondary cc-template-btn"
@@ -417,13 +410,13 @@
             download="lifttrace-catalog-template.json"
             on:click={downloadTemplate}>
             <span class="material-symbols-rounded" style="font-size:16px">download</span>
-            Download template
+            {$_('settings_catalog_ext.download_template')}
           </a>
         </div>
         <details class="cc-format">
           <summary>
             <span class="material-symbols-rounded cc-format-chev">expand_more</span>
-            Expected JSON format
+            {$_('settings_catalog_ext.expected_json_format')}
           </summary>
           <pre class="cc-format-example">{`{
   "exercises": [
@@ -441,15 +434,14 @@
   ]
 }`}</pre>
           <p class="cc-format-note">
-            Only <code>name</code> is required. A bare array (no
-            wrapper object) is also accepted.
+            {$_('settings_catalog_ext.only')} <code>name</code> {$_('settings_catalog_ext.required_bare_array_no_wrapper')}
           </p>
         </details>
 
         <label class="cc-field">
           <span class="cc-field-label">{$_('settings_catalog.catalog_name')}</span>
           <input class="form-input-sm cc-input" type="text" bind:value={customCatalogName}
-            placeholder="e.g. My Exercises" maxlength="60" />
+            placeholder={$_('settings_catalog_ext.e_g_my_exercises')} maxlength="60" />
         </label>
 
         <label class="cc-field">
@@ -461,14 +453,14 @@
         <div class="cc-actions">
           <label class="btn btn-secondary cc-file-btn">
             <span class="material-symbols-rounded" style="font-size:16px">upload_file</span>
-            Pick JSON file
+            {$_('settings_catalog_ext.pick_json_file')}
             <input type="file" accept=".json,application/json" style="display:none"
               bind:this={customCatalogFile} on:change={_onCatalogFile} />
           </label>
           {#if customCatalogJson}
             <button class="btn btn-secondary cc-clear-btn"
               on:click={() => { customCatalogJson = ''; customCatalogError = ''; customCatalogResult = null; }}>
-              Clear
+              {$_('set_row_ext.clear')}
             </button>
           {/if}
           <div class="cc-actions-spacer"></div>
@@ -477,9 +469,9 @@
             disabled={customCatalogImporting || !customCatalogName.trim() || !customCatalogJson.trim()}>
             {#if customCatalogImporting}
               <span class="material-symbols-rounded spin" style="font-size:16px">autorenew</span>
-              Importing…
+              {$_('settings_catalog_ext.importing')}
             {:else}
-              Import
+              {$_('exercises_ext.import')}
             {/if}
           </button>
         </div>
@@ -490,9 +482,9 @@
         {#if customCatalogResult}
           <p class="cc-result">
             <span class="cc-result-count">{customCatalogResult.count}</span>
-            imported to "{customCatalogResult.catalogName}"
-            {#if customCatalogResult.duplicates > 0}, <span style="color:var(--warning)">{customCatalogResult.duplicates}</span> duplicates skipped{/if}
-            {#if customCatalogResult.skipped > 0}, <span style="color:var(--text-3)">{customCatalogResult.skipped}</span> invalid rows skipped{/if}
+            {$_('settings_catalog_ext.imported', { values: { v0: customCatalogResult.catalogName } })}
+            {#if customCatalogResult.duplicates > 0}, <span style="color:var(--warning)">{customCatalogResult.duplicates}</span> {$_('settings_catalog_ext.duplicates_skipped')}{/if}
+            {#if customCatalogResult.skipped > 0}, <span style="color:var(--text-3)">{customCatalogResult.skipped}</span> {$_('settings_catalog_ext.invalid_rows_skipped')}{/if}
           </p>
         {/if}
       </div>
@@ -510,7 +502,7 @@
               </div>
               <div class="src-actions" style="flex-direction:row;align-items:center">
                 <Toggle checked={cat.enabled} on:change={() => toggleCatalog(cat)} />
-                <button class="btn-icon-danger" on:click={() => deleteCatalog(cat)} title="Delete catalog">
+                <button class="btn-icon-danger" on:click={() => deleteCatalog(cat)} title={$_('settings_catalog_ext.delete_catalog')}>
                   <span class="material-symbols-rounded" style="font-size:20px">delete</span>
                 </button>
               </div>

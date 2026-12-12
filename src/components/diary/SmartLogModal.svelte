@@ -92,7 +92,7 @@
     try {
       const parsed = await parseInput(t);
       if (!parsed.exercises?.length) {
-        errorMsg = "Couldn't find any exercises in that. Try something like \"bench 3x5 at 225\".";
+        errorMsg = $_('smart_log_modal_ext.couldn_t_find_any_exercises');
         phase = 'input';
         return;
       }
@@ -132,7 +132,7 @@
     try {
       const merged = mergeIntoWorkout(matched, existingLog);
       if (onSave) await onSave(merged);
-      showSuccess(`Added ${matched.length} exercise${matched.length > 1 ? 's' : ''}`);
+      showSuccess($_('smart_log_modal_ext.added_other', { values: { v0: matched.length } }));
       open = false;
       phase = 'input';
       inputText = '';
@@ -166,14 +166,14 @@
       <div class="sl-header">
         <span class="material-symbols-rounded sl-header-icon">auto_awesome</span>
         <h3 class="sl-title">{$_('smart_log.title')}</h3>
-        <button class="sl-close" on:click={closeAndReset} title="Close">
+        <button class="sl-close" on:click={closeAndReset} title={$_('diary_ext.close')}>
           <span class="material-symbols-rounded">close</span>
         </button>
       </div>
 
       {#if phase === 'input'}
         <div class="sl-body">
-          <p class="sl-desc">Type or speak your workout. Example: {exampleHint}</p>
+          <p class="sl-desc">{$_('smart_log_modal_ext.type_speak_workout_example', { values: { v0: exampleHint } })}</p>
           <div class="sl-input-wrap">
             <textarea
               bind:this={inputEl}
@@ -185,7 +185,7 @@
             ></textarea>
             {#if voiceAvailable}
               <button class="sl-mic" class:listening on:click={toggleMic}
-                title={listening ? 'Stop' : 'Speak'}>
+                title={listening ? $_('smart_log_modal_ext.stop') : $_('smart_log_modal_ext.speak')}>
                 <span class="material-symbols-rounded">{listening ? 'stop_circle' : 'mic'}</span>
               </button>
             {/if}
@@ -197,7 +197,7 @@
             <button class="btn btn-secondary" on:click={closeAndReset}>{$_('smart_log.cancel')}</button>
             <button class="btn btn-primary" on:click={runParse} disabled={!inputText.trim()}>
               <span class="material-symbols-rounded" style="font-size:18px">arrow_forward</span>
-              Parse
+              {$_('smart_log_modal_ext.parse')}
             </button>
           </div>
         </div>
@@ -205,31 +205,31 @@
       {:else if phase === 'parsing'}
         <div class="sl-body sl-center">
           <span class="material-symbols-rounded sl-spin">autorenew</span>
-          <p class="sl-center-msg">Reading your workout…</p>
+          <p class="sl-center-msg">{$_('smart_log_modal_ext.reading_workout')}</p>
         </div>
 
       {:else if phase === 'review'}
         <div class="sl-body sl-review">
-          <p class="sl-desc">Review and tweak, then save.</p>
+          <p class="sl-desc">{$_('smart_log_modal_ext.review_tweak_then_save')}</p>
           {#each matched as item, i (i)}
             <div class="sl-item" class:unmatched={!item.best}>
               <div class="sl-item-head">
                 {#if item.best}
                   <span class="sl-item-name">{item.best.name}</span>
                   {#if item.superset_group}
-                    <span class="sl-ss-badge">Superset {item.superset_group}</span>
+                    <span class="sl-ss-badge">{$_('smart_log_modal_ext.superset', { values: { v0: item.superset_group } })}</span>
                   {/if}
                 {:else}
                   <span class="sl-item-name sl-unmatched">"{item.raw}"</span>
-                  <span class="sl-unmatched-badge">not in library</span>
+                  <span class="sl-unmatched-badge">{$_('smart_log_modal_ext.not_library')}</span>
                 {/if}
-                <button class="sl-item-remove" on:click={() => removeItem(i)} title="Remove">
+                <button class="sl-item-remove" on:click={() => removeItem(i)} title={$_('smart_log_modal_ext.remove')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               </div>
               {#if item.candidates.length > 1}
                 <div class="sl-candidates">
-                  <span class="sl-candidates-label">Match:</span>
+                  <span class="sl-candidates-label">{$_('smart_log_modal_ext.match')}</span>
                   {#each item.candidates.slice(0, 4) as c}
                     <button
                       class="sl-chip"
@@ -252,12 +252,12 @@
                     <input
                       class="sl-set-input" type="number" min="0"
                       bind:value={set.reps} placeholder="0" />
-                    <span class="sl-set-unit">reps</span>
+                    <span class="sl-set-unit">{$_('smart_log_modal_ext.reps')}</span>
                     {#if set.amrap}<span class="sl-tag">{$_('smart_log.amrap')}</span>{/if}
                     {#if set.bodyweight}<span class="sl-tag">BW</span>{/if}
                     {#if set.rpe != null}<span class="sl-tag">RPE {set.rpe}</span>{/if}
                     {#if item.sets.length > 1}
-                      <button class="sl-set-remove" on:click={() => removeSetFrom(i, si)} title="Remove set">
+                      <button class="sl-set-remove" on:click={() => removeSetFrom(i, si)} title={$_('set_row_ext.remove_set')}>
                         <span class="material-symbols-rounded" style="font-size:16px">close</span>
                       </button>
                     {/if}
@@ -265,13 +265,13 @@
                 {/each}
                 <button class="sl-add-set" on:click={() => addSetTo(i)}>
                   <span class="material-symbols-rounded" style="font-size:16px">add</span>
-                  Add set
+                  {$_('workout_editor.add_set')}
                 </button>
               </div>
             </div>
           {/each}
           {#if matched.length === 0}
-            <p class="sl-desc" style="text-align:center;padding:20px">All items removed. Go back to add more.</p>
+            <p class="sl-desc" style="text-align:center;padding:20px">{$_('smart_log_modal_ext.all_items_removed_go_back')}</p>
           {/if}
           {#if errorMsg}
             <p class="sl-error">{errorMsg}</p>
@@ -280,7 +280,7 @@
             <button class="btn btn-secondary" on:click={() => phase = 'input'}>{$_('smart_log.back')}</button>
             <button class="btn btn-primary" on:click={runSave} disabled={matched.length === 0}>
               <span class="material-symbols-rounded" style="font-size:18px">check</span>
-              Add to workout
+              {$_('smart_log_modal_ext.add_workout')}
             </button>
           </div>
         </div>
@@ -288,7 +288,7 @@
       {:else if phase === 'saving'}
         <div class="sl-body sl-center">
           <span class="material-symbols-rounded sl-spin">autorenew</span>
-          <p class="sl-center-msg">Saving…</p>
+          <p class="sl-center-msg">{$_('diary_ext.saving')}</p>
         </div>
       {/if}
     </div>

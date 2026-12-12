@@ -1,6 +1,7 @@
 import { DB } from './db.js';
 import { isNative } from './platform.js';
 import { LocalNotifications } from '@capacitor/local-notifications';
+import { i18nText } from './i18n-text.js';
 
 // Verbose notification logs gated by dev OR opt-in verbose mode
 // (Settings → Diagnostics → Verbose diagnostic logging).
@@ -165,7 +166,7 @@ export function celebratePR(exerciseName, weight, unit, reps, type = 'weight') {
   if (!enabled) return;
   localStorage.setItem(lastCelebratedKey, String(weight));
 
-  const title = type === 'e1rm' ? '🏆 New Rep PR!' : '🏆 New Weight PR!';
+  const title = type === 'e1rm' ? i18nText('notifications_ext.new_rep_pr') : i18nText('notifications_ext.new_weight_pr');
   const body = reps
     ? `${exerciseName}: ${weight} ${unit} × ${reps}`
     : `${exerciseName}: ${weight} ${unit}`;
@@ -311,8 +312,8 @@ async function _ensureUpdateChannel() {
   try {
     await LocalNotifications.createChannel({
       id: 'lifttrace-updates',
-      name: 'App updates',
-      description: 'Notifies you when a new app version is available.',
+      name: i18nText('notifications_ext.app_updates'),
+      description: i18nText('notifications_ext.notifies_you_new_app_version'),
       importance: 2, // LOW: no sound, no vibration, no heads-up
       visibility: 1, // PUBLIC
     });
@@ -352,8 +353,8 @@ export async function showUpdateNotification(latest) {
       notifications: [{
         id: UPDATE_NOTIFICATION_ID,
         channelId: 'lifttrace-updates',
-        title: 'LiftTrace update available',
-        body: `${latest.version} is ready. Tap to install.`,
+        title: i18nText('notifications_ext.lifttrace_update_available'),
+        body: i18nText('notifications_ext.ready_tap_install', { values: { v0: latest.version } }),
         extra: { version: latest.version, notesUrl: latest.notesUrl || '' },
       }],
     });

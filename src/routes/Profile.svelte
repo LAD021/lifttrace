@@ -154,7 +154,7 @@
     window.location.href = `/api/auth/oidc/login/${providerId}?link=1&return=${ret}`;
   }
   async function unlink(linkId) {
-    if (!confirm('Unlink this provider? You won’t be able to sign in with it again until you re-link.')) return;
+    if (!confirm($_('profile_ext.unlink_provider_you_won_t'))) return;
     unlinking = linkId;
     try {
       const r = await fetch(`/api/auth/oidc/unlink/${linkId}`, {
@@ -331,7 +331,7 @@
       <!-- svelte-ignore a11y-no-static-element-interactions -->
       <div class="avatar-wrap" on:click={pickAvatar}>
         {#if avatarUrl}
-          <img class="avatar-img" src={resolveAssetUrl(avatarUrl)} alt="Avatar" />
+          <img class="avatar-img" src={resolveAssetUrl(avatarUrl)} alt={$_('profile_ext.avatar')} />
         {:else}
           <span class="avatar-initial">{getInitial()}</span>
         {/if}
@@ -370,7 +370,7 @@
           <option value="">{$_('profile.gender.unset')}</option>
           <option value="male">{$_('profile.gender.male')}</option>
           <option value="female">{$_('profile.gender.female')}</option>
-          <option value="non-binary">Non-binary</option>
+          <option value="non-binary">{$_('profile_ext.non_binary')}</option>
           <option value="other">{$_('profile.gender.other')}</option>
         </select>
       </div>
@@ -512,9 +512,9 @@
           <span class="security-label">{$_('profile.biometric_signin')}</span>
           <div class="setting-hint">
             {#if _biometricSupported}
-              Use fingerprint or face unlock instead of typing your password each time. Your password is still required on the first sign-in. Sign-in sessions stay valid for up to a year by default — admins can change this in <strong>Settings → Users → Session Duration</strong>.
+              {$_('profile_ext.use_fingerprint_face_unlock_instead')} <strong>{$_('profile_ext.settings_users_session_duration')}</strong>.
             {:else}
-              Set up a fingerprint or face unlock in <strong>Android Settings → Security</strong> first, then come back here.
+              {$_('profile_ext.set_up_fingerprint_face_unlock')} <strong>{$_('profile_ext.android_settings_security')}</strong> {$_('profile_ext.first_then_come_back_here')}
             {/if}
           </div>
         </div>
@@ -529,7 +529,7 @@
     <div class="card">
       <button class="security-row" on:click={doLogout} disabled={loggingOut}>
         <span class="material-symbols-rounded security-icon">logout</span>
-        <span class="security-label">{loggingOut ? 'Signing out…' : 'Log Out'}</span>
+        <span class="security-label">{loggingOut ? $_('common.signing_out') : $_('common.log_out')}</span>
         <span class="material-symbols-rounded security-chev">chevron_right</span>
       </button>
     </div>

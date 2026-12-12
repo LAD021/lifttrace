@@ -26,6 +26,7 @@ import { LtApiNative } from './api-native.js';
 import { isTempId, createdId, describeOp, writeOp, newTempId } from './offline-edits.js';
 import { localDataIsThisAccount } from './local-account.js';
 import { accountGen, nextAccountGen, copyMoving } from './account-gen.js';
+import { i18nText } from './i18n-text.js';
 
 /**
  * Live sync state, mirrored into the Settings UI for the "Last synced X ago"

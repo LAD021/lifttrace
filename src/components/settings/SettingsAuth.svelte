@@ -123,7 +123,7 @@
     },
     {
       id: 'custom',
-      name: 'Custom / Generic OIDC',
+      name: $_('settings_auth_ext.custom_generic_oidc'),
       icon: 'badge',
       defaults: {
         scope: 'openid profile email',

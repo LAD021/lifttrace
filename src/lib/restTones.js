@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * Rest-timer tone presets. Each preset defines:
  *   - `countdown(n)`: function returning { freq, ms, gain } for the beep at
@@ -12,8 +14,8 @@
 export const REST_TONES = [
   {
     id: 'classic',
-    name: 'Classic',
-    desc: '880 Hz beeps, higher chirp at 0',
+    get name() { return i18nText('rest_tones_ext.classic'); },
+    get desc() { return i18nText('settings_workout.rest.tones.classic_desc'); },
     countdown: (n) => ({ freq: 660 + (4 - n) * 120, ms: 120, gain: 0.22 }),
     finale: [
       { freq: 1320, ms: 160, gain: 0.30, delayMs: 0 },
@@ -22,8 +24,8 @@ export const REST_TONES = [
   },
   {
     id: 'bells',
-    name: 'Bells',
-    desc: 'Soft musical chime, major-third finale',
+    get name() { return i18nText('rest_tones_ext.bells'); },
+    get desc() { return i18nText('settings_workout.rest.tones.bells_desc'); },
     countdown: (n) => ({ freq: n === 3 ? 784 : n === 2 ? 880 : 988, ms: 220, gain: 0.18 }),
     finale: [
       { freq: 1047, ms: 260, gain: 0.26, delayMs: 0 },    // C6
@@ -33,8 +35,8 @@ export const REST_TONES = [
   },
   {
     id: 'beeper',
-    name: 'Beeper',
-    desc: 'Sharp short square-wave beeps',
+    get name() { return i18nText('rest_tones_ext.beeper'); },
+    get desc() { return i18nText('settings_workout.rest.tones.beeper_desc'); },
     countdown: (n) => ({ freq: n === 1 ? 1200 : 1000, ms: 70, gain: 0.20, type: 'square' }),
     finale: [
       { freq: 1400, ms: 90,  gain: 0.28, delayMs: 0,   type: 'square' },
@@ -44,8 +46,8 @@ export const REST_TONES = [
   },
   {
     id: 'gym',
-    name: 'Gym',
-    desc: 'Low thud countdown, rising horn at 0',
+    get name() { return i18nText('rest_tones_ext.gym'); },
+    get desc() { return i18nText('settings_workout.rest.tones.gym_desc'); },
     countdown: (n) => ({ freq: 180 + (3 - n) * 25, ms: 140, gain: 0.28, type: 'triangle' }),
     finale: [
       { freq: 300, ms: 120, gain: 0.32, delayMs: 0,   type: 'sawtooth' },
@@ -55,8 +57,8 @@ export const REST_TONES = [
   },
   {
     id: 'minimal',
-    name: 'Minimal',
-    desc: 'Single soft click on the 0 mark only',
+    get name() { return i18nText('rest_tones_ext.minimal'); },
+    get desc() { return i18nText('settings_workout.rest.tones.minimal_desc'); },
     countdown: () => null, // no countdown beeps
     finale: [
       { freq: 760, ms: 90, gain: 0.22, delayMs: 0 },

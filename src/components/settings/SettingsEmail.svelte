@@ -148,16 +148,16 @@
         const data = await res.json().catch(() => ({}));
         smtpTestRecipient = data.to || to;
         smtpTestStatus = 'ok';
-        showSuccess(`SMTP test email sent to ${smtpTestRecipient}`);
+        showSuccess($_('settings_email_ext.smtp_test_email_sent', { values: { v0: smtpTestRecipient } }));
       } else {
         smtpTestStatus = 'fail';
         let detail = `HTTP ${res.status}`;
         try { const j = await res.json(); if (j?.error) detail = j.error; } catch {}
-        showError(`SMTP test failed: ${detail}`);
+        showError($_('settings_email_ext.smtp_test_failed', { values: { v0: detail } }));
       }
     } catch (e) {
       smtpTestStatus = 'fail';
-      showError(`SMTP test failed: ${e?.message || 'network error'}`);
+      showError($_('settings_email_ext.smtp_test_failed', { values: { v0: e?.message || $_('settings.users.network_error') } }));
     }
   }
 
@@ -200,14 +200,14 @@
           status={smtpBannerStatus}
           okLabel={smtpBannerLabel}
           subtext={smtpBannerSubtext}
-          error={smtpTestStatus === 'fail' ? 'Check host, credentials, and from address' : ''}
+          error={smtpTestStatus === 'fail' ? $_('settings_email_ext.check_host_credentials_address') : ''}
           onRetest={testSmtp}
           retestDisabled={smtpTestStatus === 'testing' || !smtpHost}
-          retestLabel="Send Test"
+          retestLabel={$_('settings_notifications.push.send_test')}
         />
         <div class="form-group">
           <label class="form-label">{$_('settings_email.smtp_host')}</label>
-          <input class="form-input" type="text" placeholder="e.g. smtp.example.com"
+          <input class="form-input" type="text" placeholder={$_('settings_email_ext.e_g_smtp_example_com')}
             bind:value={smtpHost} disabled={smtpLocked} />
         </div>
         <div style="display:flex;gap:10px">
@@ -243,21 +243,21 @@
             {#if passIsStored}
               <button type="button" class="btn-icon-toggle change-btn"
                 on:click={changeSmtpPass}
-                title="Change password"
-                aria-label="Change password">
-                Change
+                title={$_('settings_email_ext.change_password')}
+                aria-label={$_('settings_email_ext.change_password')}>
+                {$_('settings_email_ext.change')}
               </button>
             {:else}
               <button type="button" class="btn-icon-toggle"
                 on:click={() => smtpShowPass = !smtpShowPass}
-                title={smtpShowPass ? 'Hide' : 'Show'}
-                aria-label={smtpShowPass ? 'Hide password' : 'Show password'}>
+                title={smtpShowPass ? $_('settings_email_ext.hide') : $_('settings_email_ext.show')}
+                aria-label={smtpShowPass ? $_('settings_email_ext.hide_password') : $_('settings_email_ext.show_password')}>
                 <span class="material-symbols-rounded">{smtpShowPass ? 'visibility_off' : 'visibility'}</span>
               </button>
             {/if}
           </div>
           {#if passIsStored}
-            <p class="pass-hint">Password saved. Tap Change to replace it.</p>
+            <p class="pass-hint">{$_('settings_email_ext.password_saved_tap_change_replace')}</p>
           {/if}
         </div>
         <div class="form-group">
@@ -269,9 +269,9 @@
           <button class="btn btn-primary" style="height:36px;font-size:13px"
             on:click={saveSmtp} disabled={smtpSaving || smtpLocked}>
             {#if smtpSaved}
-              <span class="material-symbols-rounded" style="font-size:16px">check</span> Saved
+              <span class="material-symbols-rounded" style="font-size:16px">check</span> {$_('settings_email_ext.saved')}
             {:else}
-              {smtpSaving ? 'Saving…' : 'Save'}
+              {smtpSaving ? $_('diary_ext.saving') : $_('body_stats_ext.save')}
             {/if}
           </button>
         </div>
@@ -286,7 +286,7 @@
     <div class="test-dialog" role="dialog" aria-labelledby="test-dialog-title"
       on:click|stopPropagation>
       <h3 id="test-dialog-title">{$_('settings_email.send_test_email')}</h3>
-      <p>Where should we send the test?</p>
+      <p>{$_('settings_email_ext.where_should_we_send_test')}</p>
       <input bind:this={testDialogInputEl} class="form-input" type="email"
         placeholder="you@example.com" bind:value={testRecipient}
         on:keydown={(e) => e.key === 'Enter' && confirmTestSmtp()} />

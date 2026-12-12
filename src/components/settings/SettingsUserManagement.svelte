@@ -410,7 +410,7 @@
                       </select>
                     {/if}
                     {#if u.role === 'member' && u.id !== $currentUser.id}
-                      <select class="form-select-xs" value={u.trainer_id || ''} on:change={e => changeUserTrainer(u, e.target.value, e.target)} title="Assigned trainer">
+                      <select class="form-select-xs" value={u.trainer_id || ''} on:change={e => changeUserTrainer(u, e.target.value, e.target)} title={$_('settings_user_management_ext.assigned_trainer')}>
                         <option value="">{$_('settings.users.no_trainer')}</option>
                         {#each trainers as t (t.id)}
                           <option value={t.id}>{$_('settings.users.coach_option', { values: { name: t.full_name || t.username } })}</option>
@@ -447,7 +447,7 @@
               class:invalid={_inviteEmailTrimmed && !_inviteEmailValid}
               bind:value={inviteEmail} placeholder={$_('settings.users.email_optional')} />
             {#if _inviteEmailTrimmed && !_inviteEmailValid}
-              <p class="invite-hint">Enter a valid email address, or clear the field to generate a shareable link.</p>
+              <p class="invite-hint">{$_('settings_user_management_ext.enter_valid_email_address_clear')}</p>
             {/if}
             <div class="um-role-pair">
               <label class="um-role-label" for="invite-role-sel">{$_('settings.users.role')}</label>
@@ -484,17 +484,16 @@
                 {#each pendingInvites as inv (inv.token)}
                   <div class="pending-invite-row">
                     <div class="pending-invite-info">
-                      <span class="pending-invite-email">{inv.email || 'Link-only (no email)'}</span>
+                      <span class="pending-invite-email">{inv.email || $_('settings_user_management_ext.link_only_no_email')}</span>
                       <span class="pending-invite-meta">
-                        {inv.role === 'admin' ? 'Admin' : (inv.role === 'trainer' ? 'Trainer' : 'Member')} ·
-                        expires {new Date(inv.expires_at).toLocaleDateString()}
+                        {$_('settings_user_management_ext.expires', { values: { v0: inv.role === 'admin' ? $_('settings_user_management_ext.admin') : (inv.role === 'trainer' ? 'Trainer' : 'Member'), v1: new Date(inv.expires_at).toLocaleDateString() } })}
                         {#if inv.coach_id && trainers.find(t => t.id === inv.coach_id)}
                           · {$_('settings.users.new_coach_meta', { values: { name: trainers.find(t => t.id === inv.coach_id).full_name || trainers.find(t => t.id === inv.coach_id).username } })}
                         {/if}
                       </span>
                     </div>
                     <button class="pending-invite-revoke" on:click={() => revokeInvite(inv.token)}
-                      aria-label="Revoke invite" title="Revoke invite">
+                      aria-label={$_('settings_user_management_ext.revoke_invite')} title={$_('settings_user_management_ext.revoke_invite')}>
                       <span class="material-symbols-rounded">close</span>
                     </button>
                   </div>
@@ -535,7 +534,7 @@
                 {:else}
                   <input class="form-input-sm um-pw-input" type="password" bind:value={addPassword} placeholder={$_('settings.users.password_required')} autocomplete="new-password" passwordrules="minlength: 8; required: upper; required: lower; required: digit; required: special;" />
                 {/if}
-                <button class="um-pw-eye" type="button" on:click={() => addShowPass = !addShowPass} aria-label={addShowPass ? 'Hide' : 'Show'}>
+                <button class="um-pw-eye" type="button" on:click={() => addShowPass = !addShowPass} aria-label={addShowPass ? $_('settings_email_ext.hide') : $_('settings_email_ext.show')}>
                   <span class="material-symbols-rounded">{addShowPass ? 'visibility_off' : 'visibility'}</span>
                 </button>
               </div>
@@ -579,7 +578,7 @@
             <Toggle checked={passwordPolicy === 'strong'} on:change={e => savePasswordPolicy(e.detail ? 'strong' : 'standard')} />
           </div>
           {#if passwordPolicySaved}
-            <p class="setting-desc" style="padding:0 16px 8px;color:var(--accent)">Saved.</p>
+            <p class="setting-desc" style="padding:0 16px 8px;color:var(--accent)">{$_('settings_user_management_ext.saved')}</p>
           {/if}
 
           <div class="setting-divider"></div>

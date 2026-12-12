@@ -33,6 +33,7 @@ import { APP_VERSION } from './version.js';
 import { isNative } from './platform.js';
 import { pickApkAsset } from './apk-asset.js';
 import { DB } from './db.js';
+import { i18nText } from './i18n-text.js';
 
 const GH_OWNER = 'TraceApps';
 const GH_REPO  = 'lifttrace';
@@ -585,13 +586,13 @@ export function formatAgo(dateOrIso) {
   if (!dateOrIso) return '';
   const d = dateOrIso instanceof Date ? dateOrIso : new Date(dateOrIso);
   const s = Math.max(0, Math.floor((Date.now() - d.getTime()) / 1000));
-  if (s < 60) return `${s}s ago`;
+  if (s < 60) return i18nText('settings_ext.s_ago', { values: { v0: s } });
   const m = Math.floor(s / 60);
-  if (m < 60) return `${m}m ago`;
+  if (m < 60) return i18nText('settings_ext.m_ago', { values: { v0: m } });
   const h = Math.floor(m / 60);
-  if (h < 24) return `${h}h ago`;
+  if (h < 24) return i18nText('diary_ext.h_ago', { values: { v0: h } });
   const days = Math.floor(h / 24);
-  return `${days}d ago`;
+  return i18nText('diary_ext.d_ago', { values: { v0: days } });
 }
 
 /**

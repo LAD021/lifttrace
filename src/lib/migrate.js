@@ -30,6 +30,7 @@
 import { dbQuery, dbRun } from './db-native.js';
 import { isNative, getServerUrl, getAuthToken } from './platform.js';
 import md5 from './md5.js';
+import { i18nText } from './i18n-text.js';
 
 /**
  * Count local rows that would be uploaded. Returns
@@ -196,7 +197,7 @@ export async function uploadLocalToServer({ onProgress, userId, confirmServer } 
       await _post(`/api/programs/${serverId}/activate`, {});
       if (active.week_cursor != null) await _post(`/api/programs/${serverId}/week-cursor`, { week: active.week_cursor });
     } catch (e) {
-      summary.errors.push({ stage: 'programs', name: 'active program', message: e.message });
+      summary.errors.push({ stage: 'programs', name: i18nText('migrate_ext.active_program'), message: e.message });
     }
   }
   for (const [localId, serverId] of progMap) {

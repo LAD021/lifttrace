@@ -191,9 +191,9 @@
     const diff = Math.round((today - date) / 86400000);
     if (diff <= 0) return 'today';
     if (diff === 1) return 'yesterday';
-    if (diff < 7) return `${diff}d ago`;
-    if (diff < 30) return `${Math.round(diff/7)}w ago`;
-    return `${Math.round(diff/30)}mo ago`;
+    if (diff < 7) return $_('diary_ext.d_ago', { values: { v0: diff } });
+    if (diff < 30) return $_('exercise_card_ext.w_ago', { values: { v0: Math.round(diff/7) } });
+    return $_('exercise_card_ext.mo_ago', { values: { v0: Math.round(diff/30) } });
   }
   // Progress state for left-edge strip: 'none' | 'partial' | 'done'
   $: progress = workingSets.length === 0
@@ -343,7 +343,7 @@
         <span class="ex-name">{exercise.exercise_name}</span>
         <button class="load-chip" class:non-default={loadType !== 'bilateral' || timed}
                 on:click|stopPropagation={toggleLoadMenu}
-                title="Load type">
+                title={$_('exercise_card_ext.load_type')}>
           {#if loadType === 'paired'}<span class="material-symbols-rounded">compare_arrows</span>{loadTypeLabel}
           {:else if loadType === 'unilateral'}<span class="material-symbols-rounded">swap_horiz</span>{loadTypeLabel}
           {:else if !timed}<span class="material-symbols-rounded">straighten</span>{/if}
@@ -351,10 +351,10 @@
         </button>
       </div>
       <div class="ex-meta-row">
-        <span class="ex-meta">{completedCount}/{workingSets.length} sets</span>
+        <span class="ex-meta">{$_('diary_ext.sets', { values: { v0: completedCount, v1: workingSets.length } })}</span>
         {#if exerciseMedia.length}
           <button type="button" class="ex-clip" on:click|stopPropagation={() => dispatch('openMedia', exerciseMedia[0])}
-            title="Watch this set" aria-label="Watch this set">
+            title={$_('set_video.has_clip')} aria-label={$_('set_video.has_clip')}>
             <span class="material-symbols-rounded">play_circle</span>
             {#if exerciseMedia.length > 1}<span class="ex-clip-n">{exerciseMedia.length}</span>{/if}
           </button>
@@ -363,22 +363,22 @@
     </div>
     <div class="ex-actions">
       {#if canMoveUp}
-        <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('moveUp')} title="Move up">
+        <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('moveUp')} title={$_('exercise_card_ext.move_up')}>
           <span class="material-symbols-rounded">keyboard_double_arrow_up</span>
         </button>
       {/if}
       {#if canMoveDown}
-        <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('moveDown')} title="Move down">
+        <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('moveDown')} title={$_('exercise_card_ext.move_down')}>
           <span class="material-symbols-rounded">keyboard_double_arrow_down</span>
         </button>
       {/if}
-      <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('info')} title="View exercise details" aria-label="View exercise details">
+      <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('info')} title={$_('exercise_card_ext.view_exercise_details')} aria-label={$_('exercise_card_ext.view_exercise_details')}>
         <span class="material-symbols-rounded">info</span>
       </button>
-      <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('menu')} title="More options">
+      <button class="btn-icon-sm" on:click|stopPropagation={() => dispatch('menu')} title={$_('exercise_card_ext.more_options')}>
         <span class="material-symbols-rounded">more_vert</span>
       </button>
-      <button class="btn-icon" on:click|stopPropagation={remove} title="Remove exercise">
+      <button class="btn-icon" on:click|stopPropagation={remove} title={$_('exercise_card_ext.remove_exercise')}>
         <span class="material-symbols-rounded">close</span>
       </button>
       <span class="material-symbols-rounded expand-icon" class:rotated={!expanded}>expand_more</span>
@@ -387,8 +387,8 @@
 
   {#if expanded}
     {#if lastSession}
-      <div class="last-row" title="Last completed session">
-        <span class="last-label">Last ({fmtRelDate(lastSession.date)})</span>
+      <div class="last-row" title={$_('exercise_card_ext.last_completed_session')}>
+        <span class="last-label">{$_('exercise_card_ext.last', { values: { v0: fmtRelDate(lastSession.date) } })}</span>
         <span class="last-sets">
           {#each lastSession.sets as s, i}
             {#if isTimedSet({ set_type: lastSession.set_type }, s)}
@@ -400,7 +400,7 @@
         </span>
         {#if volumeDeltaPct !== null && volumeDeltaPct !== 0}
           <span class="vol-delta" class:up={volumeDeltaPct > 0} class:down={volumeDeltaPct < 0}
-                title="Volume vs last session">
+                title={$_('exercise_card_ext.volume_vs_last_session')}>
             {volumeDeltaPct > 0 ? '+' : ''}{volumeDeltaPct}%
           </span>
         {/if}
@@ -408,7 +408,7 @@
     {/if}
     <div class="sets-wrap">
       <div class="sets-header">
-        <span class="sh-set">Set</span>
+        <span class="sh-set">{$_('exercise_card_ext.set')}</span>
         <span class="sh-weight">{$_('exercise_card.weight')}</span>
         <span class="sh-reps">{timed ? $_('exercise_card.time') : $_('exercise_card.reps')}</span>
         <span class="sh-done"></span>
@@ -440,12 +440,12 @@
       <div class="add-set-actions">
         <button class="add-set-btn" on:click={addSet}>
           <span class="material-symbols-rounded">add</span>
-          Add Set
+          {$_('exercise_card_ext.add_set')}
         </button>
         {#if !timed && !hasWarmups && workingWeight > 0}
-          <button class="add-warmup-btn" on:click={addWarmups} title="Add warm-up progression based on working weight">
+          <button class="add-warmup-btn" on:click={addWarmups} title={$_('exercise_card_ext.add_warm_up_progression_based')}>
             <span class="material-symbols-rounded">bolt</span>
-            Warm-ups
+            {$_('exercise_card_ext.warm_ups')}
           </button>
         {/if}
       </div>
@@ -453,13 +453,13 @@
 
     {#if exercise.target_weight || (!timed && exercise.target_reps) || (timed && exercise.target_duration) || exercise.notes || progressionSuggestion}
       <div class="target-info">
-        {#if exercise.target_weight}<span class="target-chip">Target: {exercise.target_weight}</span>{/if}
-        {#if !timed && exercise.target_reps}<span class="target-chip">{exercise.target_reps} reps</span>{/if}
+        {#if exercise.target_weight}<span class="target-chip">{$_('exercise_card_ext.target', { values: { v0: exercise.target_weight } })}</span>{/if}
+        {#if !timed && exercise.target_reps}<span class="target-chip">{$_('exercise_card_ext.reps', { values: { v0: exercise.target_reps } })}</span>{/if}
         {#if timed && exercise.target_duration}<span class="target-chip">{fmtSetDuration(parseDuration(exercise.target_duration)) || exercise.target_duration}</span>{/if}
         {#if progressionSuggestion}
-          <span class="progression-chip" title="Last session hit target reps — try going up">
+          <span class="progression-chip" title={$_('exercise_card_ext.last_session_hit_target_reps')}>
             <span class="material-symbols-rounded">trending_up</span>
-            Try {progressionSuggestion.weight} ({unit === 'kg' ? '+2.5' : '+5'})
+            {$_('exercise_card_ext.try', { values: { v0: progressionSuggestion.weight, v1: unit === 'kg' ? '+2.5' : '+5' } })}
           </span>
         {/if}
         {#if exercise.notes}<span class="target-note">{exercise.notes}</span>{/if}

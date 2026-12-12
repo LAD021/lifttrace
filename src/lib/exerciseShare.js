@@ -25,6 +25,7 @@
 
 import { isNative } from './platform.js';
 import { LtApi } from './api.js';
+import { i18nText } from './i18n-text.js';
 
 const FORMAT = 'lifttrace-exercise';
 const VERSION = 1;
@@ -87,7 +88,7 @@ export async function exportExercise(exercise) {
     });
     try {
       await Share.share({
-        title: 'LiftTrace exercise',
+        title: i18nText('exercise_share_ext.lifttrace_exercise'),
         text: exercise.name || filename,
         url: writeRes?.uri,
         dialogTitle: 'Share exercise',

@@ -104,16 +104,16 @@
   function _fmtTimeAgo(iso) {
     if (!iso) return 'never';
     const ms = _nowTick - new Date(iso).getTime();
-    if (ms < 0) return 'just now';
+    if (ms < 0) return $_('coaching.time.just_now');
     const s = Math.floor(ms / 1000);
-    if (s < 10)  return 'just now';
-    if (s < 60)  return `${s}s ago`;
+    if (s < 10)  return $_('coaching.time.just_now');
+    if (s < 60)  return $_('settings_ext.s_ago', { values: { v0: s } });
     const m = Math.floor(s / 60);
-    if (m < 60)  return `${m}m ago`;
+    if (m < 60)  return $_('settings_ext.m_ago', { values: { v0: m } });
     const h = Math.floor(m / 60);
-    if (h < 24)  return `${h}h ago`;
+    if (h < 24)  return $_('diary_ext.h_ago', { values: { v0: h } });
     const d = Math.floor(h / 24);
-    return `${d}d ago`;
+    return $_('diary_ext.d_ago', { values: { v0: d } });
   }
 
   // ── Server connect / merge flow ────────────────────────────────────────
@@ -322,26 +322,26 @@
   // AI model handling moved into SettingsTrace.svelte
 
   const ACCENTS = [
-    { id: 'orange', label: 'Iron',    color: '#FF7433' },
-    { id: 'mint',   label: 'Mint',    color: '#4FFFB0' },
-    { id: 'blue',   label: 'Blue',    color: '#4FC3F7' },
-    { id: 'red',    label: 'Red',     color: '#FF7070' },
-    { id: 'purple', label: 'Purple',  color: '#CE93D8' },
-    { id: 'teal',   label: 'Teal',    color: '#4DD0E1' },
-    { id: 'yellow', label: 'Gold',    color: '#FFF176' },
-    { id: 'indigo', label: 'Indigo',  color: '#9FA8DA' },
-    { id: 'pink',   label: 'Pink',    color: '#F48FB1' },
-    { id: 'rose',   label: 'Rose',    color: '#FF80AB' },
-    { id: 'cyan',   label: 'Cyan',    color: '#80DEEA' },
-    { id: 'lime',   label: 'Lime',    color: '#C5E1A5' },
+    { id: 'orange', label: $_('settings_ext.iron'),    color: '#FF7433' },
+    { id: 'mint',   label: $_('settings_ext.mint'),    color: '#4FFFB0' },
+    { id: 'blue',   label: $_('settings_ext.blue'),    color: '#4FC3F7' },
+    { id: 'red',    label: $_('settings_ext.red'),     color: '#FF7070' },
+    { id: 'purple', label: $_('settings_ext.purple'),  color: '#CE93D8' },
+    { id: 'teal',   label: $_('settings_ext.teal'),    color: '#4DD0E1' },
+    { id: 'yellow', label: $_('settings_ext.gold'),    color: '#FFF176' },
+    { id: 'indigo', label: $_('settings_ext.indigo'),  color: '#9FA8DA' },
+    { id: 'pink',   label: $_('settings_ext.pink'),    color: '#F48FB1' },
+    { id: 'rose',   label: $_('settings_ext.rose'),    color: '#FF80AB' },
+    { id: 'cyan',   label: $_('settings_ext.cyan'),    color: '#80DEEA' },
+    { id: 'lime',   label: $_('settings_ext.lime'),    color: '#C5E1A5' },
   ];
 
   const START_PAGES = [
-    { value: '/',           label: 'Diary'      },
-    { value: '/exercises',  label: 'Exercises'  },
-    { value: '/programs',   label: 'Programs'   },
-    { value: '/statistics', label: 'Statistics' },
-    { value: '/settings',   label: 'Settings'   },
+    { value: '/',           label: $_('settings_ext.diary')      },
+    { value: '/exercises',  label: $_('settings_ext.exercises')  },
+    { value: '/programs',   label: $_('settings_ext.programs_2')   },
+    { value: '/statistics', label: $_('settings_ext.statistics') },
+    { value: '/settings',   label: $_('settings_ext.settings')   },
   ];
 
   // ── Custom accent color (HSL/RGB/Hex picker — matches NutriTrace) ────────
@@ -770,13 +770,13 @@
   $: _onboardingCards = (() => {
     const cards = [];
     if (isNative && !getServerUrl()) {
-      cards.push({ key: 'serverConnection', icon: 'cloud_sync', label: 'Connect a Server', desc: 'Sync your workouts across devices.' });
+      cards.push({ key: 'serverConnection', icon: 'cloud_sync', label: $_('settings_ext.connect_server'), desc: $_('settings_ext.sync_workouts_across_devices') });
     }
     if (_activeProgramLoaded && !$activeProgram) {
-      cards.push({ key: 'program',   icon: 'fitness_center', label: 'Pick a Program', desc: 'Start a training plan so the diary suggests today’s workout.', route: '/programs' });
+      cards.push({ key: 'program',   icon: 'fitness_center', label: $_('settings_ext.pick_program'), desc: $_('settings_ext.start_training_plan_so_diary'), route: '/programs' });
     }
     if (!$aiEnabled) {
-      cards.push({ key: 'trace',     icon: 'smart_toy', label: 'Set Up Trace', desc: 'Connect Claude, GPT, Gemini, or an OpenAI-compatible endpoint.' });
+      cards.push({ key: 'trace',     icon: 'smart_toy', label: $_('settings_ext.set_up_trace'), desc: $_('settings_ext.connect_claude_gpt_gemini_openai') });
     }
     return cards.filter(c => !_onboardingDismissed.has(c.key));
   })();
@@ -833,7 +833,7 @@
     <span class="material-symbols-rounded chevron">chevron_right</span>
   </button>
 
-  <p class="settings-group-label">Data &amp; Tracking</p>
+  <p class="settings-group-label">{$_('settings_ext.data_tracking')}</p>
   <button class="section-toggle rail-btn" class:hidden={!sectionVisible(settingsQuery, 'workout')} class:active={currentSection === 'workout'} aria-current={currentSection === 'workout' ? 'page' : undefined} on:click={() => toggleSection('workout')}>
     <span class="material-symbols-rounded si">fitness_center</span>
     <span>{$_('settings.workout.section')}</span>
@@ -872,7 +872,7 @@
     <span class="material-symbols-rounded chevron">chevron_right</span>
   </button>
 
-  <p class="settings-group-label">App</p>
+  <p class="settings-group-label">{$_('settings_ext.app')}</p>
   {#if isNative}
     <button class="section-toggle rail-btn" class:hidden={!sectionVisible(settingsQuery, 'serverConnection')} class:active={currentSection === 'serverConnection'} aria-current={currentSection === 'serverConnection' ? 'page' : undefined} on:click={() => toggleSection('serverConnection')}>
       <span class="material-symbols-rounded si">cloud</span>
@@ -1011,7 +1011,7 @@
          shell 1:1 so the family stays visually uniform. -->
     <div class="settings-two-pane" bind:this={paneEl} class:fold-snap={railSnap}
       style={railSnap ? `--rail-w:${foldRailW}px; --hinge:${hingeW}px` : ''}>
-      <aside class="settings-nav-rail" aria-label="Settings sections"
+      <aside class="settings-nav-rail" aria-label={$_('settings_ext.settings_sections')}
              bind:this={_railEl}
              on:scroll={() => { _scrollMemo.railTop = _railEl.scrollTop; }}>
         <!-- Sliding highlight pill. Absolutely positioned; its
@@ -1026,10 +1026,10 @@
         {#if _railNoMatches}
           <div class="settings-nav-empty">
             <span class="material-symbols-rounded">search_off</span>
-            <p>No sections match "{settingsSearch}"</p>
+            <p>{$_('settings_ext.no_sections_match', { values: { v0: settingsSearch } })}</p>
             <button type="button" class="settings-nav-clear"
               on:click={() => settingsSearch = ''}>
-              Clear search
+              {$_('settings_ext.clear_search')}
             </button>
           </div>
         {/if}
@@ -1065,7 +1065,7 @@
           <div class="profile-hero-info">
             <span class="profile-hero-name">{_displayName}</span>
             {#if _hasName && _u.role === 'admin' && $userMgmtActive}
-              <span class="profile-hero-role">admin</span>
+              <span class="profile-hero-role">{$_('settings_ext.admin')}</span>
             {:else if !_hasName}
               <span class="profile-hero-sub">{$_('settings_main.profile_hero_sub')}</span>
             {/if}
@@ -1090,7 +1090,7 @@
                disappear once the underlying thing is configured or
                the user × dismisses them. Ports NT's shape. -->
           <div class="settings-onboarding">
-            <p class="settings-onboarding-heading">Get Set Up</p>
+            <p class="settings-onboarding-heading">{$_('settings_ext.get_set_up')}</p>
             <div class="settings-onboarding-grid">
               {#each _onboardingCards as card (card.key)}
                 <div class="settings-onboarding-card-wrap">
@@ -1104,8 +1104,8 @@
                   </button>
                   <button type="button" class="settings-onboarding-dismiss"
                     on:click|stopPropagation={() => _dismissOnboarding(card.key)}
-                    aria-label="Dismiss {card.label}"
-                    title="Dismiss">
+                    aria-label={$_('settings_ext.dismiss', { values: { v0: card.label } })}
+                    title={$_('settings_ext.dismiss_2')}>
                     <span class="material-symbols-rounded">close</span>
                   </button>
                 </div>
@@ -1142,8 +1142,8 @@
     {@const _u = $currentUser || {}}
     {@const _nick = (_u.nickname || '').trim()}
     {@const _full = (_u.full_name || '').trim()}
-    {@const _displayName = _nick || (_full && _full !== 'Local User' ? _full : '') || 'My Profile'}
-    {@const _hasName = _displayName !== 'My Profile'}
+    {@const _displayName = _nick || (_full && _full !== 'Local User' ? _full : '') || $_('settings_main.profile_fallback')}
+    {@const _hasName = _displayName !== $_('settings_main.profile_fallback')}
     {@const _initial = (_displayName[0] || '?').toUpperCase()}
     <button class="profile-hero mobile-profile-hero" on:click={() => push('/profile')}>
       <div class="profile-hero-avatar">
@@ -1158,7 +1158,7 @@
       <div class="profile-hero-info">
         <span class="profile-hero-name">{_displayName}</span>
         {#if _hasName && _u.role === 'admin' && $userMgmtActive}
-          <span class="profile-hero-role">admin</span>
+          <span class="profile-hero-role">{$_('settings_ext.admin')}</span>
         {:else if !_hasName}
           <span class="profile-hero-sub">{$_('settings_main.profile_hero_sub')}</span>
         {/if}
@@ -1300,7 +1300,7 @@
     />
 
     <!-- ═══ DATA & TRACKING (workout settings, charts — mirrors NutriTrace) -->
-    <p class="group-label">Data &amp; Tracking</p>
+    <p class="group-label">{$_('settings_ext.data_tracking')}</p>
 
     <SettingsWorkout
       visible={sectionVisible(settingsQuery, 'workout')}
@@ -1348,7 +1348,7 @@
     {/if}
 
     <!-- ═══ APP (server connection + notifications + data movement, app-level — visible to all) -->
-    <p class="group-label">App</p>
+    <p class="group-label">{$_('settings_ext.app')}</p>
 
     <!-- ── Server Connection (native only — manages connection to a remote
          LiftTrace server). PWA users have no "server connection" concept;
@@ -1380,18 +1380,18 @@
               </div>
               <button class="btn btn-secondary" style="height:32px;font-size:12px;padding:0 12px;display:flex;align-items:center;gap:6px" on:click={manualSync} disabled={_syncing}>
                 <span class="material-symbols-rounded" class:spin={_syncing} style="font-size:16px">{_syncing ? 'autorenew' : 'sync'}</span>
-                {_syncing ? 'Syncing…' : 'Sync now'}
+                {_syncing ? $_('settings_ext.syncing') : $_('settings_ext.sync_now')}
               </button>
             </div>
             <div class="setting-divider"></div>
             <div style="padding:12px 16px;display:flex;flex-direction:column;gap:8px">
               <button class="btn btn-ghost w-full" on:click={logoutServer}>
                 <span class="material-symbols-rounded" style="font-size:18px">logout</span>
-                Log Out
+                {$_('common.log_out')}
               </button>
               <button class="btn btn-ghost w-full" style="color:var(--danger)" on:click={disconnectServer} disabled={disconnecting}>
                 <span class="material-symbols-rounded" style="font-size:18px">{disconnecting ? 'progress_activity' : 'link_off'}</span>
-                {#if disconnecting}{$_('sync.disconnecting')}{:else}Disconnect &amp; Use Locally{/if}
+                {#if disconnecting}{$_('sync.disconnecting')}{:else}{$_('settings_ext.disconnect_use_locally')}{/if}
               </button>
             </div>
           {:else}
@@ -1426,7 +1426,7 @@
                 </div>
               </div>
               <button class="btn btn-primary" style="width:100%;justify-content:center;height:42px" on:click={connectServer} disabled={serverConnecting}>
-                {serverConnecting ? 'Connecting…' : 'Connect to Server'}
+                {serverConnecting ? $_('settings_ext.connecting') : $_('native_setup.connect_server')}
               </button>
             </div>
           {/if}
@@ -1566,7 +1566,7 @@
     />
 
     {#if settingsQuery && !Object.values(expanded).some(v => v)}
-      <p class="empty-state">No settings match "{settingsSearch}"</p>
+      <p class="empty-state">{$_('settings_ext.no_settings_match', { values: { v0: settingsSearch } })}</p>
     {/if}
 
     <div style="height:24px"></div>
@@ -1582,19 +1582,19 @@
     <div class="merge-dialog">
       <h3 style="margin:0 0 6px;font-size:18px;color:var(--text-1)">{$_('settings_main.merge.title')}</h3>
       <p style="font-size:13px;color:var(--text-3);margin:0 0 12px;line-height:1.5">
-        You have data on this phone. How should it be handled when connecting?
+        {$_('settings_ext.you_have_data_phone_how')}
       </p>
       {#if localCounts && localCounts.total > 0}
         <div class="merge-counts" style="margin:0 0 16px">
-          <div class="merge-counts-title">On this phone:</div>
+          <div class="merge-counts-title">{$_('settings_ext.phone')}</div>
           <div class="merge-counts-grid">
-            {#if localCounts.workouts        > 0}<div><strong>{localCounts.workouts}</strong> {localCounts.workouts === 1 ? 'workout' : 'workouts'}</div>{/if}
-            {#if localCounts.bodyStats       > 0}<div><strong>{localCounts.bodyStats}</strong> body {localCounts.bodyStats === 1 ? 'stat' : 'stats'}</div>{/if}
-            {#if localCounts.programs        > 0}<div><strong>{localCounts.programs}</strong> {localCounts.programs === 1 ? 'program' : 'programs'}</div>{/if}
-            {#if localCounts.templates       > 0}<div><strong>{localCounts.templates}</strong> {localCounts.templates === 1 ? 'template' : 'templates'}</div>{/if}
-            {#if localCounts.customExercises > 0}<div><strong>{localCounts.customExercises}</strong> custom {localCounts.customExercises === 1 ? 'exercise' : 'exercises'}</div>{/if}
+            {#if localCounts.workouts        > 0}<div><strong>{localCounts.workouts}</strong> {localCounts.workouts === 1 ? $_('settings_ext.workout') : $_('settings_ext.workouts')}</div>{/if}
+            {#if localCounts.bodyStats       > 0}<div><strong>{localCounts.bodyStats}</strong> {$_('settings_ext.body', { values: { v0: (localCounts.bodyStats === 1 ? $_('settings_ext.stat') : $_('settings_ext.stats')) } })}</div>{/if}
+            {#if localCounts.programs        > 0}<div><strong>{localCounts.programs}</strong> {localCounts.programs === 1 ? $_('settings_ext.program') : $_('settings_ext.programs')}</div>{/if}
+            {#if localCounts.templates       > 0}<div><strong>{localCounts.templates}</strong> {localCounts.templates === 1 ? $_('settings_ext.template') : $_('settings_ext.templates')}</div>{/if}
+            {#if localCounts.customExercises > 0}<div><strong>{localCounts.customExercises}</strong> {$_('settings_ext.custom', { values: { v0: (localCounts.customExercises === 1 ? $_('settings_ext.exercise') : $_('settings_ext.exercises_2')) } })}</div>{/if}
             {#if localCounts.cardio          > 0}<div>{$_('sync.count_cardio', { values: { count: localCounts.cardio } })}</div>{/if}
-            {#if localCounts.settings        > 0}<div><strong>{localCounts.settings}</strong> settings</div>{/if}
+            {#if localCounts.settings        > 0}<div><strong>{localCounts.settings}</strong> {$_('settings_ext.settings_2')}</div>{/if}
           </div>
         </div>
       {/if}
@@ -1603,21 +1603,21 @@
           <span class="material-symbols-rounded" style="font-size:22px;color:var(--accent)">cloud_upload</span>
           <div>
             <div class="merge-option-title">{$_('settings_main.merge.upload')}</div>
-            <div class="merge-option-desc">Send this phone's workouts, programs, and settings to the server. Existing server data stays.</div>
+            <div class="merge-option-desc">{$_('settings_ext.send_phone_s_workouts_programs')}</div>
           </div>
         </button>
         <button class="merge-option" on:click={() => _mergeAndConnect('download')}>
           <span class="material-symbols-rounded" style="font-size:22px;color:var(--accent)">cloud_download</span>
           <div>
             <div class="merge-option-title">{$_('settings_main.merge.download')}</div>
-            <div class="merge-option-desc">Replace this phone's data with everything from the server. Local data is discarded.</div>
+            <div class="merge-option-desc">{$_('settings_ext.replace_phone_s_data_everything')}</div>
           </div>
         </button>
         <button class="merge-option" on:click={() => _mergeAndConnect('merge')}>
           <span class="material-symbols-rounded" style="font-size:22px;color:var(--accent)">sync</span>
           <div>
             <div class="merge-option-title">{$_('settings_main.merge.merge')}</div>
-            <div class="merge-option-desc">Upload phone data to the server AND download server data. Nothing is lost, but duplicates are possible.</div>
+            <div class="merge-option-desc">{$_('settings_ext.upload_phone_data_server_download')}</div>
           </div>
         </button>
         <button class="btn btn-ghost" style="color:var(--text-3);margin-top:4px;width:100%;justify-content:center;height:40px" on:click={cancelMerge}>{$_('settings_main.merge.cancel')}</button>
@@ -1628,8 +1628,8 @@
   <div class="merge-overlay" use:portal use:closeOnBack={() => {}} transition:fade={{ duration: 150 }}>
     <div class="merge-dialog" style="text-align:center">
       <span class="material-symbols-rounded" style="font-size:36px;color:var(--accent);animation:settings-spin 1.2s linear infinite">sync</span>
-      <p style="font-size:15px;color:var(--text-1);margin:12px 0 4px;font-weight:600">Syncing…</p>
-      <p style="font-size:13px;color:var(--text-3);margin:0">{mergeProgress || 'Preparing…'}</p>
+      <p style="font-size:15px;color:var(--text-1);margin:12px 0 4px;font-weight:600">{$_('settings_ext.syncing')}</p>
+      <p style="font-size:13px;color:var(--text-3);margin:0">{mergeProgress || $_('workout_summary_ext.preparing')}</p>
       {#if mergeProgressPct > 0}
         <div class="merge-progress-bar" style="margin-top:14px">
           <div class="merge-progress-fill" style="width:{mergeProgressPct}%"></div>
@@ -1641,27 +1641,27 @@
   <div class="merge-overlay" use:portal use:closeOnBack={() => {}} transition:fade={{ duration: 150 }}>
     <div class="merge-dialog">
       <h3 style="margin:0 0 6px;font-size:18px;color:var(--text-1)">
-        {migrationSummary.errors.length === 0 ? 'Upload complete' : 'Upload finished with issues'}
+        {migrationSummary.errors.length === 0 ? $_('settings_ext.upload_complete') : $_('settings_ext.upload_finished_issues')}
       </h3>
       <p style="font-size:13px;color:var(--text-3);margin:0 0 14px;line-height:1.5">
-        {migrationSummary.totalSuccess} of {migrationSummary.total} {migrationSummary.total === 1 ? 'item' : 'items'} uploaded successfully.
+        {$_('settings_ext.other_uploaded_successfully', { values: { v0: migrationSummary.totalSuccess, v1: migrationSummary.total } })}
       </p>
       <div class="merge-counts" style="margin:0 0 14px">
-        <div class="merge-counts-title">Uploaded to server:</div>
+        <div class="merge-counts-title">{$_('settings_ext.uploaded_server')}</div>
         <div class="merge-counts-grid">
-          {#if migrationSummary.success.workouts        > 0}<div><strong>{migrationSummary.success.workouts}</strong> {migrationSummary.success.workouts === 1 ? 'workout' : 'workouts'}</div>{/if}
-          {#if migrationSummary.success.bodyStats       > 0}<div><strong>{migrationSummary.success.bodyStats}</strong> body {migrationSummary.success.bodyStats === 1 ? 'stat' : 'stats'}</div>{/if}
-          {#if migrationSummary.success.programs        > 0}<div><strong>{migrationSummary.success.programs}</strong> {migrationSummary.success.programs === 1 ? 'program' : 'programs'}</div>{/if}
-          {#if migrationSummary.success.templates       > 0}<div><strong>{migrationSummary.success.templates}</strong> {migrationSummary.success.templates === 1 ? 'template' : 'templates'}</div>{/if}
-          {#if migrationSummary.success.customExercises > 0}<div><strong>{migrationSummary.success.customExercises}</strong> custom {migrationSummary.success.customExercises === 1 ? 'exercise' : 'exercises'}</div>{/if}
-          {#if migrationSummary.success.settings        > 0}<div><strong>{migrationSummary.success.settings}</strong> settings</div>{/if}
+          {#if migrationSummary.success.workouts        > 0}<div><strong>{migrationSummary.success.workouts}</strong> {migrationSummary.success.workouts === 1 ? $_('settings_ext.workout') : $_('settings_ext.workouts')}</div>{/if}
+          {#if migrationSummary.success.bodyStats       > 0}<div><strong>{migrationSummary.success.bodyStats}</strong> {$_('settings_ext.body', { values: { v0: (migrationSummary.success.bodyStats === 1 ? $_('settings_ext.stat') : $_('settings_ext.stats')) } })}</div>{/if}
+          {#if migrationSummary.success.programs        > 0}<div><strong>{migrationSummary.success.programs}</strong> {migrationSummary.success.programs === 1 ? $_('settings_ext.program') : $_('settings_ext.programs')}</div>{/if}
+          {#if migrationSummary.success.templates       > 0}<div><strong>{migrationSummary.success.templates}</strong> {migrationSummary.success.templates === 1 ? $_('settings_ext.template') : $_('settings_ext.templates')}</div>{/if}
+          {#if migrationSummary.success.customExercises > 0}<div><strong>{migrationSummary.success.customExercises}</strong> {$_('settings_ext.custom', { values: { v0: (migrationSummary.success.customExercises === 1 ? $_('settings_ext.exercise') : $_('settings_ext.exercises_2')) } })}</div>{/if}
+          {#if migrationSummary.success.settings        > 0}<div><strong>{migrationSummary.success.settings}</strong> {$_('settings_ext.settings_2')}</div>{/if}
         </div>
       </div>
       {#if migrationSummary.errors.length > 0}
         <div style="margin:0 0 14px">
           <div class="merge-counts-title" style="color:var(--danger,#e57373)">
-            {migrationSummary.errors.length} {migrationSummary.errors.length === 1 ? 'error' : 'errors'}
-            {#if migrationSummary.errors.length > 5}(showing first 5){/if}
+            {migrationSummary.errors.length} {migrationSummary.errors.length === 1 ? $_('settings_ext.error') : $_('settings_ext.errors')}
+            {#if migrationSummary.errors.length > 5}{$_('settings_ext.showing_first')}{/if}
           </div>
           <ul style="font-size:12px;color:var(--text-3);padding-left:18px;margin:6px 0 0;line-height:1.5">
             {#each migrationSummary.errors.slice(0, 5) as err}
@@ -1682,7 +1682,7 @@
       <span class="cp-preview-hex">{customHexInput}</span>
     </div>
     <div class="cp-slider-group">
-      <label class="form-label">Hue</label>
+      <label class="form-label">{$_('settings_ext.hue')}</label>
       <div class="cp-slider-wrap">
         <input type="range" class="cp-slider cp-hue" min="0" max="360"
           bind:value={cpHue} on:input={cpUpdateFromSliders} />

@@ -86,7 +86,7 @@
         lastConnectedUser = body.user?.username || body.user?.full_name || 'NutriTrace';
         ntFederationEnabled.set(true);
         ntConnectionVerified.set(true);
-        if (!silentOk) showSuccess(`Connected to NutriTrace as ${lastConnectedUser}`);
+        if (!silentOk) showSuccess($_('settings_federation_ext.connected_nutritrace', { values: { v0: lastConnectedUser } }));
       } else {
         testStatus = 'fail';
         lastError = body.error || 'Connection failed';
@@ -135,7 +135,7 @@
           <div class="setting-row">
             <div class="setting-label-group">
               <span class="setting-hint" style="color: var(--warning, #f59e0b)">
-                Calorie estimation is off in Settings → Workout. Federation needs it on to have anything to send.
+                {$_('settings_federation_ext.calorie_estimation_off_settings_workout')}
               </span>
             </div>
           </div>
@@ -171,7 +171,7 @@
             </button>
             <button class="btn btn-primary save-btn" on:click={save}
               disabled={testing || !urlDraft.trim() || !tokenDraft.trim()}>
-              {saved ? 'Saved' : (testing ? 'Testing…' : $_('common.save'))}
+              {saved ? $_('settings_email_ext.saved') : (testing ? 'Testing…' : $_('common.save'))}
             </button>
           </div>
         </div>

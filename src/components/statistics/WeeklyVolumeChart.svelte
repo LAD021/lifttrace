@@ -22,7 +22,7 @@
   <div class="chart-card">
     <h3 class="chart-title">{$_('weekly_volume_chart.title')}</h3>
     {#if detailed}
-      <p class="chart-desc">Total weight moved each week (weight × reps across all completed sets).</p>
+      <p class="chart-desc">{$_('weekly_volume_chart_ext.total_weight_moved_each_week')}</p>
     {/if}
     <div class="bar-chart">
       {#each volume as v}
@@ -34,21 +34,21 @@
       {/each}
     </div>
     {#if detailed}
-      <p class="chart-sub">Total: {fmtVol(total)} {unit} · Peak: {fmtVol(max)} {unit}</p>
+      <p class="chart-sub">{$_('weekly_volume_chart_ext.total_peak', { values: { v0: fmtVol(total), v1: unit, v2: fmtVol(max), v3: unit } })}</p>
     {/if}
   </div>
 {:else if volume.length === 1}
   <div class="chart-card">
     <h3 class="chart-title">{$_('weekly_volume_chart.title')}</h3>
     {#if detailed}
-      <p class="chart-desc">Total weight moved each week (weight × reps across all completed sets).</p>
+      <p class="chart-desc">{$_('weekly_volume_chart_ext.total_weight_moved_each_week')}</p>
     {/if}
     <div class="solo-stat">
       <span class="solo-value">{fmtVol(volume[0].volume)} {unit}</span>
       <span class="solo-label">{$_('weekly_volume_chart.this_week')}</span>
     </div>
     {#if detailed}
-      <p class="chart-sub">Log another week to see trends.</p>
+      <p class="chart-sub">{$_('weekly_volume_chart_ext.log_another_week_see_trends')}</p>
     {/if}
   </div>
 {/if}

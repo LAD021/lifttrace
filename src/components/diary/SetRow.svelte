@@ -215,12 +215,12 @@
 <div class="set-row" class:done={set.completed} class:pulse={pulseOn} class:warmup={showAsWarmup} class:is-next={isNext} class:pr={isPR}>
   {#if media}
     <button type="button" class="clip-badge" on:click|stopPropagation={() => dispatch('openMedia', media)}
-      title="Watch this set" aria-label="Watch this set">
+      title={$_('set_video.has_clip')} aria-label={$_('set_video.has_clip')}>
       <span class="material-symbols-rounded">play_circle</span>
     </button>
   {/if}
   {#if isPR}
-    <span class="pr-badge" title="New personal record!">🔥 PR</span>
+    <span class="pr-badge" title={$_('set_row_ext.new_personal_record')}>🔥 PR</span>
   {/if}
   {#if showAsWarmup}
     <span class="set-num">W</span>
@@ -229,7 +229,7 @@
       <button class="set-num set-num-btn" class:custom={set.number != null}
         bind:this={numTriggerEl}
         on:click={() => numOpen ? (numOpen = false) : openNumPicker()}
-        title="Set number — tap to reassign for asymmetric supersets" aria-label="Edit set number">
+        title={$_('set_row_ext.set_number_tap_reassign_asymmetric')} aria-label={$_('set_row_ext.edit_set_number')}>
         <span class="set-num-value">{displayNum}</span>
         <span class="material-symbols-rounded set-num-caret" aria-hidden="true">arrow_drop_down</span>
       </button>
@@ -245,7 +245,7 @@
             <button class="num-opt" class:active={displayNum === n} on:click|stopPropagation={() => pickNum(n)}>{n}</button>
           {/each}
           {#if set.number != null}
-            <button class="num-opt clear" on:click|stopPropagation={clearNum}>Auto</button>
+            <button class="num-opt clear" on:click|stopPropagation={clearNum}>{$_('set_row_ext.auto')}</button>
           {/if}
         </div>
       {/if}
@@ -253,7 +253,7 @@
   {/if}
 
   <div class="set-field weight-field">
-    <button class="step-btn" on:click={() => bumpWeight(-step)} aria-label="Decrease weight" tabindex="-1">−</button>
+    <button class="step-btn" on:click={() => bumpWeight(-step)} aria-label={$_('set_row_ext.decrease_weight')} tabindex="-1">−</button>
     <input
       type="number"
       class="set-input"
@@ -265,7 +265,7 @@
       placeholder="0"
       inputmode="decimal"
     />
-    <button class="step-btn" on:click={() => bumpWeight(step)} aria-label="Increase weight" tabindex="-1">+</button>
+    <button class="step-btn" on:click={() => bumpWeight(step)} aria-label={$_('set_row_ext.increase_weight')} tabindex="-1">+</button>
     <span class="set-unit">{weightHint}</span>
   </div>
 
@@ -297,7 +297,7 @@
         placeholder="0"
         inputmode="numeric"
       />
-      <button class="split-btn active" on:click={toggleSplit} title="Merge L/R" aria-label="Merge L/R">
+      <button class="split-btn active" on:click={toggleSplit} title={$_('set_row_ext.merge_l_r')} aria-label={$_('set_row_ext.merge_l_r')}>
         <span class="material-symbols-rounded">link_off</span>
       </button>
     </div>
@@ -315,7 +315,7 @@
         placeholder="0:00"
         inputmode="numeric"
         autocomplete="off"
-        aria-label="Duration"
+        aria-label={$_('set_row_ext.duration')}
       />
       <!-- Hold timer: sits inside the field like the L/R split button does
            in the reps field, so the row gets no wider on a narrow phone. -->
@@ -349,14 +349,14 @@
            the RPE chip's auto column, and the label's own width +
            gap was routinely eating the entire input (issue #75). -->
       {#if loadType === 'unilateral'}
-        <button class="split-btn" on:click={toggleSplit} title="Split L/R reps" aria-label="Split L/R reps">
+        <button class="split-btn" on:click={toggleSplit} title={$_('set_row_ext.split_l_r_reps')} aria-label={$_('set_row_ext.split_l_r_reps')}>
           <span class="material-symbols-rounded">add_link</span>
         </button>
       {/if}
     </div>
   {/if}
 
-  <button class="check-btn" class:checked={set.completed} on:click={toggleComplete} aria-label={set.completed ? 'Mark incomplete' : 'Mark complete'}>
+  <button class="check-btn" class:checked={set.completed} on:click={toggleComplete} aria-label={set.completed ? $_('set_row_ext.mark_incomplete') : $_('set_row_ext.mark_complete')}>
     <span class="material-symbols-rounded">
       {set.completed ? 'check_circle' : 'radio_button_unchecked'}
     </span>
@@ -367,7 +367,7 @@
       <button class="rpe-chip" class:set={set.rpe != null}
         bind:this={rpeTriggerEl}
         on:click={() => rpeOpen ? (rpeOpen = false) : openRpePicker()}
-        title="Rate of Perceived Exertion">
+        title={$_('set_row_ext.rate_perceived_exertion')}>
         {set.rpe != null ? `@${set.rpe}` : 'RPE'}
       </button>
       {#if rpeOpen}
@@ -379,14 +379,14 @@
             <button class="rpe-opt" class:active={set.rpe === v} on:click|stopPropagation={() => pickRpe(v)}>@{v}</button>
           {/each}
           {#if set.rpe != null}
-            <button class="rpe-opt clear" on:click|stopPropagation={clearRpe}>Clear</button>
+            <button class="rpe-opt clear" on:click|stopPropagation={clearRpe}>{$_('set_row_ext.clear')}</button>
           {/if}
         </div>
       {/if}
     </div>
   {/if}
 
-  <button class="remove-btn" on:click={() => dispatch('remove')} title="Remove set" aria-label="Remove set">
+  <button class="remove-btn" on:click={() => dispatch('remove')} title={$_('set_row_ext.remove_set')} aria-label={$_('set_row_ext.remove_set')}>
     <span class="material-symbols-rounded">close</span>
   </button>
 </div>

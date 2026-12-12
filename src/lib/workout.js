@@ -1,3 +1,5 @@
+import { i18nText } from './i18n-text.js';
+
 /**
  * workout.js — Workout calculation utilities for LiftTrace
  */
@@ -460,15 +462,15 @@ export const BODY_PART_ICONS = {
 };
 
 export const CATEGORIES = [
-  { id: 'chest',     label: 'Chest',     icon: 'fitness_center' },
-  { id: 'back',      label: 'Back',      icon: 'fitness_center' },
-  { id: 'shoulders', label: 'Shoulders', icon: 'fitness_center' },
-  { id: 'arms',      label: 'Arms',      icon: 'fitness_center' },
-  { id: 'legs',      label: 'Legs',      icon: 'directions_run' },
-  { id: 'core',      label: 'Core',      icon: 'fitness_center' },
-  { id: 'cardio',    label: 'Cardio',    icon: 'favorite'       },
-  { id: 'full_body', label: 'Full Body', icon: 'fitness_center' },
-  { id: 'other',     label: 'Other',     icon: 'more_horiz'     },
+  { id: 'chest',     get label() { return i18nText('workout_ext.chest'); },     icon: 'fitness_center' },
+  { id: 'back',      get label() { return i18nText('workout_ext.back'); },      icon: 'fitness_center' },
+  { id: 'shoulders', get label() { return i18nText('workout_ext.shoulders'); }, icon: 'fitness_center' },
+  { id: 'arms',      get label() { return i18nText('workout_ext.arms'); },      icon: 'fitness_center' },
+  { id: 'legs',      get label() { return i18nText('workout_ext.legs'); },      icon: 'directions_run' },
+  { id: 'core',      get label() { return i18nText('workout_ext.core'); },      icon: 'fitness_center' },
+  { id: 'cardio',    get label() { return i18nText('workout_ext.cardio'); },    icon: 'favorite'       },
+  { id: 'full_body', get label() { return i18nText('workout_ext.full_body'); }, icon: 'fitness_center' },
+  { id: 'other',     get label() { return i18nText('workout_ext.other'); },     icon: 'more_horiz'     },
 ];
 
 export const EQUIPMENT = [
@@ -510,10 +512,10 @@ export const MUSCLES = [
 ];
 
 export const GOALS = [
-  { id: 'cutting',     label: 'Cutting' },
-  { id: 'bulking',     label: 'Bulking' },
-  { id: 'maintenance', label: 'Maintenance' },
-  { id: 'strength',    label: 'Strength' },
-  { id: 'endurance',   label: 'Endurance' },
-  { id: 'general',     label: 'General Fitness' },
+  { id: 'cutting',     get label() { return i18nText('workout_ext.cutting'); } },
+  { id: 'bulking',     get label() { return i18nText('workout_ext.bulking'); } },
+  { id: 'maintenance', get label() { return i18nText('workout_ext.maintenance'); } },
+  { id: 'strength',    get label() { return i18nText('workout_ext.strength'); } },
+  { id: 'endurance',   get label() { return i18nText('workout_ext.endurance'); } },
+  { id: 'general',     get label() { return i18nText('workout_ext.general_fitness'); } },
 ];

@@ -4,6 +4,7 @@
   import { weightUnit } from '../../stores/settings.js';
   import Sheet from '../ui/Sheet.svelte';
   import ExerciseInfo from './ExerciseInfo.svelte';
+  import { _ } from 'svelte-i18n';
 
   /** Pass one of: `exercise` (full object), `exerciseId` (we fetch), or `exerciseName` (we search). */
   export let open = false;
@@ -78,30 +79,30 @@
   }
 </script>
 
-<Sheet bind:open title={loaded?.name || 'Exercise'} height="full">
+<Sheet bind:open title={loaded?.name || $_('exercise_detail_ext.exercise')} height="full">
   <div class="info-sheet-body">
     {#if loading}
-      <div class="loading">Loading…</div>
+      <div class="loading">{$_('diary_ext.loading')}</div>
     {:else if loaded}
       <ExerciseInfo exercise={loaded} {pr} {history} />
       {#if showAddButton}
         <button class="btn btn-primary add-btn" on:click={onAdd}>
           <span class="material-symbols-rounded">add_circle</span>
-          Add this exercise
+          {$_('exercise_info_sheet_ext.add_exercise')}
         </button>
       {/if}
     {:else if notFound && exerciseName}
       <div class="not-linked">
         <span class="material-symbols-rounded not-linked-icon">link_off</span>
-        <div class="not-linked-title">"{exerciseName}" isn't in your library</div>
-        <div class="not-linked-hint">This workout was imported with a free-text name. Link it to a library exercise to enable history, PR tracking and stats.</div>
+        <div class="not-linked-title">{$_('exercise_info_sheet_ext.isn_t_library', { values: { v0: exerciseName } })}</div>
+        <div class="not-linked-hint">{$_('exercise_info_sheet_ext.workout_was_imported_free_text')}</div>
         <button class="btn btn-primary replace-btn" on:click={() => { dispatch('replace'); open = false; }}>
           <span class="material-symbols-rounded">swap_horiz</span>
-          Replace with library exercise
+          {$_('exercise_info_sheet_ext.replace_library_exercise')}
         </button>
       </div>
     {:else}
-      <div class="loading">Couldn't load exercise details.</div>
+      <div class="loading">{$_('exercise_info_sheet_ext.couldn_t_load_exercise_details')}</div>
     {/if}
   </div>
 </Sheet>

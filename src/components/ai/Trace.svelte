@@ -314,7 +314,7 @@
         if (!_commitNextTranscript) return;
         const transcript = e.results[0]?.[0]?.transcript || '';
         if (transcript) await _processTranscript(transcript);
-        else showError("Didn't catch that, try again");
+        else showError($_('trace_ext.didn_t_catch_try_again'));
       };
       rec.onerror = (e) => {
         if (_commitNextTranscript) showError($_('trace_ai.voice_error', { values: { reason: e.error || $_('trace_ai.voice_unknown') } }));
@@ -346,7 +346,7 @@
     try {
       const parsed = await smartParse(text);
       if (!parsed.exercises?.length) {
-        showError(`Couldn't find any exercises in "${text}"`);
+        showError($_('trace_ext.couldn_t_find_any_exercises', { values: { v0: text } }));
         return;
       }
       smartLogPreParsed = await matchExercises(parsed);
@@ -809,7 +809,7 @@ Follow the PLAN line with a SHORT rationale (1-3 sentences) explaining the choic
 
     {#if recordingMode}
       <div class="lb-record-hint" transition:fade={{ duration: 140 }}>
-        {cancelPreview ? 'Release to cancel' : 'Listening… release to log'}
+        {cancelPreview ? $_('trace_ext.release_cancel') : $_('trace_ext.listening_release_log')}
       </div>
     {/if}
 
@@ -850,7 +850,7 @@ Follow the PLAN line with a SHORT rationale (1-3 sentences) explaining the choic
                 <TraceFaceMusic size={52} playing={_headphonesOn} />
               </div>
               <div class="lb-welcome-name">{botName}</div>
-              <p class="lb-welcome-desc">Ask me anything, workout programming, exercise form, progressive overload, recovery. You can attach photos for form checks!</p>
+              <p class="lb-welcome-desc">{$_('trace_ext.ask_me_anything_workout_programming')}</p>
               <div class="lb-chips">
                 {#each QUICK_ASKS as q}
                   <button class="lb-chip" on:click={() => quickAsk(q)}>{q}</button>
@@ -889,7 +889,7 @@ Follow the PLAN line with a SHORT rationale (1-3 sentences) explaining the choic
                 {#if plan}
                   <button class="lb-plan-apply" on:click={() => useGeneratedPlan(plan)}>
                     <span class="material-symbols-rounded">fitness_center</span>
-                    Use This Workout
+                    {$_('trace_ext.use_workout')}
                   </button>
                 {/if}
                 {#if msg.time}

@@ -235,7 +235,7 @@
             <span class="cardio-meta">
               {s.duration_min} min
               {#if s.distance != null}· {s.distance} {s.distance_unit || 'km'}{/if}
-              {#if s.avg_hr != null}· {s.avg_hr} bpm{/if}
+              {#if s.avg_hr != null}{$_('cardio_card_ext.bpm', { values: { v0: s.avg_hr } })}{/if}
             </span>
             {#if s.notes}
               <span class="cardio-notes">{s.notes}</span>

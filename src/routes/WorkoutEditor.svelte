@@ -305,21 +305,21 @@
     asTitle = ex.exercise_name;
 
     const actions = [];
-    if (idx > 0) actions.push({ label: 'Move up', icon: 'keyboard_double_arrow_up', value: 'move_up' });
-    if (idx < exercises.length - 1) actions.push({ label: 'Move down', icon: 'keyboard_double_arrow_down', value: 'move_down' });
+    if (idx > 0) actions.push({ label: $_('exercise_card_ext.move_up'), icon: 'keyboard_double_arrow_up', value: 'move_up' });
+    if (idx < exercises.length - 1) actions.push({ label: $_('exercise_card_ext.move_down'), icon: 'keyboard_double_arrow_down', value: 'move_down' });
 
-    actions.push({ label: 'Replace exercise', icon: 'swap_horiz', value: 'replace' });
+    actions.push({ label: $_('diary_ext.replace_exercise'), icon: 'swap_horiz', value: 'replace' });
 
     if (inSs) {
-      actions.push({ label: 'Remove from superset', icon: 'link_off', value: 'leave_ss' });
+      actions.push({ label: $_('diary_ext.remove_superset'), icon: 'link_off', value: 'leave_ss' });
     } else {
       if (existingSupersets.length > 0) {
-        actions.push({ label: 'Add to existing superset', icon: 'link', value: 'join_ss' });
+        actions.push({ label: $_('diary_ext.add_existing_superset'), icon: 'link', value: 'join_ss' });
       }
-      actions.push({ label: 'Start new superset...', icon: 'add_link', value: 'new_ss' });
+      actions.push({ label: $_('workout_editor_ext.start_new_superset'), icon: 'add_link', value: 'new_ss' });
     }
 
-    actions.push({ label: 'Delete exercise', icon: 'delete', value: 'delete', danger: true });
+    actions.push({ label: $_('exercise_detail_ext.delete_exercise'), icon: 'delete', value: 'delete', danger: true });
     asActions = actions;
     asOpen = true;
   }
@@ -409,12 +409,12 @@
     const members = exercises.filter(e => e.superset_id === ssId);
     const otherSupersets = existingSupersets.filter(ss => ss.id !== ssId);
     const actions = [
-      { label: 'Add exercise to superset', icon: 'add', value: 'add_ex' },
+      { label: $_('superset_card_ext.add_exercise_superset'), icon: 'add', value: 'add_ex' },
     ];
     if (otherSupersets.length > 0) {
-      actions.push({ label: 'Merge into another superset', icon: 'merge', value: 'merge_ss' });
+      actions.push({ label: $_('workout_editor_ext.merge_into_another_superset'), icon: 'merge', value: 'merge_ss' });
     }
-    actions.push({ label: 'Dissolve superset', icon: 'link_off', value: 'dissolve', danger: true });
+    actions.push({ label: $_('workout_editor_ext.dissolve_superset'), icon: 'link_off', value: 'dissolve', danger: true });
     ssAsActions = actions;
     ssAsOpen = true;
   }
@@ -766,7 +766,7 @@
       <input class="title-input" type="text" bind:value={template.name} placeholder={$_('workout_editor.name_ph')} readonly={othersProgram} />
       {#if !othersProgram}
       <button class="btn btn-primary save-btn" on:click={save} disabled={saving}>
-        {saving ? 'Saving...' : 'Save'}
+        {saving ? $_('program_detail_ext.saving') : $_('body_stats_ext.save')}
       </button>
       {/if}
     {:else}
@@ -775,7 +775,7 @@
   </header>
 
   {#if loading}
-    <Spinner block label="Loading template…" />
+    <Spinner block label={$_('workout_editor_ext.loading_template')} />
   {:else if template}
     <div class="content">
       {#if durationWeeks > 1}

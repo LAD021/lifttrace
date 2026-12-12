@@ -13,6 +13,7 @@
 
   import { onMount } from 'svelte';
   import { MUSCLES, INERT, MUSCLE_NAME, levelsOf } from '../../lib/muscles.js';
+  import { _ } from 'svelte-i18n';
 
   export let load = {};
   export let body = 'male';   // 'male' | 'female'
@@ -33,7 +34,7 @@
   {#if geo}
     {#each ['front', 'back'] as which}
       {@const view = geo[which]}
-      <svg class="bm-v" viewBox={view.vb} role="img" aria-label="Body map, {which} view">
+      <svg class="bm-v" viewBox={view.vb} role="img" aria-label={$_('body_map_ext.body_map_view', { values: { v0: which } })}>
         {#each INERT as slug}
           {#each (view.p[slug] || []) as d, i (slug + i)}
             <path class="bm-sil" {d} />

@@ -510,8 +510,8 @@
       const p = assignablePrograms.find(x => x.id === assignProgramId);
       showSuccess(
         assignMakeActive
-          ? `Assigned ${p?.name || 'program'} to ${memberLabel(overview?.user)}`
-          : `${p?.name || 'Program'} added to ${memberLabel(overview?.user)}'s library`
+          ? $_('coaching_ext.assigned', { values: { v0: p?.name || 'program', v1: memberLabel(overview?.user) } })
+          : $_('coaching_ext.added_s_library', { values: { v0: p?.name || $_('coaching_ext.program'), v1: memberLabel(overview?.user) } })
       );
       showAssignProgram = false;
       await loadOverview(memberId);
@@ -789,11 +789,11 @@
             <h3 class="block-title">{$_('coaching.programs')}</h3>
             <button class="btn btn-primary sm" on:click={openAssignProgram}>
               <span class="material-symbols-rounded" style="font-size:14px">add</span>
-              Assign program
+              {$_('coaching_ext.assign_program')}
             </button>
           </div>
           {#if overview.assigned_programs.length === 0}
-            <div class="empty-inline">No programs assigned yet.</div>
+            <div class="empty-inline">{$_('coaching_ext.no_programs_assigned_yet')}</div>
           {:else}
             {#each overview.assigned_programs as p (p.id)}
               <div class="list-row">
@@ -805,11 +805,11 @@
                 {#if p.active}
                   <span class="badge active-badge">{$_('coaching.active')}</span>
                 {:else}
-                  <button class="btn-icon-sm" on:click={() => setActiveProgramForMember(p.id, p.name)} title="Make active" aria-label="Make active">
+                  <button class="btn-icon-sm" on:click={() => setActiveProgramForMember(p.id, p.name)} title={$_('coaching_ext.make_active')} aria-label={$_('coaching_ext.make_active')}>
                     <span class="material-symbols-rounded">play_arrow</span>
                   </button>
                 {/if}
-                <button class="btn-icon-sm danger" on:click={() => unassignProgram(p.id, p.name)} title="Remove program" aria-label="Remove program">
+                <button class="btn-icon-sm danger" on:click={() => unassignProgram(p.id, p.name)} title={$_('coaching_ext.remove_program')} aria-label={$_('coaching_ext.remove_program')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               </div>
@@ -823,11 +823,11 @@
             <h3 class="block-title">{$_('coaching.prescribed')}</h3>
             <button class="btn btn-primary sm" on:click={openPrescribe}>
               <span class="material-symbols-rounded" style="font-size:14px">add</span>
-              Prescribe
+              {$_('coaching_ext.prescribe')}
             </button>
           </div>
           {#if prescriptions.length === 0}
-            <div class="empty-inline">Nothing prescribed yet.</div>
+            <div class="empty-inline">{$_('coaching_ext.nothing_prescribed_yet')}</div>
           {:else}
             {#each prescriptions as p (p.id)}
               <div class="list-row" class:px-done={p.completed === 1}>
@@ -837,7 +837,7 @@
                 </span>
                 <div class="row-body">
                   <span class="row-title">
-                    {p.template_name || p.name || 'Custom workout'}
+                    {p.template_name || p.name || $_('coaching_ext.custom_workout')}
                     {#if p.program_name}<span class="muted-sep">· {p.program_name}</span>{/if}
                   </span>
                   <span class="row-sub">
@@ -851,10 +851,10 @@
                     {#if p.notes} · {p.notes}{/if}
                   </span>
                 </div>
-                <button class="btn-icon-sm" on:click={() => openEditPrescription(p)} title="Edit" aria-label="Edit prescription">
+                <button class="btn-icon-sm" on:click={() => openEditPrescription(p)} title={$_('coaching_ext.edit')} aria-label={$_('coaching_ext.edit_prescription')}>
                   <span class="material-symbols-rounded">edit</span>
                 </button>
-                <button class="btn-icon-sm danger" on:click={() => deletePrescription(p.id)} title="Remove">
+                <button class="btn-icon-sm danger" on:click={() => deletePrescription(p.id)} title={$_('smart_log_modal_ext.remove')}>
                   <span class="material-symbols-rounded">close</span>
                 </button>
               </div>
@@ -868,17 +868,17 @@
             <h3 class="block-title">{$_('coaching.recent_workouts')}</h3>
           </div>
           {#if overview.recent_workouts.length === 0}
-            <div class="empty-inline">No completed workouts yet.</div>
+            <div class="empty-inline">{$_('coaching_ext.no_completed_workouts_yet')}</div>
           {:else}
             {#each overview.recent_workouts as w (w.id)}
               <button class="list-row workout-row" on:click={() => openWorkoutDetail(w)}>
                 <span class="material-symbols-rounded row-icon" style:color="var(--success)">check_circle</span>
                 <div class="row-body">
-                  <span class="row-title">{w.name || 'Workout'}</span>
+                  <span class="row-title">{w.name || $_('diary_ext.workout')}</span>
                   <span class="row-sub">
                     {new Date(w.date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' })}
-                    {#if w.exercise_count} · {w.exercise_count} {w.exercise_count === 1 ? 'exercise' : 'exercises'}{/if}
-                    {#if w.set_count} · {w.set_count} sets{/if}
+                    {#if w.exercise_count} · {w.exercise_count} {w.exercise_count === 1 ? $_('coaching_ext.exercise') : $_('coaching_ext.exercises')}{/if}
+                    {#if w.set_count} {$_('coaching_ext.sets_2', { values: { v0: w.set_count } })}{/if}
                     {#if w.duration_min} · {Math.round(w.duration_min)}m{/if}
                   </span>
                 </div>
@@ -918,10 +918,10 @@
     <div class="field">
       <label>{$_('coaching.program_label')}</label>
       {#if assignablePrograms.length === 0}
-        <p class="empty-inline">Create a program first to assign one.</p>
+        <p class="empty-inline">{$_('coaching_ext.create_program_first_assign_one')}</p>
       {:else}
         <select class="form-input" bind:value={assignProgramId}>
-          <option value={null}>— choose a program —</option>
+          <option value={null}>{$_('coaching_ext.choose_program')}</option>
           {#each assignablePrograms as p (p.id)}
             <option value={p.id}>{p.name}</option>
           {/each}
@@ -930,7 +930,7 @@
     </div>
 
     <div class="field">
-      <label>Start date (optional)</label>
+      <label>{$_('coaching_ext.start_date_optional')}</label>
       <DateInput bind:value={assignStartDate} />
     </div>
 
@@ -938,14 +938,14 @@
       <input type="checkbox" bind:checked={assignMakeActive} />
       <span>
         <span class="cb-label">{$_('coaching.make_active')}</span>
-        <span class="cb-hint">Off = added to their library; they can switch to it themselves later</span>
+        <span class="cb-hint">{$_('coaching_ext.off_added_their_library_they')}</span>
       </span>
     </label>
 
     <div class="form-actions">
       <button class="btn btn-secondary" on:click={() => showAssignProgram = false}>{$_('coaching.cancel')}</button>
       <button class="btn btn-primary" on:click={confirmAssignProgram} disabled={assigning || !assignProgramId}>
-        {assigning ? 'Assigning…' : 'Assign'}
+        {assigning ? $_('coaching_ext.assigning') : $_('coaching_ext.assign')}
       </button>
     </div>
   </div>
@@ -960,9 +960,9 @@
        title={workoutDetail?.name || $_('coaching.sheets.workout')}>
   <div class="workout-detail">
     {#if workoutDetailLoading}
-      <Spinner block label="Loading workout…" />
+      <Spinner block label={$_('diary_ext.loading_workout')} />
     {:else if !workoutDetail}
-      <div class="empty-inline">Couldn't load this workout.</div>
+      <div class="empty-inline">{$_('coaching_ext.couldn_t_load_workout')}</div>
     {:else}
       {@const unit = overview?.weight_unit || 'lbs'}
       {@const totalVolume = (workoutDetail.exercises || []).reduce((sum, ex) => {
@@ -982,7 +982,7 @@
         <div class="wd-stat"><span class="wd-stat-val">{workoutDetail.duration_min ? Math.round(workoutDetail.duration_min) + 'm' : '—'}</span><span class="wd-stat-label">{$_('coaching.duration')}</span></div>
         <div class="wd-stat">
           <span class="wd-stat-val">{Math.round(totalVolume).toLocaleString()}</span>
-          <span class="wd-stat-label">Volume ({unit})</span>
+          <span class="wd-stat-label">{$_('workout_summary_ext.volume', { values: { v0: unit } })}</span>
         </div>
       </div>
 
@@ -1000,12 +1000,12 @@
         {#if !workoutEditorOpen}
           <button class="wd-add-workout-note" on:click={() => workoutEditorOpen = true}>
             <span class="material-symbols-rounded" style="font-size:16px">add_comment</span>
-            Add a note on this workout
+            {$_('coaching_ext.add_note_workout')}
           </button>
         {:else}
           <div class="wd-feedback-head">
             <span class="material-symbols-rounded" style="font-size:16px;color:var(--accent)">comment</span>
-            <span>Note for {memberLabel(overview?.user)}</span>
+            <span>{$_('coaching_ext.note', { values: { v0: memberLabel(overview?.user) } })}</span>
           </div>
           <textarea class="wd-feedback-input" rows="2"
             use:autofocus
@@ -1016,17 +1016,17 @@
               <button class="btn btn-secondary wd-feedback-save danger"
                       on:click={deleteWorkoutFeedback}
                       disabled={savingFeedback === 'workout'}>
-                Delete
+                {$_('coaching_ext.delete')}
               </button>
             {/if}
             <button class="btn btn-secondary wd-feedback-save"
                     on:click={() => { workoutEditorOpen = !!workoutNote?.trim(); }}>
-              Cancel
+              {$_('body_stats_widget_ext.cancel')}
             </button>
             <button class="btn btn-primary wd-feedback-save" class:flashed={savedFlash === 'workout'}
                     on:click={saveWorkoutFeedback}
                     disabled={savingFeedback === 'workout' || !workoutNote?.trim()}>
-              {#if savedFlash === 'workout'}<span class="material-symbols-rounded" style="font-size:16px">check</span>{:else}{savingFeedback === 'workout' ? 'Saving…' : 'Save note'}{/if}
+              {#if savedFlash === 'workout'}<span class="material-symbols-rounded" style="font-size:16px">check</span>{:else}{savingFeedback === 'workout' ? $_('diary_ext.saving') : $_('coaching_ext.save_note')}{/if}
             </button>
           </div>
         {/if}
@@ -1037,7 +1037,7 @@
           {#if f.seen_by_member_at && !f.member_reply}
             <div class="wd-receipt">
               <span class="material-symbols-rounded" style="font-size:13px">done_all</span>
-              Seen by {memberLabel(overview?.user)} · {relTime(f.seen_by_member_at)}
+              {$_('coaching_ext.seen', { values: { v0: memberLabel(overview?.user), v1: relTime(f.seen_by_member_at) } })}
             </div>
           {/if}
           {#if f.member_reply}
@@ -1051,7 +1051,7 @@
               </div>
               <div class="wd-reply-body">
                 <span class="wd-reply-label">
-                  {memberLabel(overview?.user)} replied
+                  {$_('coaching_ext.replied', { values: { v0: memberLabel(overview?.user) } })}
                   {#if f.member_replied_at} · {relTime(f.member_replied_at)}{/if}
                 </span>
                 <span class="wd-reply-text">{f.member_reply}</span>
@@ -1076,7 +1076,7 @@
           <div class="wd-exercise">
             <div class="wd-ex-head">
               <span class="wd-ex-name">{ex.exercise_name}</span>
-              <span class="wd-ex-count">{done.length} {done.length === 1 ? 'set' : 'sets'}</span>
+              <span class="wd-ex-count">{done.length} {done.length === 1 ? $_('coaching_ext.set') : $_('coaching_ext.sets')}</span>
               {#if (clipsByExercise.get(ex.uuid) || []).length}
               <!-- Only when there is something in it: an empty div here still
                    takes the margin-left:auto below, which pulled the set count
@@ -1121,14 +1121,14 @@
                   {#if myFb}
                     <button class="btn btn-secondary danger" on:click={() => deleteExerciseFeedback(idx)}
                             disabled={savingFeedback === idx}>
-                      Delete
+                      {$_('coaching_ext.delete')}
                     </button>
                   {/if}
                   <button class="btn btn-secondary" on:click={() => editingExerciseIdx = null}>{$_('coaching_dialogs.cancel')}</button>
                   <button class="btn btn-primary" class:flashed={savedFlash === idx}
                           on:click={() => saveExerciseFeedback(idx)}
                           disabled={savingFeedback === idx || !(exerciseNotes[idx] || '').trim()}>
-                    {#if savedFlash === idx}<span class="material-symbols-rounded" style="font-size:16px">check</span>{:else}{savingFeedback === idx ? 'Saving…' : 'Save'}{/if}
+                    {#if savedFlash === idx}<span class="material-symbols-rounded" style="font-size:16px">check</span>{:else}{savingFeedback === idx ? $_('diary_ext.saving') : $_('body_stats_ext.save')}{/if}
                   </button>
                 </div>
               </div>
@@ -1141,13 +1141,13 @@
             {:else}
               <button class="wd-ex-feedback-add" on:click={() => editingExerciseIdx = idx}>
                 <span class="material-symbols-rounded" style="font-size:14px">add_comment</span>
-                Add a note on this exercise
+                {$_('coaching_ext.add_note_exercise')}
               </button>
             {/if}
             {#if myFb?.seen_by_member_at && !myFb?.member_reply}
               <div class="wd-receipt">
                 <span class="material-symbols-rounded" style="font-size:13px">done_all</span>
-                Seen by {memberLabel(overview?.user)} · {relTime(myFb.seen_by_member_at)}
+                {$_('coaching_ext.seen', { values: { v0: memberLabel(overview?.user), v1: relTime(myFb.seen_by_member_at) } })}
               </div>
             {/if}
             {#if myFb?.member_reply}
@@ -1161,7 +1161,7 @@
                 </div>
                 <div class="wd-reply-body">
                   <span class="wd-reply-label">
-                    {memberLabel(overview?.user)} replied
+                    {$_('coaching_ext.replied', { values: { v0: memberLabel(overview?.user) } })}
                     {#if myFb.member_replied_at} · {relTime(myFb.member_replied_at)}{/if}
                   </span>
                   <span class="wd-reply-text">{myFb.member_reply}</span>
@@ -1193,13 +1193,13 @@
 
     <div class="field">
       <label>{$_('coaching.notes')}</label>
-      <textarea class="form-input" rows="3" bind:value={editPxNotes} placeholder="e.g. Focus on slow negatives"></textarea>
+      <textarea class="form-input" rows="3" bind:value={editPxNotes} placeholder={$_('coaching_ext.e_g_focus_slow_negatives')}></textarea>
     </div>
 
     <div class="form-actions">
       <button class="btn btn-secondary" on:click={() => showEditPrescription = false}>{$_('coaching_dialogs.cancel')}</button>
       <button class="btn btn-primary" on:click={saveEditPrescription} disabled={editPxSaving}>
-        {editPxSaving ? 'Saving…' : 'Save'}
+        {editPxSaving ? $_('diary_ext.saving') : $_('body_stats_ext.save')}
       </button>
     </div>
   </div>
@@ -1211,17 +1211,17 @@
     <p class="hint">{$_('coaching.prescribe_hint')}</p>
 
     <div class="field">
-      <label>Date (optional)</label>
+      <label>{$_('coaching_ext.date_optional')}</label>
       <DateInput bind:value={pxDate} />
     </div>
 
     <div class="field">
       <label>{$_('coaching.template')}</label>
       {#if pxPrograms.length === 0}
-        <p class="empty-inline">Create a program with workouts first to prescribe.</p>
+        <p class="empty-inline">{$_('coaching_ext.create_program_workouts_first_prescribe')}</p>
       {:else}
         <select class="form-input" bind:value={pxTemplateId}>
-          <option value={null}>— choose a workout —</option>
+          <option value={null}>{$_('coaching_ext.choose_workout')}</option>
           {#each pxPrograms as prog}
             <optgroup label={prog.name}>
               {#each prog.templates as t}
@@ -1234,14 +1234,14 @@
     </div>
 
     <div class="field">
-      <label>Notes (optional)</label>
-      <textarea class="form-input" rows="3" bind:value={pxNotes} placeholder="e.g. Focus on slow negatives"></textarea>
+      <label>{$_('diary.cardio.notes_placeholder')}</label>
+      <textarea class="form-input" rows="3" bind:value={pxNotes} placeholder={$_('coaching_ext.e_g_focus_slow_negatives')}></textarea>
     </div>
 
     <div class="form-actions">
       <button class="btn btn-secondary" on:click={() => showPrescribe = false}>{$_('coaching_dialogs.cancel')}</button>
       <button class="btn btn-primary" on:click={savePrescription} disabled={pxSaving || !pxTemplateId}>
-        {pxSaving ? 'Saving…' : 'Prescribe'}
+        {pxSaving ? $_('diary_ext.saving') : $_('coaching_ext.prescribe')}
       </button>
     </div>
   </div>

@@ -29,7 +29,7 @@
             <div class="about-name">{$_('settings_about.app_name')}</div>
             <div class="about-version">
               {APP_VERSION}
-              <span class="platform-tag">{isNative ? 'Android' : 'PWA'}</span>
+              <span class="platform-tag">{isNative ? $_('settings_about_ext.android') : 'PWA'}</span>
             </div>
           </div>
         </div>
@@ -60,7 +60,7 @@
         <div class="setting-divider"></div>
         <div class="about-row">
           <span class="material-symbols-rounded about-feat-icon">apps</span>
-          <span>{$_('settings_about.family_line_prefix')}<a href="https://traceapps.github.io/docs/" target="_blank" rel="noopener" class="about-link">TraceApps</a>{$_('settings_about.family_line_suffix')}</span>
+          <span>{$_('settings_about.family_line_prefix')}<a href="https://traceapps.github.io/docs/" target="_blank" rel="noopener" class="about-link">{$_('settings_about_ext.traceapps')}</a>{$_('settings_about.family_line_suffix')}</span>
         </div>
         <div class="setting-divider"></div>
         <div class="about-desc" style="font-size:11px;color:var(--text-3);line-height:1.5">

@@ -10,6 +10,7 @@
  * but not the secret.
  */
 import { apiUrl } from './platform.js';
+import { i18nText } from './i18n-text.js';
 
 const KEY = 'lt:oidc_app_verifier';
 

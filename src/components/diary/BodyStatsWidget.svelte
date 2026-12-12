@@ -20,18 +20,19 @@
   import { bodyStatsVisible, weightUnit } from '../../stores/settings.js';
   import { currentDate } from '../../stores/workout.js';
   import { showError } from '../../stores/toast.js';
+  import { _ } from 'svelte-i18n';
 
   export let onOpen = () => {};
 
   const ROWS = [
-    { key: 'bodyFat', label: 'Body Fat', unit: '%'  },
-    { key: 'waist',   label: 'Waist',    unit: null },
-    { key: 'hips',    label: 'Hips',     unit: null },
-    { key: 'chest',   label: 'Chest',    unit: null },
-    { key: 'neck',    label: 'Neck',     unit: null },
-    { key: 'thighs',  label: 'Thighs',   unit: null },
-    { key: 'biceps',  label: 'Biceps',   unit: null },
-    { key: 'calves',  label: 'Calves',   unit: null },
+    { key: 'bodyFat', label: $_('body_stats_ext.body_fat'), unit: '%'  },
+    { key: 'waist',   label: $_('body_stats_ext.waist'),    unit: null },
+    { key: 'hips',    label: $_('body_stats_ext.hips'),     unit: null },
+    { key: 'chest',   label: $_('body_stats_ext.chest'),    unit: null },
+    { key: 'neck',    label: $_('body_stats_ext.neck'),     unit: null },
+    { key: 'thighs',  label: $_('body_stats_ext.thighs'),   unit: null },
+    { key: 'biceps',  label: $_('body_stats_ext.biceps'),   unit: null },
+    { key: 'calves',  label: $_('body_stats_ext.calves'),   unit: null },
   ];
 
   $: lengthUnit = $weightUnit === 'kg' ? 'cm' : 'in';
@@ -104,7 +105,7 @@
       stats = next;
       editing = false;
     } catch (e) {
-      showError(e.message || 'Save failed');
+      showError(e.message || $_('common.errors.save_failed'));
     } finally {
       saving = false;
     }
@@ -119,8 +120,8 @@
 <section class="bs-widget">
   <header class="bs-header">
     <span class="material-symbols-rounded bs-icon">monitor_weight</span>
-    <span class="bs-title">Body Stats</span>
-    <button class="bs-open" on:click={onOpen} title="Open Body Stats sheet" aria-label="Open Body Stats sheet">
+    <span class="bs-title">{$_('diary.actions.body_stats')}</span>
+    <button class="bs-open" on:click={onOpen} title={$_('body_stats_widget_ext.open_body_stats_sheet')} aria-label={$_('body_stats_widget_ext.open_body_stats_sheet')}>
       <span class="material-symbols-rounded">open_in_full</span>
     </button>
   </header>
@@ -132,12 +133,12 @@
           <span class="bs-w-num">{currentWeight}</span>
           <span class="bs-w-unit">{$weightUnit}</span>
         </div>
-        <button class="bs-edit-inline" on:click={startEditWeight} title="Edit today's weight" aria-label="Edit today's weight">
+        <button class="bs-edit-inline" on:click={startEditWeight} title={$_('body_stats_widget_ext.edit_today_s_weight')} aria-label={$_('body_stats_widget_ext.edit_today_s_weight')}>
           <span class="material-symbols-rounded">edit</span>
         </button>
       {:else}
-        <span class="bs-weight-empty">Weight not logged</span>
-        <button class="bs-quick-log" on:click={startEditWeight}>Log</button>
+        <span class="bs-weight-empty">{$_('body_stats_widget_ext.weight_not_logged')}</span>
+        <button class="bs-quick-log" on:click={startEditWeight}>{$_('body_stats_widget_ext.log')}</button>
       {/if}
     {:else}
       <div class="bs-edit-form" transition:slide={{ duration: 160 }}>
@@ -154,10 +155,10 @@
           disabled={saving}
         />
         <button class="btn btn-primary bs-save" on:click={commitWeight} disabled={saving}>
-          {saving ? '…' : 'Save'}
+          {saving ? '…' : $_('body_stats_ext.save')}
         </button>
         <button class="btn btn-ghost bs-cancel" on:click={cancelWeight} disabled={saving}>
-          Cancel
+          {$_('body_stats_widget_ext.cancel')}
         </button>
       </div>
     {/if}
@@ -175,11 +176,11 @@
       {/each}
     </ul>
   {:else}
-    <div class="bs-empty">No measurements logged today</div>
+    <div class="bs-empty">{$_('body_stats_widget_ext.no_measurements_logged_today')}</div>
   {/if}
 
   <button class="btn btn-primary bs-log-btn" on:click={onOpen}>
-    Log Stats
+    {$_('body_stats_widget_ext.log_stats')}
   </button>
 </section>
 

@@ -24,6 +24,7 @@ import { musclesOf } from './muscle-load.js';
 import { normalizeMuscle } from './muscle-groups.js';
 import { getServerUrl } from './platform.js';
 import { newTempId } from './offline-edits.js';
+import { i18nText } from './i18n-text.js';
 
 const ME = 1; // single-user id in standalone mode
 
@@ -499,25 +500,25 @@ const SOURCES_META = [
   {
     id: 'wger',
     name: 'wger',
-    description: 'Free open-source exercise database (~600 exercises, sparse images, no GIFs)',
+    get description() { return i18nText('api-native_ext.free_open_source_exercise_database'); },
     requiresKey: false,
   },
   {
     id: 'free-db',
-    name: 'Free Exercise DB',
-    description: 'Public-domain catalog (~870 exercises) with start/end position images for every entry',
+    get name() { return i18nText('api-native_ext.free_exercise_db'); },
+    get description() { return i18nText('api-native_ext.public_domain_catalog_exercises_start'); },
     requiresKey: false,
   },
   {
     id: 'exercisedb',
     name: 'ExerciseDB (RapidAPI)',
-    description: '~1,300 exercises with animated GIFs. Requires a RapidAPI key (paid). Note: not available in standalone yet — connect to a server to import.',
+    get description() { return i18nText('api-native_ext.exercises_animated_gifs_requires_rapidapi'); },
     requiresKey: true,
   },
   {
     id: 'exercisedb-oss',
     name: 'ExerciseDB (open-source)',
-    description: '~1,500 exercises with animated GIFs. AGPL-3.0. Free, no key — uses oss.exercisedb.dev (community-hosted, no SLA).',
+    get description() { return i18nText('api-native_ext.exercises_animated_gifs_agpl_free'); },
     requiresKey: false,
   },
 ];

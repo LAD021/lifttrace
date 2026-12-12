@@ -28,6 +28,7 @@ import { Filesystem, Directory, Encoding } from '@capacitor/filesystem';
 import { Share } from '@capacitor/share';
 import { isNative } from './platform.js';
 import { dbQuery, dbRun, getDb } from './db-native.js';
+import { i18nText } from './i18n-text.js';
 
 const BACKUP_DIR  = 'lifttrace-backups';
 const UPLOADS_DIR = 'lifttrace-uploads';
@@ -131,8 +132,8 @@ export async function exportBackup({ share = true, includeUploads = true } = {})
   if (share) {
     try {
       await Share.share({
-        title: 'LiftTrace backup',
-        text: `Backup exported ${data.exportedAt}`,
+        title: i18nText('local-backup_ext.lifttrace_backup'),
+        text: i18nText('local-backup_ext.backup_exported', { values: { v0: data.exportedAt } }),
         url: writeRes?.uri,
         dialogTitle: 'Save LiftTrace backup',
       });

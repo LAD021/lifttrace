@@ -145,8 +145,8 @@
       class:custom={spec?.number != null && spec.number !== setIdx + 1}
       bind:this={numTriggerEl}
       on:click={() => numOpen ? (numOpen = false) : openNumPicker()}
-      title="Round number (tap to reassign for asymmetric supersets)"
-      aria-label="Edit round number"
+      title={$_('template_spec_row_ext.round_number_tap_reassign_asymmetric')}
+      aria-label={$_('template_spec_row_ext.edit_round_number')}
     >
       <span class="spec-num-value">{displayNum}</span>
       <span class="material-symbols-rounded spec-num-caret" aria-hidden="true">arrow_drop_down</span>
@@ -165,7 +165,7 @@
       </div>
     {/if}
   {:else if spec?.warmup}
-    <span class="spec-num warmup-badge" title="Warmup set">W</span>
+    <span class="spec-num warmup-badge" title={$_('template_spec_row_ext.warmup_set')}>W</span>
   {:else}
     <span class="spec-num">#{setIdx + 1}</span>
   {/if}
@@ -183,12 +183,12 @@
       <input class="ps-input ps-input-narrow" type="text"
         value={spec?.reps_l ?? ''}
         on:input={e => onUpdate('reps_l', e.target.value)}
-        placeholder="0" aria-label="Left reps" />
+        placeholder="0" aria-label={$_('template_spec_row_ext.left_reps')} />
       <span class="lr-label">R</span>
       <input class="ps-input ps-input-narrow" type="text"
         value={spec?.reps_r ?? ''}
         on:input={e => onUpdate('reps_r', e.target.value)}
-        placeholder="0" aria-label="Right reps" />
+        placeholder="0" aria-label={$_('template_spec_row_ext.right_reps')} />
     </div>
   {:else if timed}
     <input class="ps-input" type="text"
@@ -206,8 +206,8 @@
   {#if !timed && loadType === 'unilateral'}
     <button type="button" class="spec-icon-btn" class:active={isSplit}
       on:click={toggleSplit}
-      title={isSplit ? 'Merge L/R reps' : 'Split L/R reps'}
-      aria-label={isSplit ? 'Merge L/R reps' : 'Split L/R reps'}
+      title={isSplit ? $_('template_spec_row_ext.merge_l_r_reps') : $_('set_row_ext.split_l_r_reps')}
+      aria-label={isSplit ? $_('template_spec_row_ext.merge_l_r_reps') : $_('set_row_ext.split_l_r_reps')}
     >
       <span class="material-symbols-rounded">{isSplit ? 'link_off' : 'add_link'}</span>
     </button>
@@ -217,7 +217,7 @@
     <button type="button" class="rpe-chip" class:set={spec?.rpe != null}
       bind:this={rpeTriggerEl}
       on:click={() => rpeOpen ? (rpeOpen = false) : openRpePicker()}
-      title="Rate of Perceived Exertion target"
+      title={$_('template_spec_row_ext.rate_perceived_exertion_target')}
     >{spec?.rpe != null ? `@${spec.rpe}` : 'RPE'}</button>
     {#if rpeOpen}
       <!-- svelte-ignore a11y-click-events-have-key-events -->
@@ -236,14 +236,14 @@
 
   <button type="button" class="spec-icon-btn" class:warmup-on={spec?.warmup}
     on:click={toggleWarmup}
-    title={spec?.warmup ? 'Unmark as warmup' : 'Mark as warmup'}
-    aria-label={spec?.warmup ? 'Unmark as warmup' : 'Mark as warmup'}
+    title={spec?.warmup ? $_('template_spec_row_ext.unmark_warmup') : $_('template_spec_row_ext.mark_warmup')}
+    aria-label={spec?.warmup ? $_('template_spec_row_ext.unmark_warmup') : $_('template_spec_row_ext.mark_warmup')}
   >
     <span class="material-symbols-rounded">local_fire_department</span>
   </button>
 
   <button type="button" class="spec-icon-btn" on:click={onRemove}
-    title="Remove set" aria-label="Remove set"
+    title={$_('set_row_ext.remove_set')} aria-label={$_('set_row_ext.remove_set')}
   >
     <span class="material-symbols-rounded">close</span>
   </button>

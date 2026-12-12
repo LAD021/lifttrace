@@ -109,9 +109,9 @@
     const ms = Date.now() - new Date(iso).getTime();
     if (!Number.isFinite(ms) || ms < 0) return null;
     const hours = ms / 3_600_000;
-    if (hours < 1)   return `${Math.max(1, Math.round(ms / 60_000))} min ago`;
-    if (hours < 36)  return `${Math.round(hours)} hr ago`;
-    return `${Math.round(hours / 24)} days ago`;
+    if (hours < 1)   return $_('settings_backup_ext.min_ago', { values: { v0: Math.max(1, Math.round(ms / 60_000)) } });
+    if (hours < 36)  return $_('settings_backup_ext.hr_ago', { values: { v0: Math.round(hours) } });
+    return $_('settings_backup_ext.days_ago', { values: { v0: Math.round(hours / 24) } });
   }
   function _nextDueLabel(cfg) {
     if (!cfg || cfg.schedule === 'off') return null;
@@ -171,13 +171,13 @@
 
   function confirmRestoreBackup() {
     showRestoreDialog = false;
-    restoreStatus = { phase: 'restoring', percent: 40, label: 'Restoring\u2026' };
+    restoreStatus = { phase: 'restoring', percent: 40, label: $_('settings_backup_ext.restoring') };
     scrollToProgress();
     fetch(`/api/full-backup/${encodeURIComponent(restoreTarget)}/restore`, {
       method: 'POST', credentials: 'include',
     }).then(res => {
       if (!res.ok) throw new Error('Restore failed');
-      restoreStatus = { phase: 'restoring', percent: 100, label: 'Restore complete \u2014 reloading\u2026' };
+      restoreStatus = { phase: 'restoring', percent: 100, label: $_('settings_backup_ext.restore_complete_reloading') };
       setTimeout(() => location.reload(), 1500);
     }).catch(e => {
       showError(e.message);
@@ -206,7 +206,7 @@
 
   function confirmUploadRestore() {
     showUploadRestoreDialog = false;
-    restoreStatus = { phase: 'uploading', percent: 0, label: 'Uploading\u2026' };
+    restoreStatus = { phase: 'uploading', percent: 0, label: $_('settings_backup_ext.uploading') };
     scrollToProgress();
 
     const xhr = new XMLHttpRequest();
@@ -214,19 +214,19 @@
     xhr.withCredentials = true;
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) {
-        restoreStatus = { phase: 'uploading', percent: Math.round((e.loaded / e.total) * 85), label: 'Uploading\u2026' };
+        restoreStatus = { phase: 'uploading', percent: Math.round((e.loaded / e.total) * 85), label: $_('settings_backup_ext.uploading') };
       }
     };
     xhr.onload = () => {
       if (xhr.status >= 400) {
-        const msg = xhr.status === 413 ? 'File too large' : (JSON.parse(xhr.responseText || '{}').error || 'Restore failed');
+        const msg = xhr.status === 413 ? $_('settings_backup_ext.file_too_large') : (JSON.parse(xhr.responseText || '{}').error || 'Restore failed');
         showError(msg);
         restoreStatus = null;
         return;
       }
-      restoreStatus = { phase: 'restoring', percent: 95, label: 'Restoring\u2026' };
+      restoreStatus = { phase: 'restoring', percent: 95, label: $_('settings_backup_ext.restoring') };
       setTimeout(() => {
-        restoreStatus = { phase: 'restoring', percent: 100, label: 'Restore complete \u2014 reloading\u2026' };
+        restoreStatus = { phase: 'restoring', percent: 100, label: $_('settings_backup_ext.restore_complete_reloading') };
         setTimeout(() => location.reload(), 1000);
       }, 600);
     };

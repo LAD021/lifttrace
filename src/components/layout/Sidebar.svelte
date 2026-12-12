@@ -91,13 +91,13 @@
     class:sidebar-persistent={persistent}
     in:fly={{ x: -280, duration: persistent ? 0 : 280, easing: cubicOut }}
     out:fly={{ x: -280, duration: persistent ? 0 : 200 }}
-    aria-label="Navigation menu"
+    aria-label={$_('sidebar_ext.navigation_menu')}
   >
     <div class="sidebar-brand">
       <img class="brand-icon" src={iconUrl('/icons/icon-192.png')} alt="LiftTrace" />
       <div class="brand-text">
         <span class="brand-name">LiftTrace</span>
-        <span class="brand-tagline">Track Every Rep — Personal Weightlifting Tracker</span>
+        <span class="brand-tagline">{$_('sidebar_ext.track_every_rep_personal_weightlifting')}</span>
       </div>
     </div>
 
@@ -116,7 +116,7 @@
               <span class="nav-update-dot" aria-label={$_('coaching.badge_aria')}></span>
             {/if}
             {#if item.path === '/settings' && ($updateAvailable.available || $pwaUpdateReady)}
-              <span class="nav-update-dot" aria-label="Update available"></span>
+              <span class="nav-update-dot" aria-label={$_('bottom_nav_ext.update_available')}></span>
             {/if}
           </span>
           <span class="sidebar-label">{item.label}</span>
@@ -152,7 +152,7 @@
           </button>
         </div>
       {:else}
-        <span class="sidebar-version">LiftTrace {APP_VERSION}</span>
+        <span class="sidebar-version">{$_('sidebar_ext.lifttrace', { values: { v0: APP_VERSION } })}</span>
       {/if}
     </div>
   </aside>
