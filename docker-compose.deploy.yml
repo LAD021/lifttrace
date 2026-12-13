@@ -1,0 +1,12 @@
+services:
+  lifttrace:
+    image: ghcr.io/lad021/lifttrace:${TAG:-latest}
+    container_name: lifttrace
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - /home/ubuntu/lifttrace/data/db:/data/db
+      - /home/ubuntu/lifttrace/data/uploads:/data/uploads
+    ports:
+      - "3002:3001"
