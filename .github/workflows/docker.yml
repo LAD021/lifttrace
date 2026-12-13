@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: deploy-{{ github.ref }}
+  group: deploy-${{ github.ref }}
   cancel-in-progress: false
 
 permissions:
@@ -37,7 +37,7 @@ jobs:
         with:
           images: ${{ env.GHCR }}
           tags: |
-            type=raw,value=latest,enable={{is_default_branch}}
+            type=raw,value=latest,enable=${{ is_default_branch }}
             type=raw,value=${{ github.sha }}
       - uses: docker/build-push-action@v6
         with:
@@ -67,9 +67,9 @@ jobs:
       - name: SSH setup
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' ${{ secrets.DEPLOY_SSH_KEY }} > ~/.ssh/id_deploy
+          echo "${{ secrets.DEPLOY_SSH_KEY_B64 }}" | base64 -d > ~/.ssh/id_deploy
           chmod 600 ~/.ssh/id_deploy
-          ssh-keyscan -H ${{ secrets.DEPLOY_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
 
       - name: Sync compose
         run: |
@@ -90,10 +90,10 @@ jobs:
 
       - name: Redeploy
         run: |
-          ssh -i ~/.ssh/id_deploy "{{ secrets.DEPLOY_USER }}@{{ secrets.DEPLOY_HOST }}" \
-            "cd ~/traceapps-zh/{{ env.APP }} && sudo TAG={{ github.sha }} docker compose pull && sudo TAG={{ github.sha }} docker compose up -d"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "cd ~/traceapps-zh/${{ env.APP }} && sudo TAG=${{ github.sha }} docker compose pull && sudo TAG=${{ github.sha }} docker compose up -d"
 
       - name: Health check
         run: |
-          ssh -i ~/.ssh/id_deploy "{{ secrets.DEPLOY_USER }}@{{ secrets.DEPLOY_HOST }}" \
-            "sleep 8; for i in 1 2 3 4 5 6; do curl -fsS -m 3 http://127.0.0.1:{{ env.PORT }}/ >/dev/null && echo healthy && exit 0; sleep 2; done; sudo docker logs --tail 30 {{ env.APP }}; exit 1"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "sleep 8; for i in 1 2 3 4 5 6; do curl -fsS -m 3 http://127.0.0.1:${{ env.PORT }}/ >/dev/null && echo healthy && exit 0; sleep 2; done; sudo docker logs --tail 30 ${{ env.APP }}; exit 1"
