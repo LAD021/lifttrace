@@ -1,5 +1,10 @@
 name: build-and-deploy
 
+# 改代码 -> push main -> 构建镜像推 GHCR -> 同步 compose -> 服务器拉起 -> 健康检查
+#
+# 注意：GHCR 镜像名必须全小写。github.repository 是 LAD021/xxx（含大写），
+# 直接拼进 tags 会报 invalid reference format，故用写死的小写 ghcr.io/lad021/<app>。
+
 on:
   push:
     branches: [main]
@@ -24,7 +29,9 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64
-          tags: ghcr.io/${{ github.repository }}:latest
+          tags: |
+            ghcr.io/lad021/lifttrace:latest
+            ghcr.io/lad021/lifttrace:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -32,6 +39,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: SSH setup
         run: |
           mkdir -p ~/.ssh
@@ -46,3 +54,7 @@ jobs:
       - name: Redeploy
         run: |
           ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "cd /home/ubuntu/traceapps-zh/lifttrace && sudo TAG=${{ github.sha }} docker compose up -d --force-recreate"
+
+      - name: Health check
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "sleep 8; for i in 1 2 3 4 5 6; do curl -fsS -m 3 http://127.0.0.1:3002/ >/dev/null && echo healthy && exit 0; sleep 2; done; sudo docker logs --tail 30 lifttrace; exit 1"
