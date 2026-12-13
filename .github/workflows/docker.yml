@@ -1,9 +1,9 @@
 name: build-and-deploy
 
-# 改代码 -> push main -> 构建镜像推 GHCR -> 同步 compose -> 服务器拉起 -> 健康检查
+# 改代码 -> push main -> CI 构建推送 GHCR -> 服务器经南大镜像站拉取 -> compose 拉起
 #
-# 注意：GHCR 镜像名必须全小写。github.repository 是 LAD021/xxx（含大写），
-# 直接拼进 tags 会报 invalid reference format，故用写死的小写 ghcr.io/lad021/<app>。
+# 为什么经 ghcr.nju.edu.cn：直连 ghcr.io 实测 9 KB/s（120MB 层 180s 只下 1.6MB），
+# 南大镜像站实测可用（docker pull 成功）。镜像在服务器本地重命名为 ghcr.io/lad021/<app> 供 compose 使用。
 
 on:
   push:
@@ -51,9 +51,19 @@ jobs:
         run: |
           base64 -w0 docker-compose.deploy.yml | ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "base64 -d > /home/ubuntu/traceapps-zh/lifttrace/docker-compose.yml"
 
+      # 经南大镜像站拉取（直连 ghcr.io 实测不可用），再重命名为标准名供 compose 使用
+      - name: Pull via NJU mirror
+        run: |
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" '
+            set -e
+            sudo docker pull ghcr.nju.edu.cn/lad021/lifttrace:${{ github.sha }}
+            sudo docker tag ghcr.nju.edu.cn/lad021/lifttrace:${{ github.sha }} ghcr.io/lad021/lifttrace:${{ github.sha }}
+            echo PULLED
+          '
+
       - name: Redeploy
         run: |
-          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "cd /home/ubuntu/traceapps-zh/lifttrace && sudo TAG=${{ github.sha }} docker compose up -d --force-recreate"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" "cd /home/ubuntu/traceapps-zh/lifttrace && sudo TAG=${{ github.sha }} docker compose up -d --force-recreate --pull never"
 
       - name: Health check
         run: |
