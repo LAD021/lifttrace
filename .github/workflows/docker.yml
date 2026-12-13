@@ -54,16 +54,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Diagnose secrets (安全：只打印长度与首字符)
-        run: |
-          echo "KEY_B64 len=${#KEYB64}"
-          echo "KEY_B64 prefix=${KEYB64:0:8}"
-          echo "HOST=$DEPLOY_HOST"
-          echo "USER=$DEPLOY_USER"
-        env:
-          KEYB64: ${{ secrets.DEPLOY_SSH_KEY_B64 }}
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
       - name: SSH setup
         run: |
           mkdir -p ~/.ssh
@@ -73,7 +63,6 @@ jobs:
 
       - name: Sync compose
         run: |
-          set -x
           TARGET="/home/ubuntu/traceapps-zh/${{ env.APP }}/docker-compose.yml"
           echo "TARGET=$TARGET"
           echo "APP=${{ env.APP }}  HOST=${{ secrets.DEPLOY_HOST }}"
