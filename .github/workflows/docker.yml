@@ -73,7 +73,10 @@ jobs:
 
       - name: Sync compose
         run: |
-          scp -i ~/.ssh/id_deploy docker-compose.deploy.yml "{{ secrets.DEPLOY_USER }}@{{ secrets.DEPLOY_HOST }}:~/traceapps-zh/{{ env.APP }}/docker-compose.yml"
+          # 用 ssh+base64 而非 scp：scp 新版走 SFTP，依赖服务器 sftp-server，实测 Connection closed
+          base64 -w0 docker-compose.deploy.yml | ssh -i ~/.ssh/id_deploy \
+            "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "base64 -d > /home/ubuntu/traceapps-zh/${{ env.APP }}/docker-compose.yml"
 
       - name: Redeploy
         run: |
