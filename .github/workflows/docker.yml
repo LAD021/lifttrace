@@ -73,10 +73,20 @@ jobs:
 
       - name: Sync compose
         run: |
-          # 用 ssh+base64 而非 scp：scp 新版走 SFTP，依赖服务器 sftp-server，实测 Connection closed
+          set -x
+          TARGET="/home/ubuntu/traceapps-zh/${{ env.APP }}/docker-compose.yml"
+          echo "TARGET=$TARGET"
+          echo "APP=${{ env.APP }}  HOST=${{ secrets.DEPLOY_HOST }}"
+          # 先验证目标目录存在且可写
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "mkdir -p /home/ubuntu/traceapps-zh/${{ env.APP }} && ls -ld /home/ubuntu/traceapps-zh/${{ env.APP }}" || { echo 'MKDIR FAILED'; exit 1; }
+          # 再传文件
           base64 -w0 docker-compose.deploy.yml | ssh -i ~/.ssh/id_deploy \
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
-            "base64 -d > /home/ubuntu/traceapps-zh/${{ env.APP }}/docker-compose.yml"
+            "base64 -d > $TARGET" || { echo 'TRANSFER FAILED'; exit 1; }
+          # 验证写入结果
+          ssh -i ~/.ssh/id_deploy "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
+            "wc -l $TARGET && head -3 $TARGET"
 
       - name: Redeploy
         run: |
