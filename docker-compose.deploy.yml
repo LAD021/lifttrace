@@ -9,4 +9,4 @@ services:
       - /home/ubuntu/lifttrace/data/db:/data/db
       - /home/ubuntu/lifttrace/data/uploads:/data/uploads
     ports:
-      - "3002:3001"
+      - "3002:3002"
